@@ -1,3 +1,5 @@
+# Roadmap für Webdev
+
 ## HTML
 
 ## CSS
@@ -9,8 +11,6 @@
 - Bootstrap
 
 ## PB
-
-
 
 ### SPA
 
@@ -28,10 +28,3 @@
 ## Backend
 
 - Server erstellen
-### Stack
-- MongoBD  => SQL
-- Express
--          => PHP 
-- 
-
-## FP
