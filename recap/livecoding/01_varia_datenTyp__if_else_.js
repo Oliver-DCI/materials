@@ -7,6 +7,7 @@
 => Mit `let` kann ich einer Variablen später neue Werte zuweisen.
 => Mit `const` ist der Wert nach der Zuweisung fest (nicht veränderbar).
 */
+console.log("\n##### Variablen & Datentypen  #####");
 
 // Variablen festlegen / deklarieren
 let value; // noch ohne Wert (undefined)
@@ -26,11 +27,12 @@ console.log("Value:", value); // Ausgabe false
  *--------------------------------
  */
 const PI = 3.141516;
+const PORT = 3000;
 console.log("PI:", PI);
 
 /*
  *--------------------------------
- *   Operatoren: +, -, =, !=
+ *   Operatoren: +, -, ==, !=, %, <, <, ===, !==
  *--------------------------------
  */
 
@@ -58,6 +60,9 @@ const variableBoolean = false; // true oder false
  * - Wenn Rest 0 => Zahl ist gerade
  * - Wenn Rest 1 => Zahl ist ungerade
  */
+
+console.log("\n#####. If - else #####");
+
 let tempEven = 2;
 
 if (tempEven % 2 === 0) {
@@ -74,13 +79,15 @@ if (tempOdd % 2 === 1) {
   console.log("Die Zahl ist gerade");
 }
 
+console.log("\n##### Typeof #####");
+
 /* 
 *--------------------------------
 *   typeof – Typ prüfen
 *--------------------------------
 => typeof gibt den Typ einer Variable zurück
 */
-let input = "Hello world!";
+let input = "Hello world!"; // string und Ausgabe Hello Word
 
 if (typeof input === "number") {
   console.log("Der Input ist eine Zahl");
@@ -89,6 +96,8 @@ if (typeof input === "number") {
 } else {
   console.log("Der Input ist ein String");
 }
+
+console.log("\n##### Funktionen #####");
 
 /*
  * --------------------------------
@@ -99,23 +108,55 @@ if (typeof input === "number") {
  * - Bedingung :=> Logik, if (typeof input === "number")
  * - Rücgabe(return) :=>
  *
- * => Arrow Function (=>)
+ * => Arrow Function (=>, Pfeil)
  */
+
 const checkInput = (input) => {
-  //Hier wird geprüft, ob
+  //Hier wird geprüft, ob die Parameter eine Zahl
   if (typeof input === "number") {
+    //return "=> Input ist eine Zahl: ";
     console.log("=> Input ist eine Zahl: ");
+    // Hier wird geprüft, ob die Parameter einen Boolean-Wert hat
   } else if (typeof input === "boolean") {
-    console.log("=> Input ist ein Boolean: ");
+    //console.log("=> Input ist ein Boolean: ");
   } else {
+    // Das ist das letzte Ergebnis
     console.log("=> Input ist ein String: ");
   }
 };
 
-// Funktion testen
+// Funktion testen und ihr einen Argument
 checkInput(123); // Ausgabe, Sumber
-checkInput("Hallo"); // Ausgabe, String
+checkInput("Hello"); // Ausgabe, String
 checkInput(true); // Ausgabe, Boolean
+
+function checkInput2(input) {
+  //Hier wird geprüft, ob die Parameter eine Zahl
+  if (typeof input === "number") {
+    return "=> Input ist eine Zahl: ";
+    // Hier wird geprüft, ob die Parameter einen Boolean-Wert hat
+  } else if (typeof input === "boolean") {
+    return "=> Input ist ein Boolean: ";
+  } else {
+    // Das ist das letzte Ergebnis
+    return "=> Input ist ein String: ";
+  }
+}
+
+/* const addArrow = (number1, number2) => {
+  return number1 + number2;
+}; */
+const addArrow = (number1, number2) => number1 + number2;
+
+function add(number1, number2) {
+  return number1 + number2;
+}
+
+const sub = (number1, number2) => number1 - number2;
+
+console.log("addArrow: ", addArrow(12, 14)); //26
+console.log("add: ", add(12, 10)); //22
+console.log("sub: ", sub(12, 100)); //-88
 
 /*
  * --------------------------------
