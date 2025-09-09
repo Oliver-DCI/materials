@@ -158,12 +158,28 @@ console.log("addArrow: ", addArrow(12, 14)); //26
 console.log("add: ", add(12, 10)); //22
 console.log("sub: ", sub(12, 100)); //-88
 
+console.log("\n##### Ternary Operator #####");
 /*
  * --------------------------------
  *  Ternary Operator ( (?) (:) )
  *  Bedingung ? Wert-wenn-true : Wert-wenn-false;
  * --------------------------------
  */
+let tempOdd2 = 11;
+tempOdd2 % 2 === 0 //Bedingung
+  ? console.log(`Die Zahl  ${tempOdd2} ist gerade`) // Wenn meine Bedingun wahr ist, dann wird diese Zeile ausgeben
+  : console.log(`Die Zahl ${tempOdd2} ist ungerade`); // ansont
+
+// Eine Party U50
+// Person über 50, darf nicht zur Party
+let person = 41;
+/* if (person >= 50) {
+  return "Raus !!!";
+} else {
+  return "willkommen";
+} ✅❌✍️✏️👉
+  */
+person >= 50 ? console.log("Raus !!! ❌") : console.log("willkommen ✅");
 
 /*
  * --------------------------------
