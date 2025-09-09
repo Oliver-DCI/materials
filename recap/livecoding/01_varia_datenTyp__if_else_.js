@@ -170,7 +170,7 @@ tempOdd2 % 2 === 0 //Bedingung
   ? console.log(`Die Zahl  ${tempOdd2} ist gerade`) // Wenn meine Bedingun wahr ist, dann wird diese Zeile ausgeben
   : console.log(`Die Zahl ${tempOdd2} ist ungerade`); // ansont
 
-// Eine Party U50
+// Eine Party Unter 50. //
 // Person über 50, darf nicht zur Party
 let person = 41;
 /* if (person >= 50) {
@@ -179,7 +179,7 @@ let person = 41;
   return "willkommen";
 } ✅❌✍️✏️👉
   */
-person >= 50 ? console.log("Raus !!! ❌") : console.log("willkommen ✅");
+person >= 50 ? console.log("Sorry !!! ❌") : console.log("willkommen ✅");
 
 /*
  * --------------------------------
