@@ -24,7 +24,7 @@ const last = fruits[fruits.length - 1];
 
 ## Array methods
 
-Javascript Array-Methoden sind vorfertigte Funktionen, die etwas mit dem Array machen
+Javascript Array-Methoden sind vorfertigte Funktionen, die etwas mit dem Array machen.
 
 <img src="../assets/array-cheatsheet.png" alt="array-cheatsheet" width="100%">
 
@@ -44,7 +44,7 @@ newArray > [2, 3];
 array > [1, 2, 3, "Hello World", 4, 12, true];
 ```
 
-### `splice()` adds oder removes elemente vom Orginalarray. Wir ändern das array.
+### `splice()` hinzufügt oder löscht Elemente eines Orginalarray. Wir ändern das Array.
 
 `array.splice(index, number of elements)` von welchem index, wieviele Elemente?;
 
