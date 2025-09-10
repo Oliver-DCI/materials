@@ -2,37 +2,71 @@
 
 Ein Javascript Array ist eine Datenstruktur, die mehrere Werte unter einem gemeinsamen Namen speichert. Diese müssen in JavaScript nicht vom gleichen Typ sein. Die Reihenfolge der hinterlegten Daten wird durch deren Position im Array bestimmt. Auf die einzelnen Werte können wir mit dem Index zugegreifen. Arrays, sind listenähnliche Objekte sind.
 
+**Was ist ein Array?**
+
+Ein Array ist wie eine Liste von Dingen. Du kannst eine Liste mit deinen Lieblingsfrüchten, den Namen deiner Freunde oder Zahlen erstellen. Jedes Element in der Liste hat einen `Index`, der bei `0` beginnt.
+
 :heavy_exclamation_mark::heavy_exclamation_mark::heavy_exclamation_mark:
 
-## length vs index
+```js
+let zahlen = [1, 2, 3];
+let namen: [
+  "Sandra",
+  "David",
+  "Oliver",
+  "Stine",
+  "Velina",
+  "Isabelle",
+  "Virginia"
+];
+const data = [
+  { name: "Karl", age: 12, email: "test@test.de" },
+  { name: "Karl", age: 12, email: "test@test.de" },
+];
+```
+
+## length (Eigenschaft) vs index
 
 <img src="../assets/array-index.png" alt="length-vs-index">
 
 ---
 
-## Zugriff auf ein Element im Array (mit Index)
+### Zugriff auf ein Element im Array (mit Index)
 
-```javascript
+```js
 const fruits = ["Apple", "Banana"];
 
-const first = fruits[0];
-// Apple
+const first = fruits[0]; // Apple
 
-const last = fruits[fruits.length - 1];
-// Banana
+const last = fruits[fruits.length - 1]; // Banana
+
+const velina = namen[] // velina
 ```
 
-## Array methods
+## Array Methoden
 
-Javascript Array-Methoden sind vorfertigte Funktionen, die etwas mit dem Array machen.
+**_Hier eine Übersicht wichtiger Array- und Methoden:_**
+
+| Methode      | Beschreibung                                                                                   |
+| ------------ | ---------------------------------------------------------------------------------------------- |
+| `push()`     | Fügt ein oder mehrere Elemente **am Ende** des Arrays hinzu.                                   |
+| `pop()`      | Entfernt das **letzte Element** aus dem Array.                                                 |
+| `unshift()`  | Fügt ein oder mehrere Elemente **am Anfang** des Arrays hinzu.                                 |
+| `shift()`    | Entfernt das **erste Element** aus dem Array.                                                  |
+| `join()`     | Verbindet alle Elemente eines Arrays zu einem **String**.                                      |
+| `split()`    | _(String-Methode)_ Teilt einen String bei einem Trennzeichen in ein **Array** von Teilstrings. |
+| `concat()`   | Verbindet zwei oder mehr Arrays zu einem neuen Array.                                          |
+| `indexOf()`  | Gibt den **ersten Index** zurück, an dem ein Element im Array vorkommt.                        |
+| `at()`       | Greift auf ein Element im Array zu (unterstützt **negative Indizes** für Zugriff von hinten).  |
+| `includes()` | Prüft, ob ein Array ein bestimmtes Element enthält (**true/false**).                           |
 
 <img src="../assets/array-cheatsheet.png" alt="array-cheatsheet" width="100%">
 
 ---
 
-## slice vs splice
+### slice vs splice
 
-### `slice()` kopiert einen Teil des Arrays und returns den kopierten Teil als ein neues Array. Das Orginal Array wird nicht verändert.
+`slice()` kopiert einen Teil des Arrays und returns den kopierten Teil als ein neues Array. Das Orginal Array wird nicht verändert.
 
 `array.slice(from, until)` :heavy_exclamation_mark: das letzte Element (until) wird jedoch nicht inkludiert.
 
