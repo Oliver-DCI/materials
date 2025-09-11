@@ -29,8 +29,6 @@ for (let i = 0; i < 10; i++) {
 }
 ```
 
-<img src="./assets/for-loop1.jpg" alt="for-loop1" width="85%">
-
 <img src="https://www.programiz.com/sites/tutorial2program/files/javascript-for-loop_0.png" width="65%">
 
 ---
@@ -45,10 +43,12 @@ for (let i = 0; i < 10; i++) {
 3. **Wiederholung**, Nach jedem Durchlauf wird diese Vorgang geprüft. Dieser Prozess wird **so lange** fortgesetzt, bis die Bedingung `false` wird.
 
 ```js
+let i = 0; // Startposition
 while (i < 10) {
+  // Das its die Regel
   // body of loop
-  i++;
-  console.log("Durchlauf" + i); //
+  console.log("Durchlauf:  " + i); // Durchlauf: 0,..., Durchlauf: 9
+  i++; // erhöhe deine Zahl um 1
 }
 ```
 

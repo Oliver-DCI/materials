@@ -27,7 +27,7 @@ const data = [
 
 ## length (Eigenschaft) vs index
 
-<img src="../assets/array-index.png" alt="length-vs-index">
+<img src="../../assets/array-index.png" alt="length-vs-index">
 
 ---
 
@@ -60,7 +60,7 @@ const velina = namen[] // velina
 | `at()`       | Greift auf ein Element im Array zu (unterstützt **negative Indizes** für Zugriff von hinten).  |
 | `includes()` | Prüft, ob ein Array ein bestimmtes Element enthält (**true/false**).                           |
 
-<img src="../assets/array-cheatsheet.png" alt="array-cheatsheet" width="100%">
+<img src="../../assets/array-cheatsheet.jpg" alt="array-cheatsheet" width="100%">
 
 ---
 
