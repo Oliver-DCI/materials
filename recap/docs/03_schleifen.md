@@ -25,19 +25,36 @@ Der Schleifenkopf einer for-Schleife enthält eine **_Zählvariable_**, eine **_
 
 ```js
 for (let i = 0; i < 10; i++) {
-  console.log("Durchlauf:" + i); //Durchlauf 0,...,
+  console.log("Durchlauf:" + i); //Durchlauf 0,...,Durchlauf 9
 }
 ```
 
 <img src="./assets/for-loop1.jpg" alt="for-loop1" width="85%">
 
-<img src="https://paper-attachments.dropbox.com/s_3315FAFA14C012362B87C753E4A1C2D25C00228882CEE2A5B63A9FDA99BA4B77_1653509464069_for+loop+flowchart+1.jpg" alt="for-loop2" width="85%">
+<img src="https://www.programiz.com/sites/tutorial2program/files/javascript-for-loop_0.png" width="65%">
 
 ---
 
 ## While Loop
 
-<img src="https://www.programiz.com/sites/tutorial2program/files/javascript-while-loop_0.png" alt="for-loop2" width="85%">
+- Die whileSchleife führt einen Codeblock wiederholt aus, solange eine angegebene Bedingung erfüllt ist `true`.
+  **Syntax**
+
+1. **Bedingung:** `i < 10`; - Die While-Schleife prüft asl Erstes die Bedingung.
+2. **Ausführung:** Nur wenn die Auswertung `true` ist, wird der Code im Schleifenkörper ausgeführt ( Zähler wird um 1 erhöht).
+3. **Wiederholung**, Nach jedem Durchlauf wird diese Vorgang geprüft. Dieser Prozess wird **so lange** fortgesetzt, bis die Bedingung `false` wird.
+
+```js
+while (i < 10) {
+  // body of loop
+  i++;
+  console.log("Durchlauf" + i); //
+}
+```
+
+#
+
+<img src="https://www.programiz.com/sites/tutorial2program/files/javascript-while-loop_0.png" alt="for-loop2" width="65%">
 
 **mehr Lesematerial**
 
