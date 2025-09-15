@@ -2,7 +2,7 @@
 
 Module in **Node.js** sind **Wiederverwendbare Code-Einheiten** (Variablen, Funktionen, Klassen, Objekte), die es uns ermöglichen, unseren Code in separate Dateien zu organisieren. Sie helfen, den globalen **_Namensraum_** sauber zu halten und die **_Lesbarkeit_** und **_Wartbareit_** unseres Projekts zu verbessern.
 
-- Um sie in einer anderen Datei zu verwenden, müssen wir sie explizit **_exportieren_**, und dann sie in anderen Dateien `importieren`bzw. Projekt.
+- Um sie in einer anderen Datei zu verwenden, müssen wir sie explizit `exportieren`, und dann sie in anderen Dateien `importieren` bzw. Projekt.
 
 ## File Input(I)/ Output(0)
 
