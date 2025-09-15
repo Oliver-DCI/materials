@@ -98,7 +98,7 @@ fs.writeFile("./content/write.txt", fileContent, (err) => {
 });
 ```
 
-## FehlerBehandlung `try ... catch`
+## Fehlerbehandlung `try ... catch`
 
 - Fehler sind Freunde und Helfer, die uns wertvolle Information geben.
 
