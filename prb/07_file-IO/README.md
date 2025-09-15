@@ -6,7 +6,7 @@ Module in **Node.js** sind **Wiederverwendbare Code-Einheiten** (Variablen, Funk
 
 ## File Input(I)/ Output(0)
 
-![alt text](../../assets/node-js-fs.png)
+![alt text](./assets/node-js-fs.png)
 
 NodeJS bietet viele **_Module_**, die uns ermöglichen, Daten zu lesen, zu schreiben, anzuhängen, etc.  
 Ein wichtiger Modul ist das **Node.js- `filesystem`**, abgekürzt `fs`.  
