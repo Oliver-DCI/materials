@@ -18,7 +18,7 @@ Dies ist ein integriertes Nodejs-Modul, das den Zugriff auf das Datensystem des 
 | -------------------------- | ----------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------- |
 | Datei **lesen**            | `fs.readFile()`   | `fs.readFileSync()`                                         | Liest den gesammten Inhalt einer Datei.                                       |
 | Datei **schreiben**        | `fs.writeFile()`  | `fs.writeFileSync()`                                        | Erstellt Daten in eine Datei( überschreibt, wenn die Datei bereits existiert) |
-| Datei **anhängen**         | `fs.appendFile()` | `fs.appendFileSync()`                                       | Hängt Daten ans Ende einer bestehenden Datei an.                              |
+| Daten **hinzufügen**       | `fs.appendFile()` | `fs.appendFileSync()`                                       | Hängt Daten ans Ende einer bestehenden Datei an.                              |
 | Datei **löschen**          | `fs.unlink()`     | `fs.unlinkSync()`                                           | Entfernt eine Datei aus dem Dateisystem.                                      |
 | Datei **umbenennen**       | `fs.rename()`     | `fs.renameSync()`                                           | Ändert den Namen oder Pfad einer Datei.                                       |
 | Verzeichnis erstellen      | `fs.mkdir()`      | `fs.mkdirSync()`                                            | Erstellt ein neues Verzeichnis.                                               |
