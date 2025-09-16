@@ -145,6 +145,7 @@ try {
 - [File Handling in NodeJS](https://www.youtube.com/watch?v=YazJFb_i4A0)
 - [Lerne Node.js in 30 Minuten // Node JS Tutorial Deutsch](https://www.youtube.com/watch?v=SSCeKhoY8Kk)
 - [Node.js Tutorial für Anfänger | Lerne Node in 90 Minuten](https://www.youtube.com/watch?v=s6KEnPfFpZw)
+- [Lerne Modulare Programmierung in JavaScript](https://www.youtube.com/watch?v=avNkszcYBSw)
 
 ## Aufgabe
 
