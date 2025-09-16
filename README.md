@@ -11,9 +11,9 @@
 
 ## Themen-Übersicht
 
-- [Programing Basic](https://github.com/dci-fw-tz-025-d01/materials)
+- [Programing Basic](https://github.com/dci-fw-tz-025-d01/materials/tree/main/prb)
 - [User Interface Basic]()
-Diese Repository enthält livecoding, Lösungen und Aufgaben
+  Diese Repository enthält livecoding, Lösungen und Aufgaben
 
 ## Utils
 
