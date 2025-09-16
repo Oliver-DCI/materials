@@ -2,7 +2,6 @@
 
 - [Programing Basic](https://github.com/dci-fw-tz-025-d01/materials/tree/main/prb)
 - [User Interface Basic](https://github.com/dci-fw-tz-025-d01/materials/tree/main/uib)
-  Diese Repository enthält livecoding, Lösungen und Aufgaben
 
 ## ⏰ Unterrichtsplan bis 23.10
 
@@ -14,6 +13,8 @@
 | 12:00 – 12:30 | **Pause**                                                    |
 | 12:30 – 13:30 | **ILP - working individually on their tasks**                |
 | 13:30 – 14:00 | **ILP - attending in live rooms, getting support from SMEs** |
+
+Diese Repository enthält livecoding, Lösungen und Aufgaben
 
 ## Utils
 
