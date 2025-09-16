@@ -20,3 +20,17 @@ console.log(process.env);
 
 // ## Node.js Processe anzeigen lassen
 console.log("process.env.USER:", process.env.USER); // antoniochampihuarancca
+
+//##### test unsere eigene Umgebungsvaraiblen
+//console.log("process.env.NAME:", process.env.NAME); //
+
+const name = process.env.NAME || "sorry";
+console.log(`Hallo ${name}, wie gehts dir?`);
+
+/*
+ * --------------------------------
+ *  Umgebungsvariable, die deinem Node-Prozess zur Verfügung stehen
+ * ✅❌✍️✏️👉
+ *--------------------------------
+ *
+ */

@@ -58,7 +58,7 @@ Objekte können nicht nur Daten, sondern auch **Funktionen** enthalten.
 const person = {
   name: "Maria",
   };
-person.greet: function () {
+greet: function () {
     console.log("Hallo, ich heiße " + this.name);
   },
 
