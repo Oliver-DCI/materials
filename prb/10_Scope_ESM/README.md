@@ -39,7 +39,8 @@ Der Block-Scope ist der Bereich innerhalb von geschweiften Klammern `{...}`. Daz
     let result = butterPrice + milPrice; // Block-Scope
   }
   ```
-  **Zusammenfassend**
+
+**Zusammenfassend**
 
 Eine Variable ist nur in dem Scope verfügbar, in dem sie deklariert wurde, und in allen Scopes, die innerhalb davon liegen.
 
@@ -48,6 +49,7 @@ Eine Variable ist nur in dem Scope verfügbar, in dem sie deklariert wurde, und 
 Module sind eine Art, Code in separate, wiederverwendbare Dateien aufzuteilen. Das hilft uns, unseren Code zu organisieren, ihn sauberer zu halten und ihn in verschiedenen Projekten wiederzuverwenden.
 
 **1. CommonJS(`require /module.exports`)**
+
 **2. ES-Module (ESM)(`export /import`)**.
 
 **👉 Heute konzentrieren wir uns ausschließlich auf ES-Module(ESM)**
@@ -77,35 +79,35 @@ Um Code aus einer Datei zugänglich zu machen, müssen wir ihn **_exportieren_**
 **1. Bennante Export(`Named Exports`)**
 Benannte Exports eignen sich, um mehrere Funktionen, Variablen oder Klassen aus einer Datei zu exportieren. Jedes Element hat einen eigenen Namen.
 
-**Einzelner export-Block**
+- **Einzelner export-Block**
 
-Du deklarierst deine Elemente und listest sie dann in einem einzigen export-Block am Ende der Datei auf.
+  Du deklarierst deine Elemente und listest sie dann in einem einzigen export-Block am Ende der Datei auf.
 
-```js
-function add(number1, number2) {
-  return number1 + number2;
-}
+  ```js
+  function add(number1, number2) {
+    return number1 + number2;
+  }
 
-function substract(number1, number2) {
-  return number1 - number2;
-}
-export { add, subtract };
-```
+  function substract(number1, number2) {
+    return number1 - number2;
+  }
+  export { add, subtract };
+  ```
 
-**Direkter Export**
+- **Direkter Export**
 
-Du exportierst jedes Element direkt bei der Deklaration, indem du das export-Keyword davor schreibst.
+  Du exportierst jedes Element direkt bei der Deklaration, indem du das export-Keyword davor schreibst.
 
-```js
-// ## Mehrere Funktionen exportieren
-export function multipyl(number1, number2) {
-  return number1 * number2;
-}
+  ```js
+  // ## Mehrere Funktionen exportieren
+  export function multipyl(number1, number2) {
+    return number1 * number2;
+  }
 
-export function square(number) {
-  return number * number;
-}
-```
+  export function square(number) {
+    return number * number;
+  }
+  ```
 
 ### Standart-Export(`Defauld Export`)
 
