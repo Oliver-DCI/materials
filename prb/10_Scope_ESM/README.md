@@ -46,7 +46,6 @@ Der Block-Scope ist der Bereich innerhalb von geschweiften Klammern `{...}`. Daz
 
 Eine Variable ist nur in dem Scope verfügbar, in dem sie deklariert wurde, und in allen Scopes, die innerhalb davon liegen.
 
----
 
 ## Node.js ES-Module
 
