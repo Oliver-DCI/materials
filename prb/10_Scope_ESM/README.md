@@ -164,3 +164,7 @@ console.log(sum(5, 3)); // Ausgabe: 8
 
 - [JavaScript-Module](https://www.programiz.com/javascript/modules)
 - [JavaScript switch...case-Anweisung](https://www.programiz.com/javascript/switch-statement)
+
+## Aufgabe
+
+- [250917-pbr-scope-esm-Module](https://classroom.github.com/a/a0b3RV3Y)
