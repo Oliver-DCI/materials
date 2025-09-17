@@ -11,6 +11,8 @@ Willkommen zu den Grundlagen des Scopes in JavaScript. Der Scope (dt. Geltungsbe
 
 - **ES6** bietet eine neue Möglichkeit, Variablen mithilfe des letSchlüsselworts zu deklarieren. Das letSchlüsselwort ähnelt dem varSchlüsselwort, mit dem Unterschied, dass diese Variablen einen blockierten Gültigkeitsbereich haben
 
+---
+
 ### 1. Global-Scope (Die oberste Ebene)
 
 Variablen, die im Global-Scope deklariert werden, sind überall im Code verfügbar. Sie befinden sich auf der obersten Ebene, außerhalb von Funktionen oder Code-Blöcken.
@@ -44,6 +46,8 @@ Der Block-Scope ist der Bereich innerhalb von geschweiften Klammern `{...}`. Daz
 
 Eine Variable ist nur in dem Scope verfügbar, in dem sie deklariert wurde, und in allen Scopes, die innerhalb davon liegen.
 
+---
+
 ## Node.js ES-Module
 
 Module sind eine Art, Code in separate, wiederverwendbare Dateien aufzuteilen. Das hilft uns, unseren Code zu organisieren, ihn sauberer zu halten und ihn in verschiedenen Projekten wiederzuverwenden.
@@ -53,6 +57,8 @@ Module sind eine Art, Code in separate, wiederverwendbare Dateien aufzuteilen. D
 **2. ES-Module (ESM)(`export /import`)**.
 
 **👉 Heute konzentrieren wir uns ausschließlich auf ES-Module(ESM)**
+
+---
 
 ### Warum und wie verwenden wir ES-Module?
 
