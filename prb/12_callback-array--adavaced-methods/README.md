@@ -151,7 +151,7 @@ console.log(evenNumbers); // Ausgabe: [10, 20, 30]
 
 Die Wahl zwischen **Advanced Array Methods** (wie `map()`, `filter()`, `reduce()`) und traditionellen **Loops** (`for`, `while`) hängt von den Anforderungen ab. Beide sind nützlich, aber sie unterscheiden sich in ihrer Anwendung und ihren Eigenschaften.
 
-#### **Wann du Advanced Array Methods verwenden solltest**
+#### 👉**Wann du Advanced Array Methods verwenden solltest**
 
 Advanced Array Methods sind für die **funktionale Programmierung** 🧑‍💻 konzipiert und bieten eine höhere Abstraktionsebene. Das bedeutet, dass sie sich auf das **"Was"** konzentrieren (z. B. "Ich möchte jedes Element umwandeln") und nicht auf das **"Wie"** (z. B. "Gehe von Index 0 bis zum Ende und führe eine Operation durch").
 
@@ -160,7 +160,7 @@ Advanced Array Methods sind für die **funktionale Programmierung** 🧑‍💻 
   - **_Weniger Fehleranfällig:_** Du musst dich nicht selbst um die Indizes oder die Endbedingung der Schleife kümmern, was häufige Fehler vermeidet.
   - **_Standardisierte Operationen:_** Sie sind für häufige Aufgaben wie das Filtern, Transformieren oder Reduzieren von Arrays optimiert.
 
-#### **Wann du klassische Loops verwenden solltest**
+#### 👉 **Wann du klassische Loops verwenden solltest**
 
 Klassische Loops geben dir mehr **Kontrolle** 🕹️ über den Iterationsprozess. Sie eignen sich besser für spezielle Anwendungsfälle, die von den Standardmethoden nicht abgedeckt werden.
 
