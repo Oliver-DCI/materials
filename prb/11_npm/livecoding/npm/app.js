@@ -3,7 +3,7 @@ import { faker } from "@faker-js/faker";
 import pico from "picocolors";
 import fs from "fs"; // Dieses Paket ist Teil vom Node.js, deswegen müssen wir es nicht installieren, Got sei Dank
 //
-// ## Wir speichern unsere Person in einer Datei
+// ## Wir speichern unsere Person in einer Variable
 const firstName = faker.person.firstName(); // Globale Variable
 const lastName = faker.person.lastName();
 
