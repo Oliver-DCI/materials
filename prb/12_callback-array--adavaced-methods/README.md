@@ -1,4 +1,4 @@
-# Arrow Funktion, Höhere Funktionen und Callbacks & advanced Array
+# Array Methoden `filter()` & `map()`
 
 ![The Magical Trio of JavaScript: Map, Filter, and Reduce](https://cdn.hashnode.com/res/hashnode/image/upload/v1719510547053/1ef392c1-0fd0-4a3b-9fdf-eef6f1e802be.png?w=1600&h=840&fit=crop&crop=entropy&auto=compress,format&format=webp)
 
