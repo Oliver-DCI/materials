@@ -60,11 +60,12 @@ let names = ["thommy", "andre", "gustav", "julia"];
 const temp = (name) => name[0].toUpperCase() + name.slice(1);
 
 const newName1 = myMap(names, (name) => name[0].toUpperCase() + name.slice(1));
-console.log("newName1", newName1);
+console.log("newName1", newName1); //  [ 'Thommy', 'Andre', 'Gustav', 'Julia' ]
 
 //---------------------------
 // #### array.map(callback)
-//
+// - Wir verwende ab sofort die Map-Methode
+// @array.map()
 //-----------------
 const newName2 = names.map((name) => name[0].toUpperCase() + name.slice(1));
-console.log("newName2", newName2);
+console.log("newName2", newName2); //  [ 'Thommy', 'Andre', 'Gustav', 'Julia' ]
