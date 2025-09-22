@@ -1,0 +1,112 @@
+{
+  "booksList": [
+    {
+      "title": "The Silent Spring",
+      "author": "Rachel Carson",
+      "genre": "Science",
+      "price": 125.75
+    },
+    {
+      "title": "The Catcher in the Rye",
+      "author": "J.D. Salinger",
+      "genre": "Fiction",
+      "price": 145.2
+    },
+    {
+      "title": "To Kill a Mockingbird",
+      "author": "Harper Lee",
+      "genre": "Fiction",
+      "price": 110.5
+    },
+    {
+      "title": "1984",
+      "author": "George Orwell",
+      "genre": "Fiction",
+      "price": 185.0
+    },
+    {
+      "title": "The Hobbit",
+      "author": "J.R.R. Tolkien",
+      "genre": "Fantasy",
+      "price": 199.99
+    },
+    {
+      "title": "The Great Gatsby",
+      "author": "F. Scott Fitzgerald",
+      "genre": "Fiction",
+      "price": 105.4
+    },
+    {
+      "title": "Pride and Prejudice",
+      "author": "Jane Austen",
+      "genre": "Fiction",
+      "price": 160.8
+    },
+    {
+      "title": "Faust",
+      "author": "Johann Wolfgang von Goethe",
+      "genre": "Drama",
+      "price": 133.7
+    },
+    {
+      "title": "Die Verwandlung",
+      "author": "Franz Kafka",
+      "genre": "Erzählung",
+      "price": 112.5
+    },
+    {
+      "title": "Der Zauberberg",
+      "author": "Thomas Mann",
+      "genre": "Roman",
+      "price": 178.9
+    },
+    {
+      "title": "Die Blechtrommel",
+      "author": "Günter Grass",
+      "genre": "Roman",
+      "price": 155.0
+    },
+    {
+      "title": "Das Parfum",
+      "author": "Patrick Süskind",
+      "genre": "Roman",
+      "price": 134.25
+    },
+    {
+      "title": "Effi Briest",
+      "author": "Theodor Fontane",
+      "genre": "Roman",
+      "price": 108.0
+    },
+    {
+      "title": "Der Steppenwolf",
+      "author": "Hermann Hesse",
+      "genre": "Roman",
+      "price": 149.99
+    },
+    {
+      "title": "Maria Stuart",
+      "author": "Friedrich Schiller",
+      "genre": "Drama",
+      "price": 190.75
+    },
+    {
+      "title": "Die unendliche Geschichte",
+      "author": "Michael Ende",
+      "genre": "Fantasy",
+      "price": 122.3
+    },
+    {
+      "title": "Homo Faber",
+      "author": "Max Frisch",
+      "genre": "Roman",
+      "price": 167.5
+    },
+    {
+      "title": "Die Physiker",
+      "author": "Friedrich Dürrenmatt",
+      "genre": "Drama",
+      "price": 119.2
+    }
+  ]
+}
