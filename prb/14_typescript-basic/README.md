@@ -107,8 +107,8 @@ Funktionen sind in sowohl JavaScript als auch TypeScript von großer Bedeutung. 
 [Mehr darüber lesen](./docs/functionen.md)
 
 ## Übungsaufgabe
-
-- [250924-prb-ts-variables-function](https://classroom.github.com/a/qnjWkPxi)
+https://classroom.github.com/a/SOVHrCBJ
+- [250924-prb-ts-variables-function](https://classroom.github.com/a/SOVHrCBJ)
 
 ## Referenz
 
