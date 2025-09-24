@@ -147,15 +147,4 @@ people.push(person3);
 console.log("object: ", people);
 ```
 
-## Übung
-
-1. Erstelle ein Array von Zahlen und Strings
-2. Füge neue Item hin.
-3. für die folgenden Arrays verwende die Array-Methoden für deine Lösung:
-
-   - **Verwende map()**: Eingabe :`["banane", "apfel", "orange", "mango"]`; Ausgabe: `["Banane", "Apfel", "Orange", "Mango"]`
-   - **Verwende filter()** Eingabe : `[1, 2, 5, 8, 12, 15, 17]`; Ausgabe: ` [1, 5, 15,  17]`;
-
-4. In dem Objekt in (3.5) finde die Person, die jünger als 18 Jahre ist.
-
 [zurück zur Hauptseite](../README.md)
