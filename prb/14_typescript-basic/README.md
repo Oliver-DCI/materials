@@ -106,7 +106,7 @@ Funktionen sind in sowohl JavaScript als auch TypeScript von großer Bedeutung. 
 
 [Mehr darüber lesen](./docs/functionen.md)
 
-## Übungsaufabe
+## Übungsaufgabe
 
 -
 
