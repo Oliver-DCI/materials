@@ -33,7 +33,7 @@ Der Union-Typ wird verwendet, um eine Variable oder einen Parameter so zu defini
 Diese Funktion kann entweder eine Zahl oder ein String akzeptieren und sie soll auch als Ruckgabewert eine Zahl oder ein string zurückgeben.
 
 ```ts
-function takeValue(value: number | string): number | string {..}
+function takeValue(value: number | string): number | string => {..}
 ```
 
 ### **3. Array mit Tupeln**
