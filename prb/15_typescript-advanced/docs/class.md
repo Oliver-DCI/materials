@@ -42,7 +42,7 @@ class Animal {
   }
 }
 const coco = new Pet("Coco", "Hund"); // Animal {name: "coco": species: "hund"}
-console.log(coco.getDetail()); // Hallo, mein Name ist Coco und ich bin Hund
+console.log(coco.getDetail()); // Hallo, mein Name ist Coco und ich bin ein Hund
 ```
 
 ### **3.3 Vererbung**
@@ -57,7 +57,7 @@ import { Animal } from "./Pet";
 
 class Cat extends Animal {
   constructor(name: string,) {
-    super(name, "Hund"); // super() ruft den Konstruktor der Oberklasse auf
+    super(name, "Katze"); // super() ruft den Konstruktor der Oberklasse auf
   }
   getInfo:():string {
     return super.getDetails();

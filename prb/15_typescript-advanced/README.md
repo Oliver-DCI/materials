@@ -101,17 +101,15 @@ console.log(person2); // Ausgabe { name: 'Nora', age: 30}
 #### **2.3 Erweitere von Typen**
 
 ```ts
-const Student =
-  Person &
-  {
-    studentId: string | number;
-    };
+type Student = Person & {
+  studentId: string | number;
+};
 
-const student1 : Student = {
-   name: "Tobi",
+const student1: Student = {
+  name: "Tobi",
   age: 20,
   studentId: "advgrt678990101",
-}
+};
 console.log(student1); // Ausgabe { name: "Tobi", age: 20, studentId: "advgrt678990101"}
 ```
 
