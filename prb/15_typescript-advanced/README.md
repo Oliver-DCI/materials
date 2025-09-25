@@ -160,8 +160,9 @@ const user2: Omit<User, "age" | "email"> = {
 
 ## Aufgaben
 
+- [250925-pbr-interface-types-class](https://classroom.github.com/a/RYCFShdU)
+
 ## Referenz
 
 - [ts docs](https://www.typescriptlang.org/)
 - [CodeCampus](https://www.codercampus.de/posts/typescript-tutorial-deutsch-vuejsseminar)
-- []()
