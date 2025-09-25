@@ -45,7 +45,7 @@ const coco = new Pet("Coco", "Hund"); // Animal {name: "coco": species: "hund"}
 console.log(coco.getDetail()); // Hallo, mein Name ist Coco und ich bin Hund
 ```
 
-### **3.3 Vererbung **
+### **3.3 Vererbung**
 
 **Vererbung** ermöglicht es, eine neue Klasse **(Unterklasse)** von einer bestehenden Klasse **(Basis- oder Oberklasse)** abzuleiten. Die Unterklasse erbt alle öffentlichen und geschützten Eigenschaften und Methoden der Oberklasse und kann eigene hinzufügen oder die geerbten überschreiben.
 
