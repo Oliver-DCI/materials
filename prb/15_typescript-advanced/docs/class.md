@@ -2,7 +2,7 @@
 
 Eine Klasse ist wie ein **Bauplan** oder eine **Vorlage**. um Objekte zu erstellen. Sie definiert die Struktur, also welche Eigenschaften **(Daten)** und **Methoden** (Funktionen) ein Objekt haben wird. Du erzeugst eine Instanz einer Klasse mit dem Schlüsselwort new.
 
-#### **3.1 Klassen-Grunlagen**
+#### **3.1 Klassen-Grundlagen**
 
 ```ts
 // ## Definition einer Basisklasse
@@ -45,7 +45,7 @@ const coco = new Pet("Coco", "Hund"); // Animal {name: "coco": species: "hund"}
 console.log(coco.getDetail()); // Hallo, mein Name ist Coco und ich bin Hund
 ```
 
-### **3.3 **
+### **3.3 Vererbung **
 
 **Vererbung** ermöglicht es, eine neue Klasse **(Unterklasse)** von einer bestehenden Klasse **(Basis- oder Oberklasse)** abzuleiten. Die Unterklasse erbt alle öffentlichen und geschützten Eigenschaften und Methoden der Oberklasse und kann eigene hinzufügen oder die geerbten überschreiben.
 
@@ -54,6 +54,7 @@ console.log(coco.getDetail()); // Hallo, mein Name ist Coco und ich bin Hund
 
 ```ts
 import { Animal } from "./Pet";
+
 class Cat extends Animal {
   constructor(name: string,) {
     super(name, "Hund"); // super() ruft den Konstruktor der Oberklasse auf
@@ -77,4 +78,3 @@ bamban.bark(); // !
 
 - [MDN-Klassen](https://developer.mozilla.org/de/docs/Web/JavaScript/Reference/Classes)
 - [Documnetation Classes- Typescript](https://www.typescriptlang.org/docs/handbook/2/classes.html)
-- 
