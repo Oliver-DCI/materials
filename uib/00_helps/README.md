@@ -1,59 +1,59 @@
-## Namenskonvention in der Programmierung
+# Helps
 
-Die folgenden Namen sind allesamt gültige Variablennamen in fast jeder Programmiersprache:
+## ✨ Namenskonventionen in der Programmierung: Der Stil-Guide für Deinen Code 🖋️
 
-- dogName
-- dog_name
-- DOG_NAME
-- dog-name
+Der Name einer Variable oder Funktion ist ihre Visitenkarte! Fast jede Programmiersprache erlaubt verschiedene Schreibweisen, aber die Wahl der richtigen Konvention ist entscheidend für die Lesbarkeit und die Einhaltung von Sprachstandards (Style Guides).
 
-- **Snake Case**
+- `dogName` (empfohlen in JS/Java)
+
+- `dog_name` (empfohlen in Python/SQL)
+
+- `DOG_NAME` (oft für Konstanten)
+
+- `dog-name` (empfohlen in CSS/HTML/URLs)
+
+**🐍 Snake Case**
+
+Bei **Snake Case** (`snake_case`) werden Wörter durch einen Unterstrich (`_`) getrennt.
 
 ```php
 user_id    // PHP, PYTHON
 ```
 
-- **Camel Case**
+**🐫 Camel Case**
+Camel Case (`camelCase`) zeichnet sich dadurch aus, dass das erste Wort klein geschrieben wird und jedes folgende Wort mit einem Großbuchstaben beginnt.
 
 ```js
-userID; // JS-, TS-Variablen
+userID; // JavaScript/TypeScript (Variablen, Funktionen),
 ```
 
-- **Kebab Case**
-  - CSS
-  ```css
-  header-main    /*  css-Selektoren */
-  ```
-  - HTML
-  ```html
-  header-main
-  <!--- HTML Dateien--->
-  ```
+**Kebab Case**
+Beim Kebab Case (`kebab-case`) werden alle Wörter klein geschrieben und mit einem Bindestrich (`-`) getrennt.
 
-```bash
-mkdir orddnername         # touch html.index
+```css
+
+.header-main {
+background: gray;
+}
+/*CSS-Selektoren, HTML-Attribute, URLs (im Webdesign)/*
+
 ```
 
-## Terminal Befehle
+## Wichtige Terminal-Befehle
 
-- **Ordner erstellen**
+Das Terminal ist Ihr mächtigstes Werkzeug, um das Betriebssystem direkt zu steuern. Eine saubere Arbeitsweise beginnt hier!
 
-```bash
-mkdir orddnername         # touch html.index
-```
-
-- **Datei erstellen**
-
-```bash
-touch dateiname         # touch html.index
-```
-
-- **Programm schließen**
-
-```bash
-pkill code         # vscode schließen
-sudo killall code  #  vscode schließen
-```
+**Dateisystem-Navigation und -Erstellung**
+| Aufgabe | Befehl (korrigiert/ergänzt) | Erklärung und wichtige Tipps |
+| ------------------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| 📂 Ordner erstellen | `mkdir projekt-name` | **Make Directory**: Erstellt einen neuen Ordner. Verwenden Sie Kebab Case (`-`) oder Snake Case (`_`), um Leerzeichen zu vermeiden. |
+| 🔄 Ordner wechseln | `cd projekt-name` | **Change Directory**: Wechselt in den angegebenen Ordner. Mit `cd ..` geht man einen Ordner nach oben. |
+| 📄 Datei erstellen | `touch index.html` | Erstellt eine **leere Datei** (z. B. `index.html` oder `styles.css`). Praktisch für den schnellen Start eines Projekts. |
+| 📋 Inhalt auflisten | `ls` oder `ls -la` | Zeigt Dateien und Ordner im aktuellen Verzeichnis. `-la` zeigt auch **versteckte Dateien** und Details. |
+| 📝 Datei bearbeiten | `nano datei.html` | Öffnet eine Datei im **einfachen Texteditor** direkt im Terminal. Mit `CTRL + O` speichern, mit `CTRL + X` beenden. |
+| 🚮 Datei löschen | `rm datei.html` | **Remove**: Löscht eine Datei. ⚠️ Vorsicht: Der Befehl hat **keinen Papierkorb**! Gelöschtes ist endgültig weg. |
+| 🗑️ Ordner löschen | `rm -r ordner-name` | Löscht einen Ordner und **alle Inhalte** darin. Verwenden Sie mit Bedacht, da dieser Vorgang nicht rückgängig gemacht werden kann. |
+| 📦 Node-Projekt starten | `npm init -y` | Erstellt eine `package.json` mit Standardwerten – ein schneller Start für JavaScript/Node.js-Projekte. |
 
 ## vscode einrichten
 
@@ -63,7 +63,6 @@ Durch die Erweiterungen kann unser Code besser aussehen und wir können ihn mit 
 
 - Liveserver
 - Prettier - code formatter
-- GitHub copilot
 
 ## Shortcuts for html
 
