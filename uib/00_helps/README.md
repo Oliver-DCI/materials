@@ -21,6 +21,7 @@ user_id    // PHP, PYTHON
 ```
 
 **🐫 Camel Case**
+
 Camel Case (`camelCase`) zeichnet sich dadurch aus, dass das erste Wort klein geschrieben wird und jedes folgende Wort mit einem Großbuchstaben beginnt.
 
 ```js
@@ -28,6 +29,7 @@ userID; // JavaScript/TypeScript (Variablen, Funktionen),
 ```
 
 **Kebab Case**
+
 Beim Kebab Case (`kebab-case`) werden alle Wörter klein geschrieben und mit einem Bindestrich (`-`) getrennt.
 
 ```css
@@ -50,7 +52,6 @@ Das Terminal ist Ihr mächtigstes Werkzeug, um das Betriebssystem direkt zu steu
 | 🔄 Ordner wechseln | `cd projekt-name` | **Change Directory**: Wechselt in den angegebenen Ordner. Mit `cd ..` geht man einen Ordner nach oben. |
 | 📄 Datei erstellen | `touch index.html` | Erstellt eine **leere Datei** (z. B. `index.html` oder `styles.css`). Praktisch für den schnellen Start eines Projekts. |
 | 📋 Inhalt auflisten | `ls` oder `ls -la` | Zeigt Dateien und Ordner im aktuellen Verzeichnis. `-la` zeigt auch **versteckte Dateien** und Details. |
-| 📝 Datei bearbeiten | `nano datei.html` | Öffnet eine Datei im **einfachen Texteditor** direkt im Terminal. Mit `CTRL + O` speichern, mit `CTRL + X` beenden. |
 | 🚮 Datei löschen | `rm datei.html` | **Remove**: Löscht eine Datei. ⚠️ Vorsicht: Der Befehl hat **keinen Papierkorb**! Gelöschtes ist endgültig weg. |
 | 🗑️ Ordner löschen | `rm -r ordner-name` | Löscht einen Ordner und **alle Inhalte** darin. Verwenden Sie mit Bedacht, da dieser Vorgang nicht rückgängig gemacht werden kann. |
 | 📦 Node-Projekt starten | `npm init -y` | Erstellt eine `package.json` mit Standardwerten – ein schneller Start für JavaScript/Node.js-Projekte. |
@@ -59,7 +60,7 @@ Das Terminal ist Ihr mächtigstes Werkzeug, um das Betriebssystem direkt zu steu
 
 **Erweiterungen für VScode installieren**
 
-Durch die Erweiterungen kann unser Code besser aussehen und wir können ihn mit anderen Entwicklern austauschen
+Durch die Erweiterungen kann unser Code besser aussehen und wir können ihn mit anderen Entwicklern. austauschen
 
 - Liveserver
 - Prettier - code formatter
@@ -98,7 +99,9 @@ Vscode bietet eine Grundlage zum Schreiben von HTML
 
 Emmet ist eine großartige Funktion in Visual Studio Code, die uns ermöglicht, schneller und effizienter HTML und CSS zu schreiben.
 
-Mit Emmet können Sie Ihren Workflow beschleunigen und schnelleren HTML- und CSS-Code schreiben. Experimentieren Sie mit verschiedenen Abkürzungen, um zu sehen, wie Sie sie am effektivsten nutzen können!
+Mit Emmet kannst du deinen Workflow beschleunigen und schnelleren HTML- und CSS-Code schreiben.
+
+Experimentiere mit verschiedenen Abkürzungen, um zu sehen, wie du sie am effektivsten nutzen kannst!
 
 - `!` und dann die Tab-Taste: Erzeugt ein grundlegendes HTML-Dokument.
 - `html:5` und dann die Tab-Taste: Erzeugt das Grundgerüst für ein HTML5-Dokument.

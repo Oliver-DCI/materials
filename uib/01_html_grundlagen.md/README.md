@@ -1,14 +1,16 @@
 # UIB Tag-1
 
-**Das sind unsere Ziele für heute**
+## Lernziele
 
 - **HTML:** Grundstruktur, Semantisches HTML (z.B. `<header>`, `<main>`), Block vs. Inline.
 - **CSS:** Einbindung, Syntax, die wichtigsten Selektoren (`.class`, `#id`).
-- **Das Box Model** (content padding, border, margin)
+- **Das Box Model** (`content`, `padding`, `border`, `margin`)
 
 ## 1. HTML-Grundstruktur
 
-**HTML** steht für **Hypertext Markup Language** und ist eine textbasierte Auszeichnungssprache zur Strukturierung von Webseiten. Mit HTML werden _Inhalte_ wie _Bilder_, _Texte_ oder _Tabellen_ strukturiert.
+**HTML** steht für **Hypertext Markup Language** und ist eine textbasierte Auszeichnungssprache zur Strukturierung von Webseiten.
+
+Mit HTML werden _Inhalte_ wie _Bilder_, _Texte_ oder _Tabellen_ strukturiert.
 
 **HTML ist das Skelett und die Sprache jedes Browsers**. Egal, ob sie später mit React, Angular oder einem CMS arbeiten – die zugrundeliegende Struktur ist _immer_**HTML**.
 
@@ -24,7 +26,7 @@
 
 **HTML ist das Skelett. CSS ist die Seele, die ihm Leben, Ästhetik und Funktionalität verleiht.**
 
-Du müsst CSS (**Cascading Style Sheets**) lernen, weil es das Werkzeug ist, das Inhalte für den Nutzer lesbar, visuell ansprechend und auf jedem Gerät zugänglich macht. Ohne CSS bleibt Ihre Webseite ein unformatiertes Textdokument.
+Es lonht sich CSS (**Cascading Style Sheets**) zu lernen, weil es das Werkzeug ist, das Inhalte für den Nutzer lesbar, visuell ansprechend und auf jedem Gerät zugänglich macht. Ohne CSS bleibt deine Webseite ein unformatiertes Textdokument.
 
 ### 2.1 Verbindung von CSS mit HTML
 
@@ -47,7 +49,7 @@ Die Syntax besteht aus **Selektoren** _(Wer soll gestylt werden?)_ und Deklarati
 
 ### 2.3 CSS-Selektoren und Kombinatoren
 
-Einfache Element-Selektoren reichen oft nicht aus. Fortgeschrittene Selektoren ermöglichen es Ihnen, **effizient**, **flexibel** und **wartbar** zu stylen.
+Einfache Element-Selektoren reichen oft nicht aus. Fortgeschrittene Selektoren ermöglichen es dir, **effizient**, **flexibel** und **wartbar** zu stylen.
 
 - Präzise Auswahl
 - Kombinatoren
@@ -74,13 +76,13 @@ Bevor wir die Boxen gestalten, müssen wir wissen, wie sie sich verhalten.
 - **Block:** `<div>`, `<h1>`, `<p>`, `<header>`
 - **Inline:** `<strong>`, `<a>`, `<span>`
 
-### 3.2 Das Box Model: Anatomie einer Box
+### 3.2 Das Box-Model
 
 ![Das Box Modell](./assets/box-modell.png)
 
 **Dies ist der Hauptfokus:**
 
-Visualisiere die Box von innen nach außen.
+#### Visualisiere die Box von `innen` nach `außen`.
 
 | Englisch | Deutsch                |
 | -------- | ---------------------- |
