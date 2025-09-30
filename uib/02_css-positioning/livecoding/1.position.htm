@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      /*-----------------------
+       * reset der Voreinstellunge
+       ------------------------*/
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+        /*border: 1px solid red;*/
+      }
+
+      /*-----------------------
+       * Main Styling
+       * ------------------------*/
+
+      body {
+        margin: 0 auto;
+        max-width: 800px;
+        font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS",
+          sans-serif;
+        line-height: 1.5;
+        height: 200vh;
+      }
+      .fixed-box {
+        padding: 15px 0;
+        width: 100%;
+        border: 1px solid rgb(103, 103, 218);
+        background-color: rgb(53, 53, 184);
+        color: whitesmoke;
+        position: fixed;
+        z-index: 100;
+      }
+
+      header {
+        top: 0;
+        left: 0;
+        & h1 {
+          text-align: center;
+        }
+      }
+
+      main {
+        margin-top: 100px;
+      }
+
+      footer {
+        bottom: 0;
+        left: 0;
+        text-align: center;
+      }
+      /*-----------------------
+       * Main Styling
+       * ------------------------*/
+
+      section {
+        background-color: beige;
+        margin: 20px;
+        border: 1px solid black;
+        padding: 10px;
+        & h2 {
+          color: rgb(56, 50, 50, 0.4);
+        }
+      }
+      .container-box {
+        padding: 10px;
+      }
+      .box {
+        width: 200px;
+        height: 200px;
+        border: 1px solid black;
+        text-align: center;
+        display: inline-block;
+      }
+      .box-standard {
+        background: rgb(206, 157, 206);
+      }
+      .box-static {
+        background-color: antiquewhite;
+        position: static;
+        left: 50px;
+        top: 50px;
+      }
+      .box-relativ {
+        background: rgb(161, 161, 96);
+        position: relative;
+        left: 0;
+        bottom: 25px;
+      }
+      #main-box-center {
+        height: 400px;
+      }
+      .parent-box {
+        position: relative;
+        background-color: aqua;
+        width: 500px;
+        height: 350px;
+        margin: 0 auto;
+      }
+      .child-box {
+        position: absolute;
+        background-color: rgb(135, 128, 128);
+        color: whitesmoke;
+        /* Jetzt möchten wir das Cild-Element zentrieren*/
+        transform: translate(-50%, -50%);
+        top: 50%;
+        left: 50%;
+      }
+    </style>
+    <title>Document</title>
+  </head>
+  <body>
+    <header class="fixed-box">
+      <h1>CSS Position</h1>
+    </header>
+    <main>
+      <section>
+        <h2>Position static</h2>
+        <div class="container-box">
+          <div class="box box-standard">standar</div>
+          <div class="box box-static">standard Static</div>
+          <div class="box box-standard">Standard</div>
+        </div>
+      </section>
+      <section>
+        <h2>Position Relativ (Bezug zu eigenem relative Position)</h2>
+        <div class="container-box">
+          <div class="box box-standard">standar</div>
+          <div class="box box-relativ">Position Relativ</div>
+          <div class="box box-standard">Standard</div>
+        </div>
+      </section>
+      <section id="main-box-center">
+        <h2>Zentrieren eines HTML-Elements</h2>
+        <div class="parent-box">
+          <div class="box child-box">Child-box</div>
+        </div>
+      </section>
+    </main>
+    <footer class="fixed-box">Meine Webseite - 2025</footer>
+  </body>
+</html>
