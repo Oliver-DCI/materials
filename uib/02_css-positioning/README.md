@@ -10,6 +10,10 @@
 
 - Verständnis von Offset-Eigenschaften (`top`, `right`, `bottom`, `left`) und Stack-Kontext (`z-index`).
 
+---
+
+![css position](https://cdn.hashnode.com/res/hashnode/image/upload/v1622462308884/fwFzqxheC.png)
+
 ### 1. `position`-Eigenschaften
 
 Hier ist eine strukturierte Tabelle mit allen wichtigen Informationen zu den CSS-Positionierungstypen. Ich habe sie erweitert um zusätzliche Hinweise sowie Beispielcodes, sodass die Unterschiede klar erkennbar sind:
