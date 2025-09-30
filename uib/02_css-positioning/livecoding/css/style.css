@@ -1,0 +1,166 @@
+* {
+  /* Styling Reset */
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/*================================ 
+ *
+ *  Header Bereich 
+ *==================================
+ */
+
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 70px;
+  background-color: beige;
+  z-index: 100;
+}
+
+.left-header-box {
+  float: left;
+  height: 100%;
+  width: 100px;
+  background-color: rgb(164, 126, 200);
+}
+
+.second-left-header-box {
+  display: inline-block;
+  height: 100%;
+  width: 200px;
+  background-color: rgb(173, 173, 118);
+}
+
+.right-header-box {
+  float: right;
+  height: 100%;
+  width: 200px;
+  background-color: rgb(164, 126, 200);
+}
+
+.center-text {
+  text-align: center;
+  line-height: 70px;
+}
+
+/*================================ 
+ *
+ *  Hero Bereich 
+ *==================================
+ */
+
+/* Hero-Bereich */
+.hero-container {
+  width: 100%;
+  height: 720px;
+  margin-top: 70px;
+  border: 1px solid orangered;
+}
+
+.left-hero-container {
+  float: left;
+  width: 50%;
+  height: 100%;
+  border: 4px solid orange;
+}
+
+.right-hero-container {
+  float: right;
+
+  width: 50%;
+  height: 100%;
+  border: 1px solid blue;
+}
+
+.center-left-hero-container {
+  display: block;
+  height: 100px;
+  width: 60%;
+  border: 4px solid green;
+
+  /* Horizontale Zentrierung mit margin auto */
+  margin-left: auto;
+  margin-right: auto;
+
+  /* Vertikale Zentrierung mit relativer Position */
+  /*   position: relative;
+  top: 300px; */
+
+  /* Alternativ zur relativer Position kann auch margin-top benutzt werden */
+  margin-top: 300px;
+}
+
+/* Hero-Container rechte Seite */
+.top-right-hero-container {
+  display: block;
+  height: 25%;
+  border: 1px solid orange;
+}
+
+.middle-right-hero-container {
+  display: block;
+  height: 50%;
+  width: 50%;
+  margin-left: auto;
+  margin-right: auto;
+  border: 4px solid green;
+}
+
+.bottom-right-hero-container {
+  display: block;
+  height: 25%;
+  border: 4px solid red;
+}
+
+/*================================ 
+ *
+ *  Middle container
+ *==================================
+ */
+
+div:nth-child(1) {
+  text-align: center;
+  padding: 10px;
+}
+/* Services-Bereich */
+.center-container {
+  width: 100%;
+  height: 720px;
+  border: 1px solid blue;
+
+  position: relative;
+}
+
+/* Vertikale & Horizontale Zentrierung mit transform */
+.center-container-child {
+  width: 100px;
+  height: 100px;
+  border: 1px solid pink;
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+/*================================ 
+ *
+ *  Last container
+ *==================================
+ */
+
+/* Fourth Container Area */
+.fourth-container {
+  width: 100%;
+  height: 720px;
+  border: 1px solid orange;
+}
+
+.fourth-container div {
+  float: left;
+  height: 100%;
+  width: 25%;
+  border: 1px solid black;
+}

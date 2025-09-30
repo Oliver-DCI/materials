@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <style>
       /*-----------------------
-       * reset der Voreinstellunge
-       ------------------------*/
+           * reset der Voreinstellunge
+           ------------------------*/
       * {
         padding: 0;
         margin: 0;
@@ -15,8 +15,8 @@
       }
 
       /*-----------------------
-       * Main Styling
-       * ------------------------*/
+           * Main Styling
+           * ------------------------*/
 
       body {
         margin: 0 auto;
@@ -24,7 +24,8 @@
         font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS",
           sans-serif;
         line-height: 1.5;
-        height: 200vh;
+        height: 250vh;
+        overflow: visible;
       }
       .fixed-box {
         padding: 15px 0;
@@ -46,6 +47,7 @@
 
       main {
         margin-top: 100px;
+        border: 1px solid black;
       }
 
       footer {
@@ -54,8 +56,8 @@
         text-align: center;
       }
       /*-----------------------
-       * Main Styling
-       * ------------------------*/
+           * Main Styling
+           * ------------------------*/
 
       section {
         background-color: beige;
@@ -110,6 +112,25 @@
         top: 50%;
         left: 50%;
       }
+      /*----------------
+      *. Element fixieren
+      -----------------------------*/
+      .fixed-element {
+        background-image: url(../assets/free-logo.png);
+        background-color: antiquewhite;
+        background-position: center;
+
+        background-size: cover;
+        border-radius: 10px;
+
+        position: sticky; /* statt fixed */
+        top: 80px; /* ab wann kleben */
+        width: 100px;
+        height: 50px;
+        margin-left: auto; /* rechtsbündig */
+        margin-right: 20px; /* Abstand vom Rand */
+        z-index: 100;
+      }
     </style>
     <title>Document</title>
   </head>
@@ -126,6 +147,7 @@
           <div class="box box-standard">Standard</div>
         </div>
       </section>
+
       <section>
         <h2>Position Relativ (Bezug zu eigenem relative Position)</h2>
         <div class="container-box">
@@ -137,10 +159,23 @@
       <section id="main-box-center">
         <h2>Zentrieren eines HTML-Elements</h2>
         <div class="parent-box">
-          <div class="box child-box">Child-box</div>
+          <div class="box child-box">Child</div>
+        </div>
+      </section>
+      <section>
+        <h2>Sticky Test</h2>
+        <div style="height: 1500px; border: 2px solid violet">
+          <div class="fixed-element"></div>
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Placeat,
+            asperiores corporis. Dignissimos ullam id expedita nemo, laudantium
+            perferendis dolorem aliquid repellendus mollitia ducimus possimus
+            voluptatibus distinctio itaque, asperiores quasi. Tempore.
+          </p>
         </div>
       </section>
     </main>
+
     <footer class="fixed-box">Meine Webseite - 2025</footer>
   </body>
 </html>

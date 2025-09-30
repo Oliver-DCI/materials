@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      /*-----------------------
+            * reset der Voreinstellunge
+            ------------------------*/
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+        /*border: 1px solid red;*/
+      }
+
+      /*-----------------------
+            * Main Styling
+            * ------------------------*/
+
+      body {
+        margin: 0 auto;
+        max-width: 800px;
+        font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS",
+          sans-serif;
+        line-height: 1.5;
+        height: 150vh;
+        background: beige;
+        font-size: 16px;
+      }
+      header {
+        color: gray;
+        background-color: antiquewhite;
+        padding: 10px 5px;
+        margin-bottom: 20px;
+        text-align: center;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+      }
+      section {
+        width: 50vw;
+        height: 50vh;
+        /* zentrieren*/
+        margin: 0 auto;
+      }
+      img {
+        width: 100%;
+      }
+      footer {
+        background-color: bisque;
+        padding: 20px 0;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        text-align: center;
+      }
+      main {
+        margin-top: 150px;
+      }
+      /*-----------------------
+      * Main Styling
+      * ------------------------*/
+      /* Mobile*/
+      @media (min-width: 375px) and (max-width: 575px) {
+        h1 {
+          font-size: 1.5rem;
+          color: white;
+        }
+        header {
+          background: violet;
+        }
+        footer {
+          background: violet;
+        }
+      }
+      /*Tablet*/
+      @media (min-width: 576px) and (max-width: 767px) {
+        h1 {
+          color: white;
+        }
+        header {
+          background-color: rgb(93, 93, 183);
+        }
+        footer {
+          background-color: rgb(93, 93, 183);
+          color: white;
+        }
+      }
+      /*Desktop*/
+      @media (min-width: 768px) {
+        h1 {
+          color: white;
+        }
+        header {
+          background-color: gray;
+        }
+        footer {
+          background-color: gray;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Welcome to my Responsive Website</h1>
+    </header>
+    <main>
+      <section>
+        <h2>Responsive Image</h2>
+
+        <picture>
+          <source media="(min-width: 768px)" srcset="../assets/bear.jpg" />
+          <source media="(min-width: 576px)" srcset="../assets/cat.jpg" />
+          <img src="../assets/duck.jpg" alt="Default Meine Ente" />
+        </picture>
+      </section>
+    </main>
+    <footer>
+      <p>&copy 2024 My responsive website</p>
+    </footer>
+  </body>
+</html>
