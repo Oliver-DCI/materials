@@ -220,6 +220,12 @@ Das vermeidet viele Media Queries und Breakpoints, weil die Elemente sich automa
 
 Manchmal ist das schwirig oder unmöglich, weil manche Elemente eine feste Breite haben müssen. In diesem Fall kann man Media Queries und Breakpoints verwenden.
 
+---
+
+## Aufgabe
+
+- [250930-uib-postion-background](https://classroom.github.com/a/47P4fLc3)
+
 ## Referenz
 
 - [ unsplash fotos Blumen](https://unsplash.com/de/s/fotos/blumne)
