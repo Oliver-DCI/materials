@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grid-item ausrichten</title>
+    <style>
+      * {
+        margin: 0;
+        box-sizing: border-box;
+        color: white;
+        border: 1px solid black;
+      }
+
+      body {
+        background: rgba(146, 134, 146, 0.483);
+        height: 100vh;
+        width: 100vw;
+      }
+
+      .container {
+        border: 1px solid blue;
+        display: grid;
+        height: 100%;
+        grid-template-columns: repeat(4, 100px); /*  Spalten */
+        grid-template-rows: repeat(4, 100px);
+        gap: 10px;
+
+        /* für die Reihe/horizontal */
+        /* für die Spalte/vertikal */
+
+        /* justify-content: center;
+         align-content: center; */
+        place-content: center;
+      }
+
+      .grid-item {
+        padding: 1rem;
+        background: rgba(52, 50, 50, 0.587);
+
+        /* display: flex;
+         justify-content: center;
+         align-items: center;
+ */
+        /* Grid for text alignment; */
+        display: grid;
+        /* justify-items: center;
+         align-items: center;
+ */
+        place-items: end center;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="container">
+      <div class="grid-item">1</div>
+      <div class="grid-item">2</div>
+      <div class="grid-item">3</div>
+      <div class="grid-item">4</div>
+      <div class="grid-item">5</div>
+      <div class="grid-item">6</div>
+      <div class="grid-item">7</div>
+      <div class="grid-item">8</div>
+      <div class="grid-item">9</div>
+      <div class="grid-item">10</div>
+      <div class="grid-item">11</div>
+      <div class="grid-item">12</div>
+      <div class="grid-item">13</div>
+      <div class="grid-item">14</div>
+      <div class="grid-item">15</div>
+      <div class="grid-item">16</div>
+    </main>
+  </body>
+</html>
