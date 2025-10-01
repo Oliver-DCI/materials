@@ -1,0 +1,168 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+body {
+  background-color: #efefef;
+  margin: 0 auto;
+}
+main {
+  background: beige;
+  width: 100%;
+  margin: 20px 30px;
+}
+
+h2 {
+  text-align: center;
+  padding: 20px;
+}
+
+/*-------------------------
+ navbereich 
+ ----------------------*/
+
+nav {
+  padding: 20px 0;
+  background-color: rgb(98, 98, 171);
+}
+
+nav ul {
+  display: flex;
+}
+ul > li {
+  list-style-type: none;
+}
+/*-------------------------
+ parent 
+ ----------------------*/
+
+#parent {
+  border: 1px solid black;
+  width: 100%;
+  padding: 20px;
+  height: 300px;
+
+  /* Flex einschalten  auf den Eletern*/
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+
+/*  ist ein KInd vom Parent */
+/*  aber child ist auch ein Parent vom 1,2,3,4 */
+.child {
+  width: 100px;
+  height: 100px;
+  border: 1px solid black;
+
+  /*  flex setzen auf die Kinder */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.grand-child {
+  font-weight: 700;
+  color: blueviolet;
+}
+
+.child:nth-child(1) {
+  background-color: green;
+}
+
+/* ---------------
+  Flex-grow 
+------------------*/
+.flex-container {
+  border: 1px solid black;
+  width: 600px;
+  padding: 20px;
+  height: 300px;
+
+  /* Flex einschalten  auf den Eletern*/
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+
+.flex-item {
+  width: 100px;
+  height: 100px;
+  border: 1px solid black;
+
+  /*  flex setzen auf die Kinder */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.flex-container .flex-item:nth-child(2) {
+  background-color: aqua;
+}
+
+.item-1 {
+  flex-grow: 2;
+}
+.item-2 {
+  flex-grow: 3;
+}
+.item-3 {
+  flex-grow: 1;
+}
+
+.item-4 {
+  flex-grow: 1;
+}
+
+/* -------------
+   Flex-shrink 
+   - Breite des Elterns achten, so dass  die Kinder
+   sich anpassen können
+ ---------------------*/
+.flex-shrink {
+  border: 1px solid black;
+  width: 600px; /*  BREITE */
+  padding: 20px;
+  height: 300px;
+
+  /* Flex einschalten  auf den Eletern*/
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.flex-item-1 {
+  width: 200px;
+  height: 200px;
+  border: 1px solid black;
+
+  /*  flex setzen auf die Kinder */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.item-11 {
+  background-color: violet;
+  flex-shrink: 2;
+}
+
+.item-22 {
+  flex-shrink: 4;
+}
+
+.item-33 {
+  flex-shrink: 2;
+  background-color: blue;
+  color: white;
+}
+
+.item-44 {
+  flex-shrink: 4;
+}
