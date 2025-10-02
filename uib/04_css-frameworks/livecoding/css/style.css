@@ -1,0 +1,104 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+/*---------------------------
+ Globale Farben für das Projekt
+---------------------------- */
+:root {
+  --bg-body: #efefef;
+  --bg-sidebar: #ffffff;
+  --bg-second-body: #ffffff;
+  --text-dark: #2c3e50;
+  --text-light: #7f8c8d;
+  --accent-primary: #3498db;
+  --accent-secondary: #1abc9c;
+}
+
+body {
+  /* Globale Einstellung */
+  /* Wenn ich die globalen Farbe verwenden möchte, dann
+     kann ich sie mit "var(--)" ansprechen
+  */
+  background: var(--bg-body);
+  min-width: 100vw;
+  min-height: 100vh;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  line-height: 1.5;
+  margin: 0 auto; /*  Kann man  machen*/
+
+  /*  Display :Grid verwenden  */
+  display: grid;
+  /*  aside, main footer header */
+  /*  1200px ;  1200 -200px := 1000 /4 := 250px */
+  /*     (repeat, 7fr) //==> 1f 1fr 1fr 1fr 1fr 1fr...  */
+  grid-template-columns: 150px 3fr 1fr;
+  grid-template-rows: 100px 1fr 100px;
+}
+
+header {
+  background: var(--accent-primary);
+  grid-column: 1/4; /*  Header beginnt in der Zelle 1 bis 4 */
+  grid-row: 1/2; /*  Header beginnt in der Spalte 1 bis 2 */
+
+  /* wir setzen unter flex: unsere Header-Bereich */
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  & h1 {
+    color: var(--accent-secondary);
+  }
+}
+
+/*----------------------- 
+ Nav
+ ------------------------ */
+header > * {
+  flex-grow: 1;
+}
+
+nav > ul {
+  height: 100%;
+
+  /* flex */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--accent-secondary);
+  padding: 20px;
+  border-radius: 5px;
+  list-style-type: none;
+  /* & li {
+    & a {
+      text-decoration: none;
+    }
+  } */
+}
+nav > ul > li > a {
+  text-decoration: none;
+}
+
+aside {
+  background-color: var(--bg-sidebar);
+  grid-column: 1/2;
+}
+
+main {
+  background-color: var(--bg-body);
+  grid-column: 2/4;
+}
+footer {
+  background-color: var(--accent-primary);
+  grid-column: 1/4;
+}
+
+@media (max-width: 600px) {
+  body {
+    display: flex;
+    flex-direction: column;
+  }
+  aside {
+    min-height: 200px;
+  }
+}
