@@ -63,6 +63,9 @@
 
 ## Referenz
 
+👉 [CSS-Rasterkurs – Das einzige Raster-Tutorial, das Sie jemals brauchen werden!](https://www.youtube.com/watch?v=JYfiaSKeYhE) (Ganz neue)
+👉 [Grid Stacking vs. Position Absolute – Was ist für Sie am besten?](https://www.youtube.com/watch?v=3Kf03veuJnc) (Ganz neue)
+
 - [CSS Tricks Flexbox Guide](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)
 - [Flexbox Froggy](https://flexboxfroggy.com/)
 - [Flexbox Zombies](https://mastery.games/flexboxzombies/)
