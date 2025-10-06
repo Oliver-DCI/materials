@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Anton",
+    "age": 18,
+    "hobbies": ["read", "write", "chil"],
+    "address": {
+      "street": "gran-street",
+      "zip": 12378,
+      "nr": 12
+    }
+  },
+  {
+    "name": "Jana",
+    "age": 28,
+    "hobbies": ["read"],
+    "address": {
+      "street": "White-street",
+      "zip": 120056,
+      "nr": 2
+    }
+  },
+  {
+    "name": "Mario",
+    "age": 18,
+    "hobbies": ["write", "chil"],
+    "address": {
+      "street": "Schiller-street",
+      "zip": 99763,
+      "nr": 26
+    }
+  }
+]
