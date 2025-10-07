@@ -47,7 +47,7 @@ console.log(">>>>>> resultTextContent", resultTextContent);
  * in der Klasse DEmo-Box möchten wir ein
  * Button hinzufügen
  */
-console.log("\n\n########## neues Elemnt hinzufügen");
+console.log("\n\n########## neues Ele`ment hinzufügen");
 
 const parent = document.querySelector(".demo-box");
 //console.log(parent);
