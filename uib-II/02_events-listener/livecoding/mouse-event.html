@@ -15,5 +15,29 @@
         <p class="text">Hallo Welt !</p>
       </div>
     </main>
+    <script>
+      // ## Das Box wird über seine Id angesprochen
+      const box = document.getElementById("box");
+      // ## Der Paragraf wir über seine Klasse angesprochen
+      const text = document.querySelector(".text");
+
+      // =========== Logik ===============
+      box.addEventListener("mouseover", () => {
+        box.style.padding = "10px";
+        box.style.background = "violet";
+        box.style.borderRadius = "10px";
+
+        // ## Text ändern
+        text.textContent = "Hi!";
+      });
+
+      // #### Type: mouserleave
+      box.addEventListener("mouseleave", boxLeave);
+
+      function boxLeave() {
+        box.style.background = "green";
+        text.style.color = "yellow";
+      }
+    </script>
   </body>
 </html>

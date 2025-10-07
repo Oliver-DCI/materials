@@ -14,10 +14,30 @@
       <p class="text">Dieser Text wird gerendert</p>
       <button
         id="btn"
-        class="bg-blue-600 text-white py-2 px-4 rounded cursor-pointer"
+        class="bg-blue-600 text-white py-2 px-4 rounded-xl cursor-pointer"
       >
         Click mich !
       </button>
     </main>
+    <script>
+      //=============== Click
+      // ## 1. wir rufen unsere HTML-Elemente oder Selektoren
+      const text = document.querySelector(".text");
+      const btn = document.getElementById("btn");
+
+      // ## 2. wir verwenden den Click-addEventListener
+      // ## als Callback-Funktion
+      btn.addEventListener("click", () => {
+        btn.textContent = "Das Button wurde geklickt! ";
+        btn.style.background = "violet";
+
+        //## wir änderen Styles unser Paragraf
+        // ## aus Zeile 24
+        text.style.color = "green";
+        text.style.fontWeight = "bold";
+        text.style.padding = "10px";
+        text.textContent = "Chao ";
+      });
+    </script>
   </body>
 </html>

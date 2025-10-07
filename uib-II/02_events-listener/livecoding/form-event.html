@@ -20,5 +20,25 @@
         />
       </form>
     </main>
+    <script>
+      // ## 1. Elementen ansprechen
+      const form = document.querySelector("form");
+      const inputFeld = document.querySelector("#inputFeld1");
+
+      // ==================== logik
+      // ##
+      if (inputFeld) {
+        inputFeld.addEventListener("change", (event) => {
+          console.log("Event-Obj", event); // schreib das gesamte Objekt
+          console.log("Aktuelles-Element", event.currentTarget); // Aktuelles HTML-Element
+          console.log("Name des Events:", event.type);
+          console.log("Aktuelles- Element:", event.target);
+          console.log("Aktueller Wert unserer Input: ", event.target.value);
+
+          // ### Schreib den aktuellen Wert unseres Inputfeldes
+          console.log(">>>>>>>>", inputFeld.value);
+        });
+      }
+    </script>
   </body>
 </html>
