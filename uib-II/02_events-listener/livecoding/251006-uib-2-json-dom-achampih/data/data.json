@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1001,
+    "name": "Apfel",
+    "color": "bg-red-500",
+    "img": "🍎",
+    "price": 1.99
+  },
+  {
+    "id": 1002,
+    "name": "Banane",
+    "color": "bg-yellow-400",
+    "img": "🍌",
+    "price": 0.89
+  },
+  {
+    "id": 1003,
+    "name": "Orange",
+    "color": "bg-orange-500",
+    "img": "🍊",
+    "price": 1.49
+  },
+  {
+    "id": 1004,
+    "name": "Zitrone",
+    "color": "bg-yellow-200",
+    "img": "🍋",
+    "price": 0.59
+  },
+  {
+    "id": 1005,
+    "name": "Traube",
+    "color": "bg-purple-500",
+    "img": "🍇",
+    "price": 3.49
+  },
+  {
+    "id": 1006,
+    "name": "Erdbeere",
+    "color": "bg-red-400",
+    "img": "🍓",
+    "price": 4.99
+  },
+  {
+    "id": 1007,
+    "name": "Kirsche",
+    "color": "bg-red-600",
+    "img": "🍒",
+    "price": 5.99
+  },
+  {
+    "id": 1008,
+    "name": "Pfirsich",
+    "color": "bg-orange-200",
+    "img": "🍑",
+    "price": 2.29
+  },
+  {
+    "id": 1009,
+    "name": "Ananas",
+    "color": "bg-yellow-100",
+    "img": "🍍",
+    "price": 3.99
+  },
+  {
+    "id": 1010,
+    "name": "Melone",
+    "color": "bg-green-300",
+    "img": "🍈",
+    "price": 6.99
+  },
+  {
+    "id": 1011,
+    "name": "Kiwi",
+    "color": "bg-green-600",
+    "img": "🥝",
+    "price": 1.19
+  },
+  {
+    "id": 1012,
+    "name": "Mango",
+    "color": "bg-orange-300",
+    "img": "🥭",
+    "price": 2.79
+  }
+]
