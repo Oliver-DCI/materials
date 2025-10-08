@@ -10,7 +10,7 @@
 
 <img src ="https://images.inc.com/uploaded_files/image/1920x1080/getty_106535542_970647970450096_67303.jpg" withd= "50%" alt= "promises">
 
-## 1. Callbacks vs. Promises: Der große Sprung
+## 1. Callbacks
 
 ### 1.1. Callbacks
 
@@ -42,7 +42,7 @@ asyncAufgabe1(function (ergebnis1) {
 });
 ```
 
-## 2 Promises
+## 2. Promises
 
 Ein **Promise** ist wie ein **formelles Versprechen** für ein zukünftiges Ergebnis: Es sagt uns, dass eine asynchrone Aufgabe **irgendwann** abgeschlossen sein wird.
 
@@ -78,20 +78,20 @@ const coffeeOrder = new Promise((resolve, reject) => {
 });
 ```
 
-## 2. Promises Konsumieren `
+### 2.1 Promises Konsumieren `
 
 Stell dir vor, eine komplexe Aufgabe ist nicht nur ein Schritt (Kaffee machen), sondern eine ganze Kette von Schritten (Kaffee machen ➡️ Milch aufschäumen ➡️ Kuchen backen ➡️ zur Kasse bringen). Um das elegant zu erledigen, brauchen wir Promise Chaining.
 
-### 2.1 `.then()` und `.catch()`- Ketten
+#### 2.1.1 `.then()` und `.catch()`- Ketten
 
 Diese Funktionen sind die Verarbeiter des Promises. Sie erlauben es uns, den asynchronen Ablauf flach und sequentiel zu steuern, ohne in die "Callback Hell" zurückzufallen.
 Die Methode `.then()` ist der Standardweg, um einen **erfolgreich erfüllten** (`fulfilled`/`resolved`) Promise-Wert entgegenzunehmen.
 
-#### 2.1.1 `.then()`: Die Weitergabe des Erfolgs
+#### 2.1.2 `.then()`: Die Weitergabe des Erfolgs
 
 erhält den Erfolgswert; kann selbst einen Wert oder ein neues Promise zurückgeben — dadurch Ketten möglich.
 
-#### 2.1.2 `catch`: Die zentrale Fehlerzentrale
+#### 2.1.3 `catch`: Die zentrale Fehlerzentrale
 
 `.catch()` fängt Fehler (**Fehler-Handler**) aus der Kette (auch aus vorherigen `.then()`s).
 
