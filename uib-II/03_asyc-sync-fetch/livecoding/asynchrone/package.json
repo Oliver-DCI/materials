@@ -1,0 +1,16 @@
+{
+  "name": "asynchrone",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bun build --watch index.ts --outdir dist",
+    "bun-watch": "bun run --watch index.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}
