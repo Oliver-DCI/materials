@@ -165,14 +165,6 @@ handleCoffeeOrder();
 console.log("Synchronous code continues running..."); // Wird sofort ausgeführt
 ```
 
-Vorteile: bessere Lesbarkeit, leichter zu debuggen. Nachteil: `try/catch` für Fehler.
-
-## 4. Fetch API — prak
-
-Sehr gern! Hier ist der Abschnitt zur **Fetch API** optimiert, prägnant zusammengefasst und erklärt, warum diese Werkzeuge essenziell sind.
-
----
-
 ## 4. Fetch API — 🌐
 
 Die `Fetch API` ist der moderne, Promise-basierte Standard für **HTTP-Anfragen** in JavaScript (Daten vom Server laden).
@@ -205,7 +197,7 @@ async function fetchTodo() {
 fetchTodo();
 ```
 
-**Typed Fetch (TypeScript)**
+**Fetch (TypeScript)**
 
 ```ts
 interface Todo {
