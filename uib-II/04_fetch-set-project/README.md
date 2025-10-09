@@ -27,8 +27,8 @@ project-root/
 │   ├── env/           # Umgebungsvariablen, Konfigurationen
 │   ├── types/         # Typdefinitionen (z. B. Recipe, Ingredient etc.)
 │   ├── components/    # Template- oder UI-Komponenten
-│   └── index.ts       # main, rendert die Anwendung
 │
+├── index.ts           # main, rendert die Anwendung
 ├── index.html         # HTML-Hauptdatei (enthält z. B. <div id="gallery">)
 ├── package.json       # Projektkonfiguration & Scripts
 ├── tsconfig.json      # TypeScript-Konfiguration
@@ -180,7 +180,7 @@ export function recipeCardTemplate(recipe: Recipe): string {
 }
 ```
 
-### 🔹 `src/index.ts`
+### 🔹 `index.ts`
 
 ```typescript
 import { fetchRecipes } from "./api/fetchRecipes";
