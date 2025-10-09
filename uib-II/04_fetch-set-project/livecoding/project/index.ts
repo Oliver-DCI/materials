@@ -20,9 +20,8 @@ async function main() {
     // ==================================
     // ### wir rufen unsere Funktion fetchRecipe aus der Datei api.ts
     const recipe = await fetchRecipe(url);
-    console.log(recipe);
+    //console.log(recipe);
 
-    
     // ============= Hier zeichnen wir unsere HTML und rufen wir
     // die Funktion RenderRecipes aus der Datei renserRecipes.ts
     /* 
@@ -35,11 +34,18 @@ async function main() {
       throw new Error("Die Daten sind nicht angekommen");
     }
     renderRecipes(recipe, parentDiv, recipeIndicator);
-    
-  } catch (error) {
+  } catch (error: any) {
     console.error("Ein Fehler ist eingetreten(main)");
-    return;
-    //##### text
+    if (parentDiv) {
+      parentDiv.innerHTML = `
+                        <div class="col-span-full p-8 bg-red-100 border border-red-400 text-red-700 rounded-lg shadow-lg">
+                            <p>Fehler beim Laden der App ${error.message}</p>
+                        </div>
+                    `;
+    }
+    if (recipeIndicator) {
+      return (recipeIndicator.textContent = "Laden fehlgeschlagen.");
+    }
   }
 }
 //main();
