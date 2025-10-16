@@ -169,7 +169,13 @@ curl -X POST \
 
 ![alt text](./assets/post-by-potsman.png)
 
-## Links
+---
+
+## Aufgabe
+
+- [251016-bep-rock-paper-scissors](https://classroom.github.com/a/FQjtFgO3)
+
+## Referenz
 
 - [The postman vs Code extension](https://marketplace.visualstudio.com/items?itemName=Postman.postman-for-vscode)
 - [express](https://expressjs.com/)
