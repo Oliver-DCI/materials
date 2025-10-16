@@ -4,7 +4,6 @@
     "name": "Hammer",
     "price": 6.99
   },
-
   {
     "id": 2,
     "name": "Schraubendreher",
@@ -15,10 +14,19 @@
     "name": "Wasserwaage",
     "price": 12.5
   },
-
   {
     "id": 4,
     "name": "Schleifpapier",
     "price": 2.25
+  },
+  {
+    "id": 5,
+    "name": "Taschenlampe",
+    "price": 8.5
+  },
+  {
+    "id": 6,
+    "name": "Holz",
+    "price": 11
   }
 ]

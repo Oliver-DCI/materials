@@ -1,4 +1,4 @@
-import express from "express";
+import express, { json } from "express";
 import type { Request, Response } from "express";
 import { loadProduct, saveProduct, type Product } from "./fs/read-write.ts";
 
@@ -11,6 +11,9 @@ const app = express();
 // ## 2. Port festlegen
 const port: number = 4000;
 
+// ## JSON pars die Daten aus dem Body
+// req.body
+app.use(express.json());
 /* 
 app.get("/", (req: Request, res: Response): void =>{
 
@@ -39,11 +42,9 @@ app.get("/api/products/:id", (req: Request, res: Response) => {
 
   // ## 1. Ist eine Numer die Id, di inder URL eingegeben wir
   if (isNaN(productId)) {
-    return res
-      .status(400)
-      .json({
-        message: "Ungültiges ID-Formal, die  ID muss vom Typ Number sein",
-      });
+    return res.status(400).json({
+      message: "Ungültiges ID-Formal, die  ID muss vom Typ Number sein",
+    });
   }
 
   // ## 2.  Falls das Produkt nicht gibt, dann müssen wir das Program beenden und
@@ -53,13 +54,54 @@ app.get("/api/products/:id", (req: Request, res: Response) => {
     (item) => item.id === productId
   );
   if (!product) {
-    return res
-      .status(404)
-      .json({
-        message: `Das Produckt mit Id ${productId} wurde nicht gefunden`,
-      });
+    return res.status(404).json({
+      message: `Das Produckt mit Id ${productId} wurde nicht gefunden`,
+    });
   }
   return res.status(200).json({ message: "successfully", product });
+});
+
+// ## Wir möchten ein neues Produkt in unserer Datenbk hinzufügen
+//### POST
+/* 
+"id": 1,
+    "name": "Hammer",
+    "price": 6.99
+*/
+
+let id = products.length + 1;
+app.post("/api/products", (req: Request, res: Response) => {
+  /* const name = req.body.name;
+  const price = req.body.price 
+  */
+  const { name, price } = req.body;
+  // !(name && price) === !name || !price
+  if (!name || typeof price !== "number") {
+    return res
+      .status(400)
+      .json({ message: "Name und Preis sind erforderlich" });
+  }
+
+  // ## Jetzt können wir unser neues Produkt anlegen
+  /* const newProdukt: Product = {
+    id: newId,
+    name: name,
+    price: price,
+  }; */
+
+  const newProdukt: Product = {
+    id: id++,
+    name,
+    price,
+  };
+
+  // ## Produkt muss zur Liste eingefügt werden
+  products.push(newProdukt);
+
+  // ## Neues Produkt zum DB speichern
+  saveProduct(products);
+
+  res.status(201).json({ message: "successfully", newProdukt });
 });
 
 //------------------------------------
