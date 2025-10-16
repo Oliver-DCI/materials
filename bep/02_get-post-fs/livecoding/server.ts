@@ -104,6 +104,46 @@ app.post("/api/products", (req: Request, res: Response) => {
   res.status(201).json({ message: "successfully", newProdukt });
 });
 
+//----------------------------
+//. Play play
+//--------------------------------
+/*
+- Spielen mit dem Server
+- Wir sollen eine Numer erraten, die durch den Server erstellt wurde.
+- User gibt eine Zahl: 5 und der Server antwortet mit : 1
+- Falls der User die Nummer erraten hat, hat er gewonnen, ansonsten hat er verloren
+- 
+ */
+
+app.post("/play", (req: Request, res: Response) => {
+  //const {deinZug} = req.body;
+  const spielZug = Number(req.body.spielZug);
+
+  if (isNaN(spielZug) || spielZug < 0 || spielZug > 5) {
+    return res.status(400).json({
+      message: "Ungültige Eingabe, gibt bitte Zahlen zwischen 0 und 5",
+    });
+  }
+
+  // ## lassen wir uns Munber zwischen 0 und 5 erstellen,
+  const randomNumber = Math.floor(Math.random() * 5) + 1;
+
+  // --------- logik ------
+  let result: string = "";
+  //## Falls der User die Nummer erraten hat, dann hat er gewonnen
+  if (randomNumber === spielZug) {
+    result = " Du hast gewonnen";
+  } else {
+    result = " Du hast verloren";
+  }
+
+  return res.status(201).json({
+    deinZug: spielZug,
+    serverZug: randomNumber,
+    result,
+  });
+});
+
 //------------------------------------
 // ## 3. Server starten
 app.listen(port, () =>
