@@ -1,0 +1,24 @@
+[
+  {
+    "id": 1,
+    "name": "Hammer",
+    "price": 6.99
+  },
+
+  {
+    "id": 2,
+    "name": "Schraubendreher",
+    "price": 4
+  },
+  {
+    "id": 3,
+    "name": "Wasserwaage",
+    "price": 12.5
+  },
+
+  {
+    "id": 4,
+    "name": "Schleifpapier",
+    "price": 2.25
+  }
+]
