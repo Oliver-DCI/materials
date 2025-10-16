@@ -2,9 +2,16 @@
   "name": "livecoding",
   "private": true,
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "@types/express": "^5.0.3"
+  },
+  "scripts": {
+    "dev": "bun --watch --smoll server.ts"
   },
   "peerDependencies": {
     "typescript": "^5"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
   }
 }
