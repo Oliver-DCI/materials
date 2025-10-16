@@ -4,11 +4,11 @@
 
 - **SetUp und Tools** Backend- Entwicklungsumgebung einrichten:
   - Funktionales Projekt mit **Bun**, **Typescrypt** und **Express** installieren.
-- **Theoretische Basis**: Server und $HTTP$ vestehen
+- **Theoretische Basis**: Server und **HTTP** vestehen
 - **Erstellen** eines minimalen Servers, Express-Anwendung starten
-- **$GET$** Implementieren
-- **$URL$-Params** nutzen, $GET$ mit $ID$ implementieren
-- **Fehlerbehandlung** **Status**: `$404 Not found$` und `$400 Bad Request$`
+- **GET** Implementieren
+- **URL-Params** nutzen, **GET** mit **ID** implementieren
+- **Fehlerbehandlung** **Status**: `404 Not found` und `400 Bad Request`
 
 ## 1\. Einführung
 
@@ -190,7 +190,9 @@ app.get("/products/:id", (req: Request, res: Response) => {
 **Das Backend ist der Server, der einen Anfrage engegennimmt und eine Antwort zurückschickt.**
 
 ## Aufgabe
+
 - [251015-be-basic-server-get](https://classroom.github.com/a/o9bj-gh-)
+
 ## Links
 
 - [Build an HTTP server using Express and Bun](https://bun.com/guides/ecosystem/express)
