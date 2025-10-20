@@ -1,0 +1,17 @@
+{
+  "name": "251016-bep-rock-paper-scissors-achampih",
+  "private": true,
+  "scripts": {
+    "dev": "bun --watch ./server.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/express": "^5.0.3"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
