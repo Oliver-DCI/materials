@@ -13,5 +13,15 @@
     "title": "Kochen !!!",
     "description": "Kartoffelsuppe, ich muss noch Kartofel kaufen",
     "id": "98b50f63-4c65-4daa-98a8-a5dd9abece8b"
+  },
+  {
+    "title": "lernen TS",
+    "description": "für die Klausur",
+    "id": "277ef9f9-b631-49e8-9f31-43eebef01946"
+  },
+  {
+    "title": "lernen PHP",
+    "description": "für mich selbst",
+    "id": "71ea1f06-a6e5-48af-8217-275471a211ab"
   }
 ]
