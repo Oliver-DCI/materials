@@ -79,6 +79,51 @@ app.post("/todos", (req: Request, res: Response) => {
     .json({ message: "Ein neues Objekt wurde erstellt", newTodo });
 });
 
+//## ********************
+//## PUT/: UPDATE
+// ## PUT/:id
+//## Ein vorhandes Objekt wird  aktualisiert
+//## ******************
+app.put("/todos/:id", (req: Request, res: Response) => {
+  // ## Id aus URL holen
+  //const {id} = req.params
+  const todoId = req.params.id;
+  const { title, description } = req.body;
+
+  if (!todoId) {
+    return res.status(404).json({ message: "Diese ist uns nicht bekannt" });
+  }
+
+  // ## Daten vom dem Body validieren
+  if (!title || !description) {
+    return res
+      .status(400)
+      .json({ message: " Title und Description sind erforderlich" });
+  }
+
+  const todoIndex = todos.findIndex((item) => item.id === todoId); // bei OK, [1], ansonst -1
+
+  if (todoIndex === -1) {
+    return res
+      .status(404)
+      .json({ message: `Das Todo mit der ID ${todoId} wurde nicht gefunden` });
+  }
+
+  //. ## Jetzt können wir unser Objekt update(aktualisieren), also wieder aus dem Body einlesen
+  const updateTodo: Todo = {
+    title,
+    description,
+    id: todoId,
+  };
+  todos[todoIndex] = updateTodo;
+
+  // ## update und speichern
+  saveTodo(todos);
+  // ## rückgabe
+  return res
+    .status(201)
+    .json({ message: "Das Objekt wurde aktualisiert", updateTodo });
+});
 app.listen(port, () =>
   console.log(`Im running in port http://localhost: ${port}`)
 );
