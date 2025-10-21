@@ -129,6 +129,9 @@ app.delete("/users/:id", (req: Request, res: Response) => {
 
 ---
 
+## Aufgabe
+- [251021-bep-crud-sever](https://classroom.github.com/a/o34ulC9g)
+
 ## Referenz
 
 - [How to Build a REST API with Node.js and TypeScript](https://medium.com/@holasoymalva/how-to-build-a-rest-api-with-node-js-and-typescript-3491ddd19f95)

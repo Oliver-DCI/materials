@@ -22,7 +22,7 @@ app.get("/todos", (req: Request, res: Response) => {
 });
 
 //## ********************
-//## GET/: ID Read
+//## GET/: ID Read✅
 //## Ein Objekt abrufen
 //## ******************
 
@@ -47,7 +47,7 @@ app.get("/todos/:id", (req: Request, res: Response) => {
 });
 
 //## ********************
-//## POST/: CREATE
+//## POST/: Create ✅
 //## Ein neues Objekt erstellen
 //## ******************
 app.post("/todos", (req: Request, res: Response) => {
@@ -79,11 +79,11 @@ app.post("/todos", (req: Request, res: Response) => {
     .json({ message: "Ein neues Objekt wurde erstellt", newTodo });
 });
 
-//## ********************
-//## PUT/: UPDATE
-// ## PUT/:id
-//## Ein vorhandes Objekt wird  aktualisiert
-//## ******************
+/*## *****************************************
+ ## PUT/: UPDATE ✅
+ ## PUT/:id
+ ## Ein vorhandes Objekt wird  aktualisiert
+ ## ******************************************/
 app.put("/todos/:id", (req: Request, res: Response) => {
   // ## Id aus URL holen
   //const {id} = req.params
@@ -91,7 +91,7 @@ app.put("/todos/:id", (req: Request, res: Response) => {
   const { title, description } = req.body;
 
   if (!todoId) {
-    return res.status(404).json({ message: "Diese ist uns nicht bekannt" });
+    return res.status(404).json({ message: "Diese Id ist uns nicht bekannt" });
   }
 
   // ## Daten vom dem Body validieren
@@ -119,17 +119,48 @@ app.put("/todos/:id", (req: Request, res: Response) => {
 
   // ## update und speichern
   saveTodo(todos);
-  // ## rückgabe
+  // ## Rückgabe nicht vergessen !!
   return res
     .status(201)
     .json({ message: "Das Objekt wurde aktualisiert", updateTodo });
 });
+
+//## **********************************************
+//## DELETE/: Delete
+// ## DELETE/:id
+//## Ein vorhandes Objekt wird  aus der Datenbank gelöscht
+//## ***********************************************
+app.delete("/todos/:id", (req: Request, res: Response) => {
+  // ## 1. Wir müssen uns die Id des Todos aus dem URL holen
+  const { id } = req.params;
+
+  // ## 2. Id prüfen
+  if (!id) {
+    return res
+      .status(404)
+      .json({ message: `Das Todo mit der ID ${id} ist uns nicht bekannt` });
+  }
+
+  // ## 3. Länge des Arrays Speichern
+  const lengthOfArray = todos.length;
+
+  // ## 4. Wir können das Array filtern, in dme wir uns alle Objekte, bis auf die
+  // ### 6, 5
+  todos = todos.filter((item) => item.id !== id);
+
+  // ## 5. Vergleichen wir das Array(Ob es Änderungen gab)
+
+  if (todos.length === lengthOfArray) {
+    return res.status(404).json({ message: `Das Todo wurde nicht gefunden` });
+  }
+  // ## die wir löschen möchten, zurückgeben lassen
+  saveTodo(todos);
+  // ## 6. Speichern und Rückgabe nicht vergessen
+  return res.status(200).send();
+  //return res.status(200).json({message: "ein Objekt wurde gelöscht"});
+});
+
+// ### Server starten
 app.listen(port, () =>
   console.log(`Im running in port http://localhost: ${port}`)
 );
-
-/* 
-app.get("/todos", (req: Request, res: Response)=>{
-
-})
-*/
