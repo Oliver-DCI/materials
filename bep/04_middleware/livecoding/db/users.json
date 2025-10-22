@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "id": "70bf32fd-57d3-4100-bc56-ae5c50396377",
+    "username": "Oli",
+    "password": "12341234354",
+    "email": "oli@test.de"
+  },
+  {
+    "id": "76add646-c634-4376-b843-109cfcf22f49",
+    "username": "Anton",
+    "password": "12341234354",
+    "email": "anton@test.de"
+  },
+  {
+    "id": "74c83964-0007-4b8c-8e0b-472e287e1ffc",
+    "username": "Gustav",
+    "password": "12341234354",
+    "email": "gustav@test.de"
+  },
+  {
+    "id": "78974a39-d10f-4126-9f9f-6bb172abe5f9",
+    "username": "Gustav",
+    "password": "12341234354",
+    "email": "anton@test.de"
+  },
+  {
+    "id": "1cdc0fc1-1302-45f8-ad65-4e45924e1b20",
+    "username": "Anton",
+    "password": "12341234354",
+    "email": "anton@test.de"
+  }
+]

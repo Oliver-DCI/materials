@@ -40,14 +40,14 @@ export function loadUsers(): User[] {
   }
 }
 
-// ## Diese Funktion speichert  neues  Produkt in die Datei products.json, im dem Ordner "db"
+// ## Diese Funktion speichert  neues  User in die Datei userss.json, im dem Ordner "db"
 export function saveUsers(users: User[]): void {
   try {
     fs.mkdirSync(path.dirname(USERS_PATH), { recursive: true });
 
     fs.writeFileSync(USERS_PATH, JSON.stringify(users, null, 2), "utf-8");
 
-    // ## Bestätigung bei einer neuen erfolreichen Produckterstellung
+    // ## Bestätigung bei einer neuen erfolreichen Usererstellung
     console.log("a new user was  saved");
   } catch (error: any) {
     console.error(`Error by saving  ${error.message}`);

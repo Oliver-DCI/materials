@@ -41,8 +41,29 @@ app.post("/api/users/register", validateData, (req: Request, res: Response) => {
     .json({ message: " ein neuer User wurde erstellt", newUser });
 });
 
+// =======================================================
 // ### Post : login
+app.post("/api/users/login", (req: Request, res: Response) => {
+  // ## 1. Felder aus dem Body holen
+  const { password, email } = req.body;
 
+  // ##2. Prüfe, Password
+  const findPassword = users.find((user) => user.password === password);
+  if (!password || !findPassword) {
+    return res
+      .status(400)
+      .json({ message: "Dein Password oder deine Email ist falsch" });
+  }
+
+  // ##3. Prüfe, email
+  const findEmail = users.find((user) => user.email === email);
+  if (!email || !findEmail) {
+    return res
+      .status(400)
+      .json({ message: "Dein Password oder deine Email ist falsch" });
+  }
+  return res.status(200).json({ message: "Du bist eingelogt" });
+});
 // ## Server Starten
 app.listen(port, () => {
   console.log(`Im runnin in port http://localhost.${port}`);
