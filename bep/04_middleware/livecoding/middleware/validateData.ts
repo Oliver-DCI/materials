@@ -1,10 +1,10 @@
 import type { Response, Request, NextFunction } from "express";
 import { loadUsers, type User } from "../fs/read-write";
 
-const users: User[] = loadUsers();
-
 export function validateData(req: Request, res: Response, next: NextFunction) {
-  const { username, password, email } = req.body;
+  const users: User[] = loadUsers();
+
+  const { username, password, email } = req.body as User;
 
   // ##1. wir validieren den Username
   if (!username || username.length < 2 || username.trim() === "") {
