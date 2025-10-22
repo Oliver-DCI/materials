@@ -64,14 +64,14 @@ function loggerMiddleware(req: Request, res: Response, next: NextFunction) {
 
 Middleware ermöglicht es, den Code **modular**, **wiederverwendbar** und **sauber zu halten**, indem sie zentrale Aufgaben von der eigentlichen Geschäftslogik trennt.
 
-| Anwendung             | Erklärung & $\text{CRUD}$-Relevanz                                                                                          | Beispiel                                                                      |
-| :-------------------- | :-------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------- |
-| **Datenverarbeitung** | Parsen und Umwandeln des $\text{Request\ Body}$ in ein lesbares **JS**-Objekt. **Absolut notwendig für POST und PATCH**     | `app.use(express.json())`;`                                                   |
-| **Authentifizierung** | Überprüfen der Anmeldedaten (`E-Mail`,`Passwort`). Findet der **Login** statt, bevor die eigentliche Route aufgerufen wird. | Überprüfung eines **Bearer\ Token** im **Header**.                            |
-| **Autorisierung**     | Prüfen, ob der authentifizierte **User** die Rechte für diese Aktion hat (z.B. nur **Admins** dürfen **User** löschen).     | `if (!req.user.isAdmin) return 403`;`                                         |
-| **Validierung**       | Prüfen der **Post**-Datenstruktur auf Vollständigkeit und Typen, bevor die Daten gespeichert werden.                        | Prüfen, ob **`req.body.email`** ein gültiger **String** ist.                  |
-| **Sicherheit**        | Schutz vor Überlastung ($\text{Rate\ Limiting}$) oder $\text{CORS}$ (**Cross-Origin Resource Sharing**).                    | `app.use(rateLimit({ ... }))`;`                                               |
-| **Fehlerbehandlung**  | Zentrale Abfangen von Laufzeitfehlern (**_500 Internal Server Error_**).                                                    | **Spezielle Fehler-Middleware** mit vier Argumenten: `(err, req, res, next)`. |
+| Anwendung             | Erklärung & $\text{CRUD}$-Relevanz                                                                                           | Beispiel                                                                      |
+| :-------------------- | :--------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------- |
+| **Datenverarbeitung** | Parsen und Umwandeln des $\text{Request\ Body}$ in ein lesbares **JS**-Objekt. **Absolut notwendig für POST, PATCH und PUT** | `app.use(express.json())`;`                                                   |
+| **Authentifizierung** | Überprüfen der Anmeldedaten (`E-Mail`,`Passwort`). Findet der **Login** statt, bevor die eigentliche Route aufgerufen wird.  | Überprüfung eines **Bearer\ Token** im **Header**.                            |
+| **Autorisierung**     | Prüfen, ob der authentifizierte **User** die Rechte für diese Aktion hat (z.B. nur **Admins** dürfen **User** löschen).      | `if (!req.user.isAdmin) return 403`;`                                         |
+| **Validierung**       | Prüfen der **Post**-Datenstruktur auf Vollständigkeit und Typen, bevor die Daten gespeichert werden.                         | Prüfen, ob **`req.body.email`** ein gültiger **String** ist.                  |
+| **Sicherheit**        | Schutz vor Überlastung ($\text{Rate\ Limiting}$) oder $\text{CORS}$ (**Cross-Origin Resource Sharing**).                     | `app.use(rateLimit({ ... }))`;`                                               |
+| **Fehlerbehandlung**  | Zentrale Abfangen von Laufzeitfehlern (**_500 Internal Server Error_**).                                                     | **Spezielle Fehler-Middleware** mit vier Argumenten: `(err, req, res, next)`. |
 
 ---
 
