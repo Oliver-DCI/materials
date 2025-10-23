@@ -116,5 +116,5 @@ app.post("/api/users/login", (req: Request, res: Response) => {
 });
 // ## Server Starten
 app.listen(port, () => {
-  console.log(`Im runnin in port http://localhost.${port}`);
+  console.log(`Im runnin in port http://localhost:${port}`);
 });
