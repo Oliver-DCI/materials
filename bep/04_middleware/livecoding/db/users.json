@@ -40,5 +40,17 @@
     "username": "Martha",
     "password": "12341234354ly",
     "email": "martha@test.de"
+  },
+  {
+    "id": "52614125-afd7-40c7-9251-be6bcbe3f161",
+    "username": "Sandra",
+    "password": "!12341234354kq",
+    "email": "sandra@test.de"
+  },
+  {
+    "id": "f6be37f8-28d3-441b-9397-1a64fd84af24",
+    "username": "Isabelle",
+    "password": "!123%&34354kq",
+    "email": "isabelle@test.de"
   }
 ]

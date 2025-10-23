@@ -10,7 +10,7 @@ const USERS_PATH = path.join(CURRENT_DIR, "..", "db", "users.json");
 
 export interface User {
   id: string;
-  password: string;
+  password?: string;
   email: string;
   username: string;
 }
