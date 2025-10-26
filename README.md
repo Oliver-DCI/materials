@@ -4,16 +4,15 @@
 - [User Interface Basic](https://github.com/dci-fw-tz-025-d01/materials/tree/main/uib)
 - [Backend-Server](https://github.com/dci-fw-tz-025-d01/materials/tree/main/bep)
 
-## ⏰ Unterrichtsplan bis 23.10
+## ⏰ Unterrichtsplan
 
-| **Zeit**      | **Inhalt**                                                   |
-| ------------- | ------------------------------------------------------------ |
-| 09:00 – 10:20 | **I Block Unterricht**                                       |
-| 10:20 – 10:30 | **Pause**                                                    |
-| 10:30 – 12:00 | **II Block Unterricht**                                      |
-| 12:00 – 12:30 | **Pause**                                                    |
-| 12:30 – 13:30 | **ILP - working individually on their tasks**                |
-| 13:30 – 14:00 | **ILP - attending in live rooms, getting support from SMEs** |
+| **Zeit**      | **Inhalt**              |
+| ------------- | ----------------------- |
+| 08:30 – 09:25 | **I Block Unterricht**  |
+| 09:25 – 09:35 | **I Pause**             |
+| 09:35 – 10:30 | **II Block Unterricht** |
+| 10:40 – 10:50 | **II Pause**            |
+| 10:50 – 11:40 | **II Block Unterricht** |
 
 Diese Repository enthält livecoding, Lösungen und Aufgaben
 
