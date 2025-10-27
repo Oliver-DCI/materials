@@ -1,11 +1,10 @@
 import express from "express";
 import type { Response, Request, NextFunction } from "express";
-//import { loggerMiddleware } from "./src/middleware/logger.ts";
 import calculateRouter from "./src/routes/calculatorRouter.ts";
 import { errorHandler } from "./src/middleware/errorHandler.ts";
 import CreateHttpError from "http-errors";
+import noticeRouter from "./src/routes/noticeRouter.ts";
 import morgan from "morgan";
-
 
 const app = express();
 const port: number = 3004;
@@ -16,6 +15,7 @@ app.use(morgan("dev"));
 
 // ## Router-middleware für den Endpoint: /api/calculator/sum
 app.use("/api/calculator/", calculateRouter);
+app.use("/api/notice", noticeRouter);
 
 //----------Endpoint notFound -----------------
 // ## Fallback-middleware

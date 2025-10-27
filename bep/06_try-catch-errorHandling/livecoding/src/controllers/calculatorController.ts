@@ -53,40 +53,33 @@ export const getSumofNumbers = async (
    */
     next(error);
   }
-
-  /* const { number1, number2 } = req.body;
-  // const number1: Number = req.body.number1;
-  //const number2: Number = req.body.number2; 
-  
-
-  // ##
-  if (isNaN(number1) || isNaN(number2)) {
-    return res.status(400).json({ msg: " Bitte gnur Zahlen ein" });
-  }
-
-  //## Logig, wenn beides Zahlen sind, dann kann man addieren
-  let result: number = number1 + number2;
-
-  // ##
-  return res.status(200).json({
-    msg: `Die Summe der Zahlen  ${number1} und ${number2} ist: ${result}`,
-  }); */
 };
 
 // ==============================
-export const getMultiplyofNumbers = (req: Request, res: Response) => {
-  /* const { number1, number2 } = req.body;
+export const getMultiplyOfNumbers = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  const { number1, number2 } = req.body;
 
-  // ##
-  if (isNaN(number1) || isNaN(number2)) {
-    return res.status(400).json({ msg: " Bitte gint nur Zahlen ein" });
+  try {
+    if (isNaN(number1) || isNaN(number2)) {
+      throw CreateHttpError(400, "Die Eingabe darf nur aus Zahlen bestehen");
+    }
+
+    if (number1.trim().length === 0 || number2.trim().length === 0) {
+      throw CreateHttpError(
+        400,
+        "Die Eingabe darf nur aus Zahlen bestehen, keine Strings"
+      );
+    }
+    const result: number = number1 * number2;
+    return res.status(200).json({
+      msg: "successfully",
+      Result: `die Multiplikation von ${number1} und ${number2} ergibt: ${result}`,
+    });
+  } catch (error) {
+    next(error);
   }
-
-  //## Logik, wenn beides Zahlen sind, dann kann man  multiplizieren
-  let result: number = number1 * number2;
-
-  // ##
-  return res.status(200).json({
-    msg: `Die Summe der Zahlen  ${number1} und ${number2} ist: ${result}`,
-  }); */
 };
