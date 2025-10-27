@@ -6,13 +6,13 @@
 
 ## ⏰ Unterrichtsplan
 
-| **Zeit**      | **Inhalt**              |
-| ------------- | ----------------------- |
-| 08:30 – 09:25 | **I Block Unterricht**  |
-| 09:25 – 09:35 | **I Pause**             |
-| 09:35 – 10:30 | **II Block Unterricht** |
-| 10:40 – 10:50 | **II Pause**            |
-| 10:50 – 11:40 | **II Block Unterricht** |
+| **Zeit**      | **Inhalt**               |
+| ------------- | ------------------------ |
+| 08:30 – 09:25 | **I Block Unterricht**   |
+| 09:25 – 09:35 | **I Pause**              |
+| 09:35 – 10:30 | **II Block Unterricht**  |
+| 10:40 – 10:50 | **II Pause**             |
+| 10:50 – 11:40 | **III Block Unterricht** |
 
 Diese Repository enthält livecoding, Lösungen und Aufgaben
 
