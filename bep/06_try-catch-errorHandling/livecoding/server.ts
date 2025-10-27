@@ -1,10 +1,12 @@
 import express from "express";
 import type { Response, Request, NextFunction } from "express";
-import calculateRouter from "./src/routes/calculatorRouter.ts";
 import { errorHandler } from "./src/middleware/errorHandler.ts";
 import CreateHttpError from "http-errors";
-import noticeRouter from "./src/routes/noticeRouter.ts";
 import morgan from "morgan";
+
+// ## Unsere Routes
+import noticeRouter from "./src/routes/noticeRouter.ts";
+import calculateRouter from "./src/routes/calculatorRouter.ts";
 
 const app = express();
 const port: number = 3004;
