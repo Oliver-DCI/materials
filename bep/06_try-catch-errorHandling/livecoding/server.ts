@@ -1,10 +1,12 @@
 import express from "express";
 import type { Response, Request, NextFunction } from "express";
-import { loggerMiddleware } from "./src/middleware/logger.ts";
+//import { loggerMiddleware } from "./src/middleware/logger.ts";
 import calculateRouter from "./src/routes/calculatorRouter.ts";
 import { errorHandler } from "./src/middleware/errorHandler.ts";
 import CreateHttpError from "http-errors";
 import morgan from "morgan";
+
+
 const app = express();
 const port: number = 3004;
 
@@ -12,18 +14,20 @@ const port: number = 3004;
 app.use(express.json());
 app.use(morgan("dev"));
 
-// ## Router-middleware für den Endpoint
+// ## Router-middleware für den Endpoint: /api/calculator/sum
 app.use("/api/calculator/", calculateRouter);
 
 //----------Endpoint notFound -----------------
-// Fallback-middleware
-//
+// ## Fallback-middleware
+// ## Falls es ein Endpunkt bzw. url nicht gefunden wird, bekommen wir eine Rückmeldung
+//.  dass dieser Nicht gibt.
+// ##  Dann wird an die globale Middleware weitergeleitet.
 app.use((req: Request, res: Response, next: NextFunction) => {
   return next(CreateHttpError("Endpoint not Found"));
 });
 
 //-----------ErrorHandler----------------
-// ## ErrorHandler rufen  wir hier IMMER ab.
+// ## ErrorHandler wird  IMMER hier abgerufen.
 app.use(errorHandler);
 
 //###

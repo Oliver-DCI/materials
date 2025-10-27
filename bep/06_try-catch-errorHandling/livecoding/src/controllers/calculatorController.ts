@@ -1,4 +1,3 @@
-import express from "express";
 import type { Response, Request, NextFunction } from "express";
 import type { Number } from "../types/typeNumber.ts";
 import CreateHttpError from "http-errors";
