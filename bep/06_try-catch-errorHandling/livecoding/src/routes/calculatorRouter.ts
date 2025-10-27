@@ -1,9 +1,12 @@
 import { Router } from "express";
-import { getMultiply, getSum } from "../controllers/calculatorController.ts";
+import {
+  getMultiplyofNumbers,
+  getSumofNumbers,
+} from "../controllers/calculatorController.ts";
 
 const router = Router();
 
-router.post("/sum", getSum);
-router.post("/multiply", getMultiply);
+router.post("/sum", getSumofNumbers);
+router.post("/multiply", getMultiplyofNumbers);
 
 export default router;
