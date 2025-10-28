@@ -139,12 +139,13 @@ SERVER_URL=http://localhost:${PORT}
 
 Nutze die Schnittstellenzusammenführung für die automatische Vervollständigung und die Behandlung nicht optionaler Zeichenfolgen.
 
-```bash
-## ./config/config.ts oder ./env.d.ts
+```json
+//## ./config/config.ts oder ./env.d.ts
+  declare module "bun" {
   interface Env {
     PORT: string;
-    SERVER_URL: string;
   }
+}
 
 ```
 

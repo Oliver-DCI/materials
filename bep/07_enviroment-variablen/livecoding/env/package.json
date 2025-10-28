@@ -1,12 +1,14 @@
 {
-  "name": "solver",
-  "private": true,
+  "name": "env",
+  "module": "index.ts",
+  "type": "module",
   "scripts": {
-    "start" : "bun --watch ./server.ts"
+    "start": "bun --watch ./server.ts"
   },
+  "private": true,
   "devDependencies": {
     "@types/bun": "latest",
-    "@types/express": "^5.0.3"
+    "@types/express": "^5.0.5"
   },
   "peerDependencies": {
     "typescript": "^5"
