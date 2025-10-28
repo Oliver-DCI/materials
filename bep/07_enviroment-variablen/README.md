@@ -67,7 +67,7 @@ Umgebungsvariablen dienen dazu, Konfigurationsdaten (wie **Ports** oder **Datenb
 Für die lokale Entwicklung ist die Verwendung einer `.env`-Datei im Stammverzeichnis deines Projekts der einfachste und gängigste Weg.
 **Wichtig:** Stelle sicher, dass du die `.env`-Datei zu deiner `.gitignore` hinzufügst, um zu verhindern, dass vertrauliche Daten **(Secrets)** im Repository gespeichert werden!
 
-### 2.\1 Umgebungsvariablen in Node.js installieren, setzen und einlesen
+### 2\.1 Umgebungsvariablen in Node.js installieren, setzen und einlesen
 
 1. **_Installiere den Modul für eine globale Verwendung_**
 
@@ -90,6 +90,7 @@ Diese Datei `.env` sollte alle erforderlichen Umgebungsvariablen in Schlüssel-W
 3. **_Importiere und verwende die Umgebungsvariablen_**
 
    ```ts
+   // ## Das ist für NPM
    import dotenv from "dotenv"; //
    dotenv.config(); // ## Diese Funktion liest die Datei `.env`, analisiert den Inhalt.
    const port = process.env.PORT; // ## Hier wird den Inhalt  von der Variable PORT
@@ -139,9 +140,9 @@ SERVER_URL=http://localhost:${PORT}
 Nutze die Schnittstellenzusammenführung für die automatische Vervollständigung und die Behandlung nicht optionaler Zeichenfolgen.
 
 ```bash
-## ./config/config.ts oder ./config/env.ts
+## ./config/config.ts oder ./env.d.ts
   interface Env {
-    PORT: number;
+    PORT: string;
     SERVER_URL: string;
   }
 
