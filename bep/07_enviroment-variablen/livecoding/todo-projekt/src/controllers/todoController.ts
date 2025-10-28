@@ -6,8 +6,9 @@ import CreateHttpError from "http-errors";
 
 // ## Laden wir unsere Todos
 let todos: Todo[] = loadTodo();
-
-// READ: GET
+//------------------------------
+// Todos: READ: GET/
+//-------------------------------
 export const getTodos = async (
   req: Request,
   res: Response,
@@ -21,6 +22,9 @@ export const getTodos = async (
   }
 };
 
+//----------------------
+// Create Todo: POST
+//--------------------------
 export const createTodo = async (
   req: Request,
   res: Response,
@@ -59,6 +63,33 @@ export const createTodo = async (
     next(error);
   }
 };
+
+//---------------------
+// Delete Todo: DELETE
+//-----------------------
+export const deleteTodo = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  try {
+    const todoId = req.params.id;
+    const lengthOfTodo = todos.length;
+
+    todos = todos.filter((item) => item.id !== todoId);
+    if (lengthOfTodo === todos.length) {
+      throw CreateHttpError(
+        404,
+        `Das Todo mit der Id ${todoId} wurde nicht gefunden`
+      );
+    }
+    await writeAllTodos(todos);
+    return res.json({ msg: "Ein Todo wurde gelöscht" });
+  } catch (error) {
+    next(error);
+  }
+};
+
 /* 
 const getTodos = async(req:Request, res:Response, next: NextFunction) =>{
 try {

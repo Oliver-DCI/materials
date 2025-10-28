@@ -1,11 +1,16 @@
 // ## Das ist nur die Endpointe
 import { Router } from "express";
-import { createTodo, getTodos } from "../controllers/todoController";
+import {
+  createTodo,
+  deleteTodo,
+  getTodos,
+} from "../controllers/todoController";
 
 const router = Router();
 
 router.get("/", getTodos);
 router.post("/", createTodo);
+router.delete("/:id", deleteTodo);
 //router.put()
-//router.proppatch()
+//router.patch()
 export default router;
