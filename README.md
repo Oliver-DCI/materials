@@ -1,8 +1,8 @@
 ## Themen-Übersicht
 
 - [Programing Basic advanced](https://github.com/dci-fw-tz-025-d01/materials/tree/main/05_prb)
-- [User Interface Basic](https://github.com/dci-fw-tz-025-d01/materials/tree/main/02_uib)
-- [User Interface advanced](https://github.com/dci-fw-tz-025-d01/materials/tree/main/04_uib)
+- [User Interface Basic](https://github.com/dci-fw-tz-025-d01/materials/tree/main/02_uib-I)
+- [User Interface advanced](https://github.com/dci-fw-tz-025-d01/materials/tree/main/04_uib-II)
 - [Backend - Server](https://github.com/dci-fw-tz-025-d01/materials/tree/main/06_bep)
 
 ## ⏰ Unterrichtsplan
