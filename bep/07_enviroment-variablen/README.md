@@ -159,6 +159,8 @@ app.listen(port, ()=>console.log(`I am running in PORT: ${hostname}`) )
 
 ## Aufgabe
 
+- [251028-bep-env-bun](https://classroom.github.com/a/M6aDunYC)
+
 ## Referenz
 
 - [Environment Variables](https://bun.com/docs/runtime/environment-variables)
