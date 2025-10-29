@@ -9,6 +9,9 @@ const app = express();
 const port = Bun.env.PORT ? Number(Bun.env.PORT) : 4005; // process.env
 const serverUrl = `http://localhost:${port} `;
 
+// 1. Frontend: Statische Dateien servieren (CORS-Lösung!)
+app.use(express.static("public"));
+
 //## Globale middlewares
 app.use(express.json()); // wichtig für den Body
 app.use(morgan("dev"));
