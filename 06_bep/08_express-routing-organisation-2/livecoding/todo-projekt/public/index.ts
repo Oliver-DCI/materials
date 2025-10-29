@@ -15,7 +15,7 @@ async function fetchTodos(): Promise<Todo[]> {
 
     // ## Prüf, ob die Daten angekommen sind
     if (!response.ok) {
-      throw new Error("Di Daten konnten nicht geladen werden");
+      throw new Error("Die Daten konnten nicht geladen werden");
     }
     const data = await response.json();
     //console.log(data.todos[0]);
