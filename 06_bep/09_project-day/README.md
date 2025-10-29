@@ -41,8 +41,8 @@
       "module": "src/index.ts",
       "type": "module",
       "scripts": {
-        "dev": "bun --watch src/index.ts",
-        "start": "bun src/index.ts"
+        "dev": "bun --watch server.ts",
+        "start": "bun server.ts"
       },
       ...
     }
