@@ -99,6 +99,10 @@ bun dev
 
 Die Anwendung sollte unter `http://localhost:<PORT>` verfügbar sein (standardmäßig Port 3000).
 
-```
+## Teste dein Projekt mit:
+
+- Thunder-Client
+- Postman
+- Imsomnia
+
 **Viel Spaß**
-```
