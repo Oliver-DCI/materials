@@ -19,7 +19,7 @@
 
     ```bash
     bun add express morgan uuid
-    bun add -d @types/express @types/morgan @types/uuid @types/node
+    bun add -d @types/express @types/morgan @types/uuid
     ```
 
 3.  **`.env` Datei erstellen:**
