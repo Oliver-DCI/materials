@@ -1,4 +1,4 @@
-# **Mini-CRUD-Projekt** mit **Bun, TypeScript und Express**
+# 😎 **Mini-CRUD-Projekt** mit **Bun, TypeScript und Express**
 
 ## 🚀 Projekt-Setup und Abhängigkeiten
 
@@ -38,7 +38,7 @@
     ```json
     {
       "name": "mini-crud-app",
-      "module": "src/index.ts",
+      "module": "server.ts",
       "type": "module",
       "scripts": {
         "dev": "bun --watch server.ts",
@@ -53,7 +53,7 @@
 
     ```bash
     mkdir -p src/{controllers,routes,services,types}
-    touch src/index.ts src/types/User.ts
+    touch src/index.ts src/types/user.ts
     ```
 
 ---
@@ -89,7 +89,7 @@ mini-crud-app/
 - **Sprache:** TypeScript
 - **Middleware:** Morgan (Logging), uuid (IDs)
 
-## Starte dein Projekt
+## 🔁 Starte dein Projekt
 
 Um die Anwendung im Entwicklungsmodus mit automatischer Aktualisierung zu starten:
 
@@ -105,4 +105,4 @@ Die Anwendung sollte unter `http://localhost:<PORT>` verfügbar sein (standardm�
 - Postman
 - Imsomnia
 
-**Viel Spaß**
+**👨🏻‍💻👩🏻‍💻Viel Spaß😎**
