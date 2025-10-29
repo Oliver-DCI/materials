@@ -12,7 +12,7 @@
   {
     "id": "1bfea8e1-b897-4b2b-bbc1-2112bd5218c6",
     "title": "Caffe kochen",
-    "completed": false
+    "completed": true
   },
   {
     "id": "3293f2bd-f2f0-4bab-bafb-e53db729fa2a",
@@ -23,5 +23,30 @@
     "id": "89c125f5-d036-4e5f-a743-603559342992",
     "title": "ein Repo estellen für mein Projekt",
     "completed": true
+  },
+  {
+    "id": "713bc7f5-834a-42d8-96ea-73ae7554ceb7",
+    "title": "dddddd",
+    "completed": false
+  },
+  {
+    "id": "6828ba6e-ddcc-4d70-a8d1-dec4bcf7e467",
+    "title": "Maria treffen auf dem Park",
+    "completed": false
+  },
+  {
+    "id": "6b91444f-b179-405b-99b5-ef8e42e7a8af",
+    "title": "Sandra treffen zum Kaffee-Trinken",
+    "completed": false
+  },
+  {
+    "id": "453e4c7c-4054-4641-b3cb-7da36c184fd9",
+    "title": "David Treffen",
+    "completed": false
+  },
+  {
+    "id": "6849a733-2197-4503-b66d-ebba6090181f",
+    "title": "Aufgabe erstellen für morgen",
+    "completed": false
   }
 ]

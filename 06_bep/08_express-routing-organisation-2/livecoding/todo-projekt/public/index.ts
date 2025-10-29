@@ -18,14 +18,45 @@ async function fetchTodos(): Promise<Todo[]> {
       throw new Error("Di Daten konnten nicht geladen werden");
     }
     const data = await response.json();
-    console.log(data);
+    //console.log(data.todos[0]);
 
-    return data;
+    // ## Data ist ein Objekt, deswegen müssen wir ins Objekt gehen
+    // ## Damit wir die Todos ansprechen können.
+    return data.todos;
   } catch (error) {
     console.error("Fehler beim Hochladen", error);
     return [];
   }
 }
+// ## Neues Todo erstellen
+// ## wir simulieren hier die Post-Methode
+// localhost:4000/todos/todo
+async function createTodo(title: string): Promise<void> {
+  try {
+    // ## Todo wird gefetcht
+    const response = await fetch("/api/todos/", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ title }),
+    });
+    // wir müssen prüfen, ob das Todo angekommen
+    if (!response.ok) {
+      throw new Error("Das Todo konnte nicht erstellt werden");
+    }
+    //## Dann, wir müssen das Todo erstellen
+    const newTodo = (await response.json()) as Todo;
+    console.log("newTodo", newTodo);
+
+    //## speichern und schicken
+    renderTodo(newTodo);
+    todoInput.value = "";
+  } catch (error) {
+    console.error("Fehler beim Todo erstellen", error);
+  }
+}
+
 // ## Erstellt das HTML-Element für ein einzelnes Todo.
 function renderTodo(todo: Todo): void {
   const li = document.createElement("li");
@@ -47,13 +78,23 @@ function renderTodo(todo: Todo): void {
   todoList.appendChild(li);
 }
 
-/* const renderLoadTodos = async (): Promise<void> => {
-  const todos = await fetchTodos();
-  todos.forEach(renderTodo);
-}; */
+// ## GET-Methode in Frontend
 async function renderLoadTodos(): Promise<void> {
   todoList.innerHTML = "";
   const todos = await fetchTodos();
+
   todos.forEach(renderTodo);
 }
+
+//### wir müssen hier mithilfe des Formulars bzw. des Inputs zu unsere Todos hinzufügen
+todoForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const newTodoTitle = todoInput.value.trim();
+  if (newTodoTitle) {
+    console.log(newTodoTitle);
+
+    createTodo(newTodoTitle);
+  }
+});
+
 renderLoadTodos();
