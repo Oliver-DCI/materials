@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Fullstack Todo-Liste</title>
+    <!-- <link rel="stylesheet" href="styles.css" /> -->
+  </head>
+  <body class="bg-gray-100 p-8">
+    <div class="max-w-md mx-auto bg-white p-6 rounded-xl shadow-lg">
+      <h1 class="text-3xl font-bold mb-4 text-gray-800">Deine Todos</h1>
+
+      <form id="todo-form" class="flex gap-2 mb-6">
+        <input
+          type="text"
+          id="todo-input"
+          placeholder="Was muss erledigt werden?"
+          required
+          class="flex-grow p-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500"
+        />
+        <button
+          type="submit"
+          class="bg-blue-600 text-white p-2 rounded-lg hover:bg-blue-700 transition duration-150"
+        >
+          Hinzufügen
+        </button>
+      </form>
+
+      <ul id="todo-list" class="space-y-3"></ul>
+    </div>
+
+    <script type="module" src="./dist/index.js"></script>
+  </body>
+</html>
