@@ -1,4 +1,3 @@
-// Nutzt das Backend-Interface für Typsicherheit im Frontend
 interface Todo {
   id: string;
   title: string;

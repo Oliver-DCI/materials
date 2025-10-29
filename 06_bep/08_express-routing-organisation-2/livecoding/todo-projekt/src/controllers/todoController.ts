@@ -55,6 +55,7 @@ export const createTodo = async (
     // ## pushen und speichern
     todos.push(newTodo);
     await writeAllTodos(todos);
+
     return res.status(201).json({
       msg: "successfully",
       newTodo: newTodo,
@@ -74,17 +75,16 @@ export const deleteTodo = async (
 ) => {
   try {
     const todoId = req.params.id;
-    const lengthOfTodo = todos.length;
 
-    todos = todos.filter((item) => item.id !== todoId);
-    if (lengthOfTodo === todos.length) {
-      throw CreateHttpError(
-        404,
-        `Das Todo mit der Id ${todoId} wurde nicht gefunden`
-      );
+    // findIndex(): todoIndex :=10 oder -1: Dieser Index gibt es nicht
+    const todoIndex = todos.findIndex((item) => item.id === todoId);
+
+    if (todoIndex === -1) {
+      throw CreateHttpError(404, "Das Todo wurde nicht gefunden");
     }
+    todos.splice(todoIndex, 1);
     await writeAllTodos(todos);
-    return res.json({ msg: "Ein Todo wurde gelöscht" });
+    return res.json();
   } catch (error) {
     next(error);
   }

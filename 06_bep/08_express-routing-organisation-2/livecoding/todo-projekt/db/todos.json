@@ -13,5 +13,15 @@
     "id": "1bfea8e1-b897-4b2b-bbc1-2112bd5218c6",
     "title": "Caffe kochen",
     "completed": false
+  },
+  {
+    "id": "3293f2bd-f2f0-4bab-bafb-e53db729fa2a",
+    "title": "ein Buch lesen ",
+    "completed": true
+  },
+  {
+    "id": "89c125f5-d036-4e5f-a743-603559342992",
+    "title": "ein Repo estellen für mein Projekt",
+    "completed": true
   }
 ]

@@ -6,7 +6,7 @@ import morgan from "morgan";
 import todoRouter from "./src/routes/todoRouter";
 
 const app = express();
-const port = Bun.env.PORT ? Number(Bun.env.PORT) : 4005;
+const port = Bun.env.PORT ? Number(Bun.env.PORT) : 4005; // process.env
 const serverUrl = `http://localhost:${port} `;
 
 //## Globale middlewares
