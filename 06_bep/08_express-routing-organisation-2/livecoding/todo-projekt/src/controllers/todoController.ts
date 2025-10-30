@@ -41,6 +41,7 @@ export const createTodo = async (
     }
 
     if (!title || title.trim().length === 0) {
+      // return next(CreateHttpError(400, "Title ist erforderlich"));
       throw CreateHttpError(400, "Title ist erforderlich");
       //return res.status(400).json({ msg: "Title ist erforderlich" });
     }
