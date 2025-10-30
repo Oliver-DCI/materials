@@ -48,5 +48,15 @@
     "id": "6849a733-2197-4503-b66d-ebba6090181f",
     "title": "Aufgabe erstellen für morgen",
     "completed": false
+  },
+  {
+    "id": "c86d3541-5c7c-4a56-a51f-fae18a956052",
+    "title": "Typescript lernen mit Oliver",
+    "completed": false
+  },
+  {
+    "id": "444c93d2-a3e6-4d68-8435-6d0f4e3c1df8",
+    "title": "Tailwinds lernen",
+    "completed": true
   }
 ]
