@@ -41,7 +41,7 @@
       "module": "server.ts",
       "type": "module",
       "scripts": {
-        "dev": "bun --watch server.ts",
+        "dev": "bun --watch ./server.ts",
         "start": "bun server.ts"
       },
       ...
@@ -53,7 +53,7 @@
 
     ```bash
     mkdir -p src/{controllers,routes,services,types}
-    touch src/index.ts src/types/user.ts
+    touch sever.ts  env.d.ts src/types/todo.ts
     ```
 
 ---
@@ -65,7 +65,7 @@ Deine Ordnerstruktur sollte nun ungefähr so aussehen:
 ```bash
 mini-crud-app/
 ├── node_modules/
-├── db                  # Falls Notwendig (todos.json)
+├── db/                  # Falls Notwendig (todos.json)
 ├── src/
 │   ├── controllers/    # Geschäftslogik und Request-Handling
 │   ├── routes/         # Routen-Definition (z.B. user.routes.ts)
