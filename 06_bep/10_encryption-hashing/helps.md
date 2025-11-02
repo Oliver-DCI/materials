@@ -6,8 +6,23 @@ openssl rand -base64 64
 
 ```
 
-Natürlich 🙂 — hier ist die Tabelle kompakt in **zwei Zeilen**:
+## controller
 
-|           Nr. |   1 |   2 |   3 |   4 |   5 |   6 |   7 |   8 |   9 |  10 |  11 |  12 |  13 |  14 |  15 |  16 |  17 |  18 |  19 |  20 |  21 |  22 |  23 |  24 | 25  | 26 |
-| ------------: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: |-- |
-| **Buchstaben** |   a |   b |   c |   d |   e |   f |   g |   h |   i |   j |   k |   l |   m |   n |   o |   p |   q |   r |   s |   t |   u |   v |   w |   x | y   | z|
+```ts
+import type { Request, Response, NextFunction } from "express";
+import CreateHttpError from "http-errors";
+import { readAllUsers, writeAllUsers } from "../services/db";
+import type { User } from "../types/user";
+
+export const createUser = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {};
+
+export const loginUser = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {};
+```
