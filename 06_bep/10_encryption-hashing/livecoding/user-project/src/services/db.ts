@@ -49,6 +49,9 @@ export function saveUsers(data: User[]): void {
   }
 }
 
+//----------------------------
+// ####### Daten einlesen
+//---------------------------
 export const readAllUsers = (): Promise<User[]> => {
   return new Promise((resolve, reject) => {
     try {
@@ -62,6 +65,9 @@ export const readAllUsers = (): Promise<User[]> => {
   });
 };
 
+//----------------------------
+// ####### Daten absichern bzw. speichern
+//---------------------------
 export const writeAllUsers = (data: User[]): Promise<void> => {
   return new Promise((resolve, reject) => {
     try {

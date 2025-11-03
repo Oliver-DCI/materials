@@ -1,0 +1,108 @@
+import type { Response, Request, NextFunction } from "express";
+import CreateHttpError from "http-errors";
+import { readAllUsers, writeAllUsers } from "../services/db";
+import type { User } from "../types/user";
+import { v4 as uuidv4 } from "uuid";
+import bcrypt from "bcryptjs";
+import { startTransition } from "react";
+
+//--------------------------------
+// Neuer Benutzer anlegen
+//-----------------------------
+export const createUser = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  const { username, email, password } = req.body;
+
+  
+  console.log(req.body);
+
+  //### Validierung ???
+
+  try {
+    const users: User[] = await readAllUsers();
+
+    // ## nach der Email prüfen, denn jeder User darf nur anhand seiner Email erkannt werden(Unicat)
+    const emailExist = users.some((item) => item.email === email);
+    if (emailExist) {
+      throw CreateHttpError(409, "Diese Email ist bereist vorhanden");
+    }
+
+    // ## Password hashing
+    const saltRounds = 10;
+    const hashedPassword = await bcrypt.hash(password, saltRounds);
+
+    // ## Neuer Benutzer anlegen
+    const role = "user";
+    const newUser: User = {
+      username: username,
+      password: hashedPassword,
+      id: uuidv4(),
+      role: role,
+      email: email,
+    };
+
+    // ## sichern und speichern
+    users.push(newUser);
+
+    await writeAllUsers(users);
+    return res.status(201).json({ msg: "successfull", newUser: newUser });
+  } catch (error) {
+    next();
+  }
+};
+
+export const loginUser = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  const { email, password } = req.body;
+  if (!email || !password) {
+    throw CreateHttpError(400, "Password und email sind erforderlich");
+  }
+  try {
+    const users: User[] = await readAllUsers();
+
+    // ## email vergleichen
+    /* const emailExist = users.some((item) => item.email === email);
+
+    if (!emailExist) {
+      throw CreateHttpError(409, "Dein Password oder deine E-mail ist falsch");
+    } */
+    // ## array.find(); user: {antonio, id, password};  undefined
+    // ## array.indexFind() : -1  oder array[]
+    const user: User | undefined = users.find((item) => item.email === email);
+    if (user === undefined) {
+      throw CreateHttpError(404, "Der User wurde nicht gefunden");
+    }
+
+    // ## password vergleichen(klarPassword, Password aus der Datenbank)
+    const isMachtPassword = await bcrypt.compare(password, user.password);
+    if (!isMachtPassword) {
+      throw CreateHttpError(409, "Dein Password oder deine E-mail ist falsch");
+    }
+
+    const userOutput = {
+      id: user.id,
+      email: user.email,
+      role: user.role,
+    };
+    // ##
+    return res.json({ msg: "successfull", user: userOutput });
+  } catch (error) {
+    next();
+  }
+};
+
+/* 
+export const createUser = async(req:Request, res:Response, next: NextFunction) =>{
+try {
+   
+} catch (error) {
+   
+}
+}
+*/
