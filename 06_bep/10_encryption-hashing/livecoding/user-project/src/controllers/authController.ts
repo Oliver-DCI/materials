@@ -16,7 +16,6 @@ export const createUser = async (
 ) => {
   const { username, email, password } = req.body;
 
-  
   console.log(req.body);
 
   //### Validierung ???
@@ -24,9 +23,9 @@ export const createUser = async (
   try {
     const users: User[] = await readAllUsers();
 
-    // ## nach der Email prüfen, denn jeder User darf nur anhand seiner Email erkannt werden(Unicat)
-    const emailExist = users.some((item) => item.email === email);
-    if (emailExist) {
+    // ## ist Email in der DB bereist vorhanden?(auf E-mail duplikat prüfen)
+    const emailExists = users.some((item) => item.email === email);
+    if (emailExists) {
       throw CreateHttpError(409, "Diese Email ist bereist vorhanden");
     }
 
@@ -67,11 +66,11 @@ export const loginUser = async (
     const users: User[] = await readAllUsers();
 
     // ## email vergleichen
-    /* const emailExist = users.some((item) => item.email === email);
+    const emailExist = users.some((item) => item.email === email);
 
     if (!emailExist) {
       throw CreateHttpError(409, "Dein Password oder deine E-mail ist falsch");
-    } */
+    }
     // ## array.find(); user: {antonio, id, password};  undefined
     // ## array.indexFind() : -1  oder array[]
     const user: User | undefined = users.find((item) => item.email === email);
@@ -80,15 +79,19 @@ export const loginUser = async (
     }
 
     // ## password vergleichen(klarPassword, Password aus der Datenbank)
-    const isMachtPassword = await bcrypt.compare(password, user.password);
+    const isMachtPassword = await bcrypt.compare(password, user?.password);
     if (!isMachtPassword) {
-      throw CreateHttpError(409, "Dein Password oder deine E-mail ist falsch");
+      throw CreateHttpError(
+        409,
+        "Dein Password oder deine E-mail ist falsch, versuche nochmal"
+      );
     }
 
     const userOutput = {
       id: user.id,
       email: user.email,
       role: user.role,
+      username: user.username,
     };
     // ##
     return res.json({ msg: "successfull", user: userOutput });

@@ -32,5 +32,12 @@
     "id": "9af83108-2ee8-4f8c-9ad8-99399455465d",
     "role": "user",
     "email": "antotest.de"
+  },
+  {
+    "username": "Momo",
+    "password": "$2b$10$8.57vxa/2HlhYY6CXzk0neqTSTVLJlnPc576qE15BJunSPhRNn21O",
+    "id": "e8bbec44-3429-4a5c-aa90-624ee5bbb4d9",
+    "role": "user",
+    "email": "momo@test.de"
   }
 ]
