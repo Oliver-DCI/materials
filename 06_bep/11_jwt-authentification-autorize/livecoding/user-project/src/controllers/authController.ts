@@ -94,6 +94,13 @@ export const loginUser = async (
       username: user.username,
     };
     // ##
+    //------verifytoken erstellen --------------------------
+    // ## Wer bist du?
+    // ## JWT prüft, ob der Benutzer existiert?
+    // ## wenn Benutzer nicht existiert, dann wird 401 zurückgegeben
+    // ## Token als Objekt schicken
+    //-----------------------------------------------------
+
     return res.json({ msg: "successfull", user: userOutput });
   } catch (error) {
     next();
