@@ -81,7 +81,7 @@ JWTs gewährleisten somit einen sicheren Datenaustausch, indem sie sicherstellen
 4. **Route**: `readUserById(req.user.sub)` → gebe public fields zurück.
 5. **Admin-Route**: prüfe `req.user.role === "admin"` (oder nach DB) → gebe alle user (ohne password) zurück.
 
-### 2\.1 JWT beim Einloggen und
+### 2\.1 JWT beim Einloggen
 
 **_1. Token-Ausgabe nach Login:_**.
 

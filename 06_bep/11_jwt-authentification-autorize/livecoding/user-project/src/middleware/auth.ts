@@ -9,6 +9,11 @@ const secretKey = Bun.env.JWT_SECRET_KEY || "ich-laufe-weg-200";
 export interface AuthRequest extends Request {
   user?: any;
 }
+//------verifytokne--------------------------
+// ## Wer bist du?
+// ## JWT prüft, ob der Benutzer existiert?
+// ## wenn Benutzer nicht existiert, dann wird 401 zurückgegeben
+//-----------------------------------------------------
 export async function verifyToken(
   req: Request,
   res: Response,
@@ -43,6 +48,13 @@ export async function verifyToken(
     next();
   }
 }
+
+//------AuthorizeRole--------------------------
+// ## Darfst du das?
+// ## JWT prüft, ob der Benutzer eine bestimmte Rolle hat
+// ## wenn Benutzer nicht existiert, dann wird 403 zurückgegeben
+// ##
+//-----------------------------------------------------
 
 export function authorizeRole(...allowed: string[]) {
   return (req: AuthRequest, res: Response, next: NextFunction) => {
