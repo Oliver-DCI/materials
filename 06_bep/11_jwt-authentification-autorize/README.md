@@ -18,6 +18,10 @@
 
 ---
 
+## 1. SON Web Token (JWT)
+
+### 1\.1 JWT beim Alltag
+
 **Alltagsvergleich, JWT-Verhalten im Freizeitpark**
 
 **Stellt dir vor, du gehts in einem Freizeitpark :**
@@ -33,7 +37,9 @@
 - Diese Informationen sind in Form eines **_digitals signierten Tokens_** gespeichert, also als **_zufälliger String_**, der von Servern erzeugt und vom Client gespeichert und verwendet wird. Damit verifizierbar und vertraunswürdig.  
   **_In unserem Beispiel:_** Der Token enthält keine sensible Daten direkt(z.B. Password), nut ID und E-mail.
 
-#### JSON Web Token (JWT)- Die Struktur
+---
+
+### 1\.2 JSON Web Token (JWT)- Die Struktur
 
 Ein **JSON Web Token (JWT)** ist in seiner kompakten Form eine Zeichenkette, die aus drei durch Punkte (.) getrennten Abschnitten besteht. Jeder dieser Teile ist **Base64Url-kodiert** und trägt eine spezifische Funktion zur Sicherheit und zum Datentransport bei:
 
@@ -47,7 +53,7 @@ Ein **JSON Web Token (JWT)** ist in seiner kompakten Form eine Zeichenkette, die
 
 ---
 
-### **Sicherheitsmechanismus: Die Signatur**
+### 1\.3 **Sicherheitsmechanismus: Die Signatur**
 
 Die Signatur **(CCCC)** ist das Herzstück der JWT-Sicherheit. Sie wird aus dem kodierten Header, dem kodierten Payload und einem **geheimen Schlüssel** (Secret bei HMAC) oder einem **privaten Schlüssel** (bei RSA/ECDSA) generiert.
 
@@ -61,15 +67,21 @@ JWTs gewährleisten somit einen sicheren Datenaustausch, indem sie sicherstellen
 
 ---
 
-**Merksatz:**
-
-### Wie funktionieren JSON Web Tokens?
+### 1\.4 Wie funktionieren JSON Web Tokens?
 
 ![Wie funktionieren JSON Web Tokens](https://jwt.io/_next/image?url=https%3A%2F%2Fcdn.auth0.com%2Fwebsite%2Fjwt%2Fintroduction%2Fclient-credentials-grant.png&w=1920&q=75).
 
 ---
 
-### Der JWT-Anwendungs-Flow (Kernpunkte)
+## 2\. Der JWT-Anwendungs-Flow (Kernpunkte)
+
+1. **Login**: Prüfen -> `jwt.sign({ sub, role })` → Token zurückgeben.
+2. **Client**: Token speichern (localStorage oder Cookie).
+3. **GET /me**: Middleware `verifyToken()` prüft Signatur → setzt `req.user`.
+4. **Route**: `readUserById(req.user.sub)` → gebe public fields zurück.
+5. **Admin-Route**: prüfe `req.user.role === "admin"` (oder nach DB) → gebe alle user (ohne password) zurück.
+
+### 2\.1 JWT beim Einloggen und
 
 **_1. Token-Ausgabe nach Login:_**.
 
@@ -96,7 +108,7 @@ Ist das Token gültig, wird der Benutzer sofort als authentifiziert und autorisi
 
 - **Token-Umfang:** Enthält das JWT die notwendigen **Autorisierungs-Claims** (Rollen/Berechtigungen), spricht man von Autorisierung. Es sollte niemals vertrauliche Informationen oder unnötig große Datenmengen enthalten.
 
-### JWT in Express
+### 2\.2 JWT verwenden in Express
 
 **_1. Installation_**
 
@@ -106,7 +118,7 @@ bun add -D @types/jsonwebtoken
 
 ```
 
-## JWT Autorisierung
+## 3. JWT Autorisierung und Authentifizierung
 
 1. **_Authentifizierung_**: Wer bist du?(**beim _Login_**)
 
@@ -119,14 +131,14 @@ bun add -D @types/jsonwebtoken
 
 **_Autorisierung_** ist der Prozess, der nach der Authentifizierung stattfindet und entscheidet, welche Ressourcen ein Benutzer aufrufen oder nutzen darf.
 
-## Unterschied zwischen Authentifizierung & Autorisierung:
+### 3\.1 Unterschied zwischen Authentifizierung & Autorisierung:
 
 | **_Begriff_**           | **_Bedeutung_**                                                                    | **_Beispiel_**                                                                                      |
 | ----------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | **_Authentifizierung_** | Prüfen, ob ein Benutzer ist, wer er vorgibt zu sein. (**_"Wer bist du?"_**)        | Ein Benutzer gibt beim Login E-Mail und Passwort ein. System prüft, ob sie gültig sind.             |
 | **_Autorisierung_**     | Prüfen, ob ein authentifizierter Benutzer etwas tun darf. (**_"was darfst du?"_**) | Nach dem Login prüft das System, ob der Benutzer z. B. `admin` ist, um einen `Benutzer` zu löschen. |
 
-## Rollen - (roles)
+### 3\.2 Rollen - (roles)
 
 Verschiedene Rollen besitzen verschiedene Berechtigungen (**_Zugriffsrechten_**), die definieren, wie ein Benutzer oder eine Benutzergruppe mit der Anwendung interagieren darf.
 
@@ -134,18 +146,15 @@ Verschiedene Rollen besitzen verschiedene Berechtigungen (**_Zugriffsrechten_**)
 
 **Beispiele für Rollen:**
 
-- `EDITOR`: Diese Rolle darf nur lesen und schreiben
-- `VIEWER`: Diese Rolle darf nur lesen
-
 ```ts
-app.delete('/foo/:id', authenticated, roles(['admin']), (req,res) => {
+app.delete('/foo/:id', verify, roles('admin'), (req,res) => {
     ...
 })
 
-app.put('/foo/:id', authenticated, roles(['admin','editor']), (req,res) => {
-    ...
-})
+
 ```
+
+---
 
 ### Zusammenfassung für Rolen und Berechtigungen
 
@@ -191,13 +200,22 @@ Nach der grundlegenden Token-Prüfung in der Haupt-Middleware können Sie spezie
 | `checkPermission(perm)` | Prüft, ob der Benutzer die erforderliche Berechtigung besitzt. | Vergleicht die in `req.user.permissions` enthaltenen Berechtigungen mit der erwarteten Berechtigung.                                                                                       |
 | `authUser`              | Identitätsprüfung.                                             | Stellt sicher, dass das Token zu einem aktiven Benutzer gehört (wird meist in Schritt 2 implizit durchgeführt, kann aber eine zusätzliche Datenbankprüfung erfordern, z. B. auf Sperrung). |
 
+### Fehler- und Statuscodes
+
+- `401 Unauthorized` → kein/ungültiger Token, nicht authentifiziert.
+
+- `403 Forbidden` → authentifiziert, aber keine Berechtigung (z. B. nicht admin).
+
+- `404 Not Found` → Ressource (User) existiert nicht.
+
+- `200 OK` → erfolgreiche Rückgabe (public user data).
+
 ## Referenz
 
 ## JWT
 
 - [1 JWT](https://jwt.io/introduction)
 - [JSON Web Token](https://jwt.io/)
-
 - [How to Test JWT Authentication in Postman Like a Pro](https://medium.com/@uyanhewagetr/how-to-test-jwt-authentication-in-postman-like-a-pro-2dea7dc4e80a)
 - [Was ist ein Bearer Token? Beispiel einer API Autorisierung über HTTP](https://www.predic8.de/bearer-token-autorisierung-api-security.htm)
 - [Peticiones a una API con o sin autenticación desde Postman 3/4 (Bearer token)](https://medium.com/@ejoelrojas9/peticiones-a-una-api-con-o-sin-autenticaci%C3%B3n-desde-postman-3-4-bearer-token-2f9b7108d904)
