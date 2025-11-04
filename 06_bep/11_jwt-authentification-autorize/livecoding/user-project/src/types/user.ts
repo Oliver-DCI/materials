@@ -4,4 +4,6 @@ export interface User {
   password: string;
   id: string;
   role?: "user" | "admin" | "viewer";
+  street?: string;
+  zip?: string;
 }

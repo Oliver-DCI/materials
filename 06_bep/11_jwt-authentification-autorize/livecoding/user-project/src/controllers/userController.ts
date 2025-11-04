@@ -74,6 +74,7 @@ export const getAllUsers = async (
     );
     console.log(allUsersWithoutPassword);
 
+    // return res.json({ allUsersWithoutPassword: allUsersWithoutPassword });
     return res.json({ allUsersWithoutPassword: allUsersWithoutPassword });
   } catch (error) {
     next();

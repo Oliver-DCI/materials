@@ -26,5 +26,19 @@
     "id": "eb62a4d0-e370-493f-ba47-c730bdc3791a",
     "role": "user",
     "email": "david@test.de"
+  },
+  {
+    "username": "Virginia",
+    "password": "$2b$10$HehWJ7CeDz1gnl23gxe0JOcYAa8mByi/05HFrIUUh8eVbiAfD.iBa",
+    "id": "45b4e9ca-1533-4922-a08b-42bdc0006111",
+    "role": "user",
+    "email": "virginia@test.de"
+  },
+  {
+    "username": "Velina",
+    "password": "$2b$10$NozUEf/X0ceyjp8epvHSw.QOj0L6KfTDXpNEF2ACf/hCOTGH4z39i",
+    "id": "cf0815e7-cf8d-4560-9102-b29a8cfc5d52",
+    "role": "user",
+    "email": "velina@test.de"
   }
 ]
