@@ -4,8 +4,9 @@ import { readAllUsers, writeAllUsers } from "../services/db";
 import type { User } from "../types/user";
 import { v4 as uuidv4 } from "uuid";
 import bcrypt from "bcryptjs";
-import { startTransition } from "react";
+import jwt from "jsonwebtoken";
 
+const secretKey = Bun.env.JWT_SECRET_KEY || "ich-laufe-weg-200";
 //--------------------------------
 // Neuer Benutzer anlegen
 //-----------------------------
@@ -53,6 +54,10 @@ export const createUser = async (
   }
 };
 
+//------------------------
+// ## Login
+//-------------------------
+
 export const loginUser = async (
   req: Request,
   res: Response,
@@ -87,12 +92,13 @@ export const loginUser = async (
       );
     }
 
-    const userOutput = {
+    /* const userOutput = {
       id: user.id,
       email: user.email,
       role: user.role,
       username: user.username,
-    };
+    }; */
+
     // ##
     //------verifytoken erstellen --------------------------
     // ## Wer bist du?
@@ -101,7 +107,18 @@ export const loginUser = async (
     // ## Token als Objekt schicken
     //-----------------------------------------------------
 
-    return res.json({ msg: "successfull", user: userOutput });
+    // ## Payload für den Token festlegen
+    const payload = {
+      sub: user.id,
+      username: user.username,
+      email: user.email,
+      role: user.role,
+    };
+
+    // ## Jetzt signieren wir unser Payload
+    const token = jwt.sign(payload, secretKey, { expiresIn: "1h" });
+
+    return res.json({ msg: "successfull", token: token });
   } catch (error) {
     next();
   }

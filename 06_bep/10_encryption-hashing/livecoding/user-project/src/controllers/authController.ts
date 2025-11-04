@@ -18,7 +18,7 @@ export const createUser = async (
 
   console.log(req.body);
 
-  //### Validierung ???
+  //### Validierung komt aus dem Middleware
 
   try {
     const users: User[] = await readAllUsers();
@@ -44,9 +44,9 @@ export const createUser = async (
     };
 
     // ## sichern und speichern
-    users.push(newUser);
-
+    users.push(newUser)
     await writeAllUsers(users);
+    
     return res.status(201).json({ msg: "successfull", newUser: newUser });
   } catch (error) {
     next();

@@ -49,6 +49,7 @@ export function validateBody(req: Request, res: Response, next: NextFunction) {
   }
 
   //---------------- username Validieren
+  // "Sa"
   // ## Username soll mindestens 2 Buchstaben haben
   // ## Username soll nicht leeres String annehmen
   if (String(username).trim().length < 2 || typeof username !== "string") {

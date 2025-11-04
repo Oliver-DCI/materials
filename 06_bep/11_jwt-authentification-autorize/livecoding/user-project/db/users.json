@@ -1,43 +1,30 @@
 [
   {
-    "id": "b45b3285-39ba-45a1-a142-85f56949ae45",
-    "username": "12",
-    "password": "$2b$10$T5sKPHLzir9TeZvO2BMQce1WpQW4GgvwwzqD4s5E3QcOc0Fo9L.jy",
-    "email": "antonio@test,de"
+    "username": "Mimi",
+    "password": "$2b$10$OoHb6kDNrqwKPXv9lsKdguX/YDgmB7HuuH67o5nUwAiuDDwd8.GEi",
+    "id": "d11aa723-6591-4af9-a19d-81434eb0644a",
+    "role": "admin",
+    "email": "mimi@test.de"
   },
   {
-    "username": "Antonius",
-    "password": "$2b$10$RACSSx6hixZTQkuFnmzBf.APMO2OLCEP7p96e7W9JtkvNnH8bca7a",
-    "id": "206a222b-2cee-4c6c-b315-9c89fe43b743",
-    "role": "user",
-    "email": "antonios@test.de"
-  },
-  {
-    "username": "Antonius",
-    "password": "$2b$10$uI6ucaF2sWV7jZq6xUizeesGc4btTykQIwGdlM0aimf7uNpjYrW.y",
-    "id": "b30407a5-1e79-4644-8674-2325e6b6fab7",
+    "username": "Anton",
+    "password": "$2b$10$3mlsxuwCsuzOF60V3Na7du65/csN4eKCEdLUqkj1r/HoGBfoO/rci",
+    "id": "406f53c8-8252-4bff-98fd-4ec74e4553a2",
     "role": "user",
     "email": "anton@test.de"
   },
   {
+    "username": "Oli",
+    "password": "$2b$10$Hgr.1YMFPo/CM.7uN3Al6OUj.wbVKsTZpHvYAsEI0PnU56fFjCm46",
+    "id": "1a6b7e48-2b48-48a6-b314-a772c6042ffa",
+    "role": "user",
+    "email": "oli@test.de"
+  },
+  {
     "username": "David",
-    "password": "$2b$10$GjxcBU51fA8uTroPdu12eeQhtaqBkunaoqMrfYMfgl7nwRSgFAPGu",
-    "id": "269b63f1-b21b-48d6-a6e8-b2af2e66ce31",
+    "password": "$2b$10$.1/h9B70Y8EcXzi83RAheeLl4rPbjlaAz85Wc6ViIyGkZQbEov6eG",
+    "id": "eb62a4d0-e370-493f-ba47-c730bdc3791a",
     "role": "user",
     "email": "david@test.de"
-  },
-  {
-    "username": "David",
-    "password": "$2b$10$cs.uwjbO4mIx4f.6cse7huijvLCAHc6tdYwJ7f24VqS66uADsE3Fu",
-    "id": "9af83108-2ee8-4f8c-9ad8-99399455465d",
-    "role": "user",
-    "email": "antotest.de"
-  },
-  {
-    "username": "Momo",
-    "password": "$2b$10$8.57vxa/2HlhYY6CXzk0neqTSTVLJlnPc576qE15BJunSPhRNn21O",
-    "id": "e8bbec44-3429-4a5c-aa90-624ee5bbb4d9",
-    "role": "user",
-    "email": "momo@test.de"
   }
 ]

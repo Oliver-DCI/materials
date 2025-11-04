@@ -39,9 +39,9 @@ export async function verifyToken(
     const payload = jwt.verify(token, secretKey) as JwtPayload;
 
     // login-> token -> veryfy-> getProfile
-    //WICHTIG
+    //WICHTIG !!!!!
     req.user = payload;
-    //console.log("req.user", req.user);
+    console.log("req.user", req.user);
 
     next();
   } catch (error) {
