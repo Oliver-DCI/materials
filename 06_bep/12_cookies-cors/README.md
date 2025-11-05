@@ -40,10 +40,6 @@ Hier ist die übersichtliche Tabelle in sauberem Markdown-Format — ideal für 
 
 ---
 
-Hier ist deine überarbeitete, klar strukturierte und didaktisch reduzierte Version – **kompakt, verständlich und ideal für Unterricht oder Präsentation**:
-
----
-
 ### 1\.4 Sicherheit & Cookies
 
 - Cookies mit dem Flag **`HttpOnly`** sind ein sicherer Ort, um sensible Daten (z. B. Tokens oder Sitzungs-IDs) zu speichern.
@@ -107,7 +103,7 @@ CORS ist ein **Sicherheitsmechanismus** im Browser, der **kontrolliert**, ob ein
 
 ### ⚙️ **Warum ist CORS nötig?**
 
-## Der Browser erzwingt die **Same-Origin Policy (SOP)**. CORS ist der erlaubte Weg, diese SOP **kontrolliert** zu lockern. Ohne CORS könnten bösartige Websites ungehindert Daten von privaten Servern (z.B. der Bank des Benutzers) abrufen.
+Der Browser erzwingt die **Same-Origin Policy (SOP)**. CORS ist der erlaubte Weg, diese SOP **kontrolliert** zu lockern. Ohne CORS könnten bösartige Websites ungehindert Daten von privaten Servern (z.B. der Bank des Benutzers) abrufen.
 
 ### 🧩 **Wie funktioniert es?**
 
