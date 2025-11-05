@@ -14,13 +14,13 @@ export interface AuthRequest extends Request {
 // ## JWT prüft, ob der Benutzer existiert?
 // ## wenn Benutzer nicht existiert, dann wird 401 zurückgegeben
 //-----------------------------------------------------
-export async function verifyToken(
+export async function verifyFromCookie(
   req: Request,
   res: Response,
   next: NextFunction
 ) {
   try {
-    const authHeader = req?.headers?.authorization;
+    /* const authHeader = req?.headers?.authorization;
     console.log("authHeader", authHeader);
     if (!authHeader) {
       return next(CreateHttpError(401, "Token ist nicht vorhanden"));
@@ -28,7 +28,8 @@ export async function verifyToken(
 
     // ## splitten, wir möchte nur den Token aus der AuthHeader holen
     // ## [Bearer token ] splitten
-    const token = authHeader.split(" ")[1];
+    const token = authHeader.split(" ")[1]; */
+    const token = req.cookies?.token;
 
     // ## Hier wir geprüft, ob der Token vorhanden ist
     if (!token) {
@@ -36,12 +37,12 @@ export async function verifyToken(
     }
 
     // ## Hier wird die SecretKey mit dem Token verglichen und dies macht für uns jwt.verify()
-    const payload = jwt.verify(token, secretKey) as JwtPayload;
+    const decoded = jwt.verify(token, secretKey) as JwtPayload;
 
     // login-> token -> veryfy-> getProfile
     //WICHTIG !!!!!
-    req.user = payload;
-    console.log("req.user", req.user);
+    req.user = decoded;
+    //console.log("req.user", req.user);
 
     next();
   } catch (error) {

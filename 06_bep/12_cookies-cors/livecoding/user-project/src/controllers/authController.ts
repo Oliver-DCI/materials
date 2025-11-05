@@ -5,6 +5,7 @@ import type { User } from "../types/user";
 import { v4 as uuidv4 } from "uuid";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import cookie from "cookie-parser";
 
 const secretKey = Bun.env.JWT_SECRET_KEY || "ich-laufe-weg-200";
 //--------------------------------
@@ -76,8 +77,7 @@ export const loginUser = async (
     if (!emailExist) {
       throw CreateHttpError(409, "Dein Password oder deine E-mail ist falsch");
     }
-    // ## array.find(); user: {antonio, id, password};  undefined
-    // ## array.indexFind() : -1  oder array[]
+
     const user: User | undefined = users.find((item) => item.email === email);
     if (user === undefined) {
       throw CreateHttpError(404, "Der User wurde nicht gefunden");
@@ -92,21 +92,6 @@ export const loginUser = async (
       );
     }
 
-    /* const userOutput = {
-      id: user.id,
-      email: user.email,
-      role: user.role,
-      username: user.username,
-    }; */
-
-    // ##
-    //------verifytoken erstellen --------------------------
-    // ## Wer bist du?
-    // ## JWT prüft, ob der Benutzer existiert?
-    // ## wenn Benutzer nicht existiert, dann wird 401 zurückgegeben
-    // ## Token als Objekt schicken
-    //-----------------------------------------------------
-
     // ## Payload für den Token festlegen
     const payload = {
       sub: user.id,
@@ -118,18 +103,38 @@ export const loginUser = async (
     // ## Jetzt signieren wir unser Payload
     const token = jwt.sign(payload, secretKey, { expiresIn: "1h" });
 
-    return res.json({ msg: "successfull", token: token });
+    // ## Wir schicken unsere Token als Cookie ins Frontend
+    res.cookie("token", token, {
+      httpOnly: true,
+      sameSite: "lax", // Schutz von XXS
+      secure: false,
+      maxAge: 360000,
+    });
+
+    //return res.json({ msg: "successfull", token: token });
+    return res.json({ msg: "Login successfull" });
   } catch (error) {
     next();
   }
 };
 
-/* 
-export const createUser = async(req:Request, res:Response, next: NextFunction) =>{
-try {
-   
-} catch (error) {
-   
-}
-}
-*/
+//---------------
+// ## logout
+// ## Damit löschen wir die Cookie im Ftrontend
+//----------------------------------
+export const logOutUser = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  try {
+    res.clearCookie("token", {
+      httpOnly: true,
+      secure: false,
+      sameSite: "lax",
+    });
+    return res.json({ message: "Logged out" });
+  } catch (error) {
+    next(error);
+  }
+};
