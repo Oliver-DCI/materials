@@ -13,12 +13,11 @@ const app = express();
 
 const port = Bun.env.PORT ? Number(Bun.env.PORT) : 4000;
 const serverUrl = `http://localhost:${port}`;
-const API_FRONTEND = "http://localhost:5137";  // REACT
+const API_FRONTEND = "http://localhost:5173"; // REACT
 //-------------------------
 // Globale Middlewares
 //---------------------
 //app.use(express.static("public"));
-
 app.use(
   cors({
     origin: API_FRONTEND,

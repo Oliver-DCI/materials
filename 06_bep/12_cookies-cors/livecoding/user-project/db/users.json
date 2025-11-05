@@ -40,5 +40,12 @@
     "id": "cf0815e7-cf8d-4560-9102-b29a8cfc5d52",
     "role": "user",
     "email": "velina@test.de"
+  },
+  {
+    "username": "Antonio",
+    "password": "$2b$10$OnJuS7/xjRa7fqgBAdmAWu9oIi3w/05XWKx0lcEysTrBWQRP.aSfq",
+    "id": "bb867ae2-16de-4780-89cb-8e5028bf9f20",
+    "role": "user",
+    "email": "diesdas@de.de"
   }
 ]

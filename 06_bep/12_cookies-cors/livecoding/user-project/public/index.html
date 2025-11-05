@@ -185,6 +185,8 @@
         }
       }
 
+      // --------------------
+
       async function handleLogin(e) {
         e.preventDefault();
         const email = document.getElementById("login-email");
@@ -193,18 +195,13 @@
         try {
           const res = await fetch("/api/auth/login", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              email: email.value,
-              password: password.value,
-            }),
+            credentials: true,
           });
           const data = await res.json();
           document.getElementById("output").textContent =
             data.msg || JSON.stringify(data);
 
           // JWT in Localstorage speichern
-          localStorage.setItem("token", data.token);
           if (res.ok) {
             email.value = "";
             password.value = "";
