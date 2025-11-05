@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>👤 Mein Profil</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-gray-50 flex items-center justify-center">
+    <div class="w-full max-w-2xl bg-white rounded-2xl shadow-lg p-6 space-y-6">
+      <h1 class="text-2xl font-semibold text-center text-blue-700">
+        👋 Willkommen, <span id="username"></span>!
+      </h1>
+
+      <div id="user-info" class="text-center text-gray-700"></div>
+
+      <div class="flex justify-center">
+        <button
+          onclick="logout()"
+          class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition"
+        >
+          Ausloggen
+        </button>
+      </div>
+
+      <!-- Admin-Bereich -->
+      <div id="admin-section" class="hidden border-t pt-4">
+        <h2 class="text-xl font-semibold text-gray-800 mb-2">👑 Admin Panel</h2>
+        <button
+          onclick="loadAllUsers()"
+          class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition"
+        >
+          Benutzerliste laden
+        </button>
+        <div id="user-list" class="mt-4 text-sm text-gray-700"></div>
+      </div>
+    </div>
+
+    <script>
+      const token = localStorage.getItem("token");
+
+      async function loadUserData() {
+        if (!token) return (window.location.href = "/");
+
+        try {
+          const res = await fetch("/api/users/me", {
+            headers: { Authorization: `Bearer ${token}` },
+          });
+          if (!res.ok) throw new Error("Nicht autorisiert");
+
+          const data = await res.json();
+          const user = data.user;
+
+          document.getElementById("username").textContent = user.username;
+          document.getElementById("user-info").innerHTML = `
+            <p><strong>Email:</strong> ${user.email}</p>
+            <p><strong>Rolle:</strong> ${user.role}</p>
+          `;
+
+          // 👑 Wenn der Benutzer admin ist → Admin-Bereich anzeigen
+          if (user.role === "admin") {
+            document.getElementById("admin-section").classList.remove("hidden");
+          }
+        } catch (err) {
+          document.getElementById("user-info").innerHTML =
+            "Zugriff verweigert. Bitte erneut einloggen.";
+          setTimeout(() => (window.location.href = "/"), 2000);
+        }
+      }
+
+      async function loadAllUsers() {
+        try {
+          const res = await fetch("/api/users", {
+            headers: { Authorization: `Bearer ${token}` },
+          });
+          const response = await res.json();
+          const data = response.allUsersWithoutPassword;
+          console.log("'########", data);
+          const list = data
+            .map(
+              (item) =>
+                `<li> <strong>Username:</strong> ${item.username} - <strong>email:</strong> (${item.email}) — <strong>Userrole:</strong> ${item.role}</li>`
+            )
+            .join("");
+
+          document.getElementById(
+            "user-list"
+          ).innerHTML = `<ul class="list-disc list-inside">${list}</ul>`;
+        } catch (err) {
+          document.getElementById("user-list").textContent =
+            "Keine Berechtigung oder Fehler beim Laden.";
+        }
+      }
+
+      function logout() {
+        localStorage.removeItem("token");
+        window.location.href = "/";
+      }
+
+      loadUserData();
+    </script>
+  </body>
+</html>
