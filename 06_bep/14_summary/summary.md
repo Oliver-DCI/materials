@@ -82,7 +82,7 @@ const hashedPasswordSync = bcrypt.hashSync(klarPassword, salt); // synchron
 
 ---
 
-## 🚀 **1. Server & Grundlagen**
+## 1. Server & Grundlagen
 
 ### 1.1 **Express**
 
@@ -206,7 +206,7 @@ const port = Bun.env.PORT ? Number(Bun.env.PORT) : 3999;
 
 ---
 
-### Hashing & Verschlüsselung
+### 2\1 Hashing & Verschlüsselung
 
 - **Hashing:** Einseitige Verschlüsselung (z. B. Passwörter)
 - **Verschlüsselung:** Zweiseitige (beidseitige) Umwandlung – kann wieder entschlüsselt werden.
@@ -220,7 +220,7 @@ bcrypt.compare(klarPassword, hashedPassword);
 
 ---
 
-### 🔑 **JWT (JSON Web Token)**
+### 2.2 🔑 JWT (JSON Web Token)
 
 - Aufbau: `Header.Payload.Signatur`
 - Dient zur Authentifizierung von Benutzern.
@@ -234,7 +234,7 @@ res.cookie("token", token, { httpOnly: true });
 
 ---
 
-### 🌐 **CORS (Cross-Origin Resource Sharing)**
+### 2.3 🌐 **CORS (Cross-Origin Resource Sharing)**
 
 Erlaubt oder blockiert API-Zugriffe von anderen Domains.
 
@@ -252,13 +252,13 @@ app.use(
 
 ---
 
-### 🍪 **Cookies**
+### 2.4 🍪 **Cookies**
 
 Cookies speichern kleine Datenmengen auf dem Client (z. B. Tokens oder Sitzungsinformationen).
 
 ---
 
-## 📚 **Zusammenfassung**
+## 3. Zusammenfassung
 
 ### 🔧 **Was ist ein Server?**
 
@@ -304,7 +304,7 @@ Weil das Frontend allein **nicht sicher** ist – Logik, Authentifizierung und D
 
 ---
 
-## Zusammengefast
+## Zusammengefasst
 
 | **Begriff** | **Bedeutung**                                              |
 | ----------- | ---------------------------------------------------------- |
