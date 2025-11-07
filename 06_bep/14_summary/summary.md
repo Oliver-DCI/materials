@@ -1,47 +1,83 @@
-# Backend(Server) – Zusammenfassung & Recap (Bun + Express)
+# Backend (Server) – Zusammenfassung & Recap (Bun + Express)
 
----
+## 0. Arbeiten im Terminal
 
-## 🖥️ **0. Arbeiten am Terminal**
+- **`touch`** → Erstellt Dateien:
 
-- **`touch`**: Damit kann man Dateien erstellen.
   ```bash
   touch server.ts env.d.ts
   ```
-- **`mkdir`**: Damit Ordner erstellen
-  ```ts
-   mkdir  db src/controllers src/routes
-   mkdir -p src/ {controllers, routes}
-  ```
-- **`echo`**: Damit kann man eine Datei erstellen und noch Inhalt darin hinzufügen
+
+- **`mkdir`** → Erstellt Ordner:
+
   ```bash
-  echo "PORT=300 API_FRONTEND=5173" > .env
+  mkdir db src/controllers src/routes
+  mkdir -p src/{controllers,routes}
   ```
 
-### ⚙️ Module installieren
+* **`echo`** → Erstellt Datei und fügt Inhalt hinzu:
 
-**Framework**: Express for NodeJS
-**Module**: jsonwebtoken, bcryptjs, cookie-parser, uuid, morgan, cors
-
-- wie kann man diese Module installieren?
   ```bash
-  bun add jsonwebtoken  bcryptjs                   # nur Javascript
-  bun add -D @types/jsonwebtoken @types/bcryptjs   # Dies verwenden wir während der Entwicklung
+  echo "PORT=3000 API_FRONTEND=5173" > .env
   ```
 
-### 📦 Module importieren und verwenden
+---
 
-**Am Beispiel Bcrypt und FileSystem**:
+## Programmieren
+
+### Array-Methoden
+
+Diese Array Methoden haben wir für unsere Aufagbe verwendet.
+
+| **Methode**   | **Beschreibung**                                                          | **Rückgabewert (Return)**                                                | **Beispiel**                               |
+| ------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------ |
+| `filter()`    | Gibt **alle Elemente** zurück, die die Bedingung erfüllen.                | Neues **Array** mit passenden Elementen (oder ein leeres Array).         | `[1,2,3,4].filter(n => n > 2)` → `[3,4]`   |
+| `find()`      | Gibt **das erste Element** zurück, das die Bedingung erfüllt.             | **Ein einzelnes Element** (oder `undefined`, wenn nichts gefunden wird). | `[1,2,3,4].find(n => n > 2)` → `3`         |
+| `findIndex()` | Gibt den **Index des ersten Elements** zurück, das die Bedingung erfüllt. | **Index (Zahl)** oder `-1`, wenn nichts gefunden wird.                   | `[1,2,3,4].findIndex(n => n > 2)` → `2`    |
+| `some()`      | Prüft, ob **mindestens ein Element** die Bedingung erfüllt.               | **Boolean** (`true` / `false`)                                           | `[1,2,3].some(n => n > 2)` → `true`        |
+| `every()`     | Prüft, ob **alle Elemente** die Bedingung erfüllen.                       | **Boolean** (`true` / `false`)                                           | `[2,4,6].every(n => n % 2 === 0)` → `true` |
+
+---
+
+### Was ist der Unterschied zwischen synchron und asynchron?
+
+| **Art**       | **Beschreibung**                                                                                                      | **Beispiel**                        |
+| ------------- | --------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| **Synchron**  | Der Code wird **Schritt für Schritt** ausgeführt. Der nächste Befehl startet **erst**, wenn der vorherige fertig ist. | `bcrypt.hashSync(password, salt)`   |
+| **Asynchron** | Mehrere Aufgaben können **gleichzeitig** laufen. Der Code wartet **nicht**, sondern führt weiter aus.                 | `await bcrypt.hash(password, salt)` |
+
+👉 **Kurz gesagt:**
+
+- _Synchron_ = „Warte, bis das fertig ist.“
+- _Asynchron_ = „Mach weiter, während das läuft.“
+
+### Array Methoden
+
+### ⚙️ **Module installieren**
+
+**Framework:** Express (für NodeJS)
+**Module:** jsonwebtoken, bcryptjs, cookie-parser, uuid, morgan, cors
+
+**Installation:**
+
+```bash
+bun add express jsonwebtoken bcryptjs cookie-parser uuid morgan cors
+bun add -D @types/express @types/jsonwebtoken @types/bcryptjs
+```
+
+---
+
+### 📦 **Module importieren und verwenden**
+
+**Beispiel: Bcrypt und FileSystem (fs)**
 
 ```ts
-import bcrypt from "bcryptjs".    // Drittanbieter
-import fs from "fs".              // Das ist ein Modul vom NodeJS
+import bcrypt from "bcryptjs"; // Drittanbieter
+import fs from "fs"; // Eingebautes NodeJS-Modul
 
-// Anwenden
-const hashedPassword = await bcrypt.hash(klarPassword, salt);  // asynchron: async & await arbeietn Hand und Hand
-const hashedPassword =  bcrypt.hashSync(klarPassword, salt);  // syncron
-
-
+// Anwendung
+const hashedPassword = await bcrypt.hash(klarPassword, salt); // asynchron – async & await arbeiten zusammen
+const hashedPasswordSync = bcrypt.hashSync(klarPassword, salt); // synchron
 ```
 
 ---
@@ -50,194 +86,231 @@ const hashedPassword =  bcrypt.hashSync(klarPassword, salt);  // syncron
 
 ### 1.1 **Express**
 
-- Express ist ein minimales Framework für NodeJS
-  - `const userRouter =  Router()`
-  - `const app =  express()`
-- Wir können mit Express eine REST-API erstellen.
-- Anwendung:
+- Express ist ein minimales Framework für NodeJS.
+- Dient zum Erstellen von REST-APIs.
 
-  ```ts
+**Beispiel:**
 
-  app.use(cors());   //
-  app.use(express.jsosn()) //
+```ts
+const app = express();
 
-  app.get(...) // Read, Daten einlesen
-  app.post()   // Create, ein neuer Benutzer anlegen
-  app.put(...) // Update, Daten aktualisieren
-  app.delete(...) // Delete, ein Benutzer löschen
+app.use(cors());
+app.use(express.json());
 
-  app.listen(port, ()=> console.log(".....", port))
-  ```
+app.get("/api/users", ...);    // READ – Daten abrufen
+app.post("/api/users", ...);   // CREATE – neuen Benutzer anlegen
+app.put("/api/users/:id", ...); // UPDATE – Daten aktualisieren
+app.delete("/api/users/:id", ...); // DELETE – Benutzer löschen
+
+app.listen(port, () => console.log("Server läuft auf Port", port));
+```
 
 ---
 
 ### 1.2 **Data (Pseudo-Datenbank)**
 
 ```ts
-fs.writeFileSync(....)
-fs.readFileSync(...)
+fs.writeFileSync("db.json", data);
+fs.readFileSync("db.json", "utf-8");
 ```
 
 ---
 
 ### 1.3 **REST-APIs**
 
-**CRUD-Prinzip:**: z.B.: `api/users/`
+**CRUD-Prinzip:** (Create, Read, Update, Delete)
 
-- *C*reate -> `post`
-- *R*ead -> `get`
-- *U*pdate -> `put`oder `patch`
-- *D*elete -> `delete`
+| Operation | HTTP-Methode | Beschreibung        |
+| --------- | ------------ | ------------------- |
+| Create    | POST         | Daten erstellen     |
+| Read      | GET          | Daten lesen         |
+| Update    | PUT/PATCH    | Daten aktualisieren |
+| Delete    | DELETE       | Daten löschen       |
 
 ---
 
 ### 1.4 **Middleware**
 
-- Funktion, die zwwischen **Request** und **Response** steht.
-- Welche Art von Middlewares haben wir kennengelernt?
-  - **Global**: gilt für alle Routen in Express-JSON
-    `app.use(morgan("dev))`
-    `app.use(express.json())`
-  - **Router**
-    ` app.use("api/users/ userRouter)`
+- Eine Middleware ist eine Funktion, die **zwischen Request und Response** ausgeführt wird.
+
+**Arten von Middleware:**
+
+- **Global** → gilt für alle Routen
+
+  ```ts
+  app.use(morgan("dev"));
+  app.use(express.json());
+  ```
+
+- **Router-Middleware** → nur für bestimmte Routen
+
+  ```ts
+  app.use("/api/users", userRouter);
+  ```
 
 ---
 
 ### 1.5 **Router-Organisation**
 
-- `express.Router()` → Mini-App für Routenmodule.
-- Struktur:
+**Struktur:**
 
-  ```
-  src/
-  ├── routes/
-  │   └── usersRoutes.ts
-  ├── controllers/
-  │   └── usersController.ts
-  └── server.ts
-  ```
+```
+src/
+├── routes/
+│   └── usersRoutes.ts
+├── controllers/
+│   └── usersController.ts
+└── server.ts
+```
 
-- Vorteil: Übersichtliche Trennung von Logik und Routing.
+**Vorteil:**
+Saubere Trennung von Routing und Logik.
 
 ---
 
 ### 1.6 **Error-Handling**
 
 ```ts
-app.use((error, req, res, next)=> {.....})
+app.use((error, req, res, next) => {
+  res.status(500).json({ message: error.message });
+});
 ```
 
-- Es gibt uns eine Fehlermeldung als JSON zurück
+- Gibt Fehlermeldungen als JSON zurück.
+- Wird am Ende aller `app.use()`-Aufrufe definiert.
 
 ---
 
 ### 1.7 **Umgebungsvariablen (.env)**
 
-- Damit vermeiden wir, unsere sensible Daten nicht hochladen, hierfür speichern wir die sensible Daten in der Datei `.env`
-- **Beispiele**:
-  ```bash
-  ## im Hauptverzeichnis speichern
-  PORT=4000
-  JSON_WEBTOKEN_KEY=mamair-adios-amigos
-  ```
-- In der `.gitignore`-Datei sollen wir sie eintragen
+Dienen zum Speichern sensibler Daten, die **nicht im Code** stehen sollen.
 
-- Wie kann man in Bun diese Datei ansprechen(Zugreifen)?
+**Beispiel:**
 
-  ```ts
-  // server.js
-  const port = Bun.env.PORT ? Number(Bun.env.PORT) : 3999;
-  ```
+```bash
+PORT=4000
+JWT_SECRET=mySuperSecretKey
+```
 
----
+In `.gitignore` eintragen, um sie nicht hochzuladen.
 
-## **2. Sicherheit im Backend**
+**Zugriff in Bun:**
+
+```ts
+const port = Bun.env.PORT ? Number(Bun.env.PORT) : 3999;
+```
 
 ---
 
-### 🔢 **Hashing & Verschlüsselung**
+## 2. Sicherheit im Backend
 
-- **Hashing**:Einseitige Datenverschlüsselung
-- **Verschüsselung** Zweiseitige Verschlüsselung
-- Typische Bibliothek:
-  ```ts
-  bcrypt.hash(klarPassword, salt);
-  bcrypt.compare(klarPassword, hashedPassword);
-  ```
+---
+
+### Hashing & Verschlüsselung
+
+- **Hashing:** Einseitige Verschlüsselung (z. B. Passwörter)
+- **Verschlüsselung:** Zweiseitige (beidseitige) Umwandlung – kann wieder entschlüsselt werden.
+
+**Beispiel mit bcrypt:**
+
+```ts
+bcrypt.hash(klarPassword, salt);
+bcrypt.compare(klarPassword, hashedPassword);
+```
 
 ---
 
 ### 🔑 **JWT (JSON Web Token)**
 
-- `Header.Payload.Signatur`
-- Wir erstellen ein Token und schicken wir unsere Payload
-  `const token = jwt.sign(payload,secretKey, {expiresIn:"1h"})`
-- JWT ist Token-basiert
-- Wir schicken zum Localstorage(Nicht empfohlen)
-- Best Praxis, wir schicken als Cookie:
-  ```ts
-  res.cookie("token": token : .....)
-  ```
+- Aufbau: `Header.Payload.Signatur`
+- Dient zur Authentifizierung von Benutzern.
+
+**Beispiel:**
+
+```ts
+const token = jwt.sign(payload, secretKey, { expiresIn: "1h" });
+res.cookie("token", token, { httpOnly: true });
+```
+
+---
 
 ### 🌐 **CORS (Cross-Origin Resource Sharing)**
 
----
+Erlaubt oder blockiert API-Zugriffe von anderen Domains.
 
-- Erlaubt oder blokiert API-Zugriffe von anderen Domains(Clients)
-- Einrichtung:
-  ```ts
-  app.use(cookieParser())
-  app.use(cors({
-     origin: "http://localhost:5173";
-     credentials: true; // WICHTIG
-  }))
-  ```
+**Beispiel:**
+
+```ts
+app.use(cookieParser());
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    credentials: true, // wichtig für Cookies
+  })
+);
+```
+
+---
 
 ### 🍪 **Cookies**
 
+Cookies speichern kleine Datenmengen auf dem Client (z. B. Tokens oder Sitzungsinformationen).
+
 ---
 
-# Zusammenfassung
+## 📚 **Zusammenfassung**
 
-## Was ist ein Server?
+### 🔧 **Was ist ein Server?**
 
-Ein Server ist ein Computerprogramm, das Anfragen (**Request**) von anderen Geräten (**Clients**) entgegennimmt,
-vearbeitet und Antworten(**Request**) zurücksendet.
+Ein Server ist ein Programm, das Anfragen (**Request**) von Clients entgegennimmt, verarbeitet und Antworten (**Response**) zurücksendet.
 
-> ->Request ->Response
+**→ Request → Verarbeitung → Response**
 
-### Worum kümmert sich ein Sever?
+---
 
-- Datenverarbeiten
-- Sicherheit
-- um die Ganze Logik(Controller)
-- um die Kommunikation mit der Datenbank (Daten holen, Daten speichern)
+### Aufgaben eines Servers
 
-### Wie arbeitet/funktioniert ein Sever?
+- Daten verarbeiten
+- Sicherheit gewährleisten
+- Geschäftslogik (Controller) ausführen
+- Kommunikation mit der Datenbank (Lesen & Speichern)
 
-1. Ein Client schick eine Anfrage:
+---
+
+### ⚙️ **Ablauf eines Requests**
+
+1. Der Client sendet eine Anfrage:
+
    ```ts
    GET / api / products;
    ```
-2. Der Server empfängt die Date und prüft.
+
+2. Der Server empfängt und prüft die Anfrage.
 3. Er verarbeitet sie.
-4. Er sendet eine Rückmeldung:
+4. Er sendet eine JSON-Antwort zurück:
 
-```json
-{
- msg:"succesfull", ...
-}
-```
+   ```json
+   {
+     "msg": "success",
+     "data": [...]
+   }
+   ```
 
-### Warum braucht man das Backend?
+---
 
-Weil das Frontend nicht sicher ist.
+### Warum braucht man ein Backend?
 
-## 3. Zusammengefasst
+Weil das Frontend allein **nicht sicher** ist – Logik, Authentifizierung und Datenverwaltung gehören ins Backend.
 
-| **Begriff** | **Bedeutung**                                          |
-| ----------- | ------------------------------------------------------ |
-| **Server**  | Programm, das Anfragen annimmt und Antworten sendet.   |
-| **Backend** | Logik + Datenverabeitung hinter Benutzeroberfläche     |
-| **Client**  | Gerät oder Anwendung, die Anfragen sendet/stellt       |
-| **API**     | Schittstelle, über die Client und Backend kommuniziert |
+---
+
+## Zusammengefast
+
+| **Begriff** | **Bedeutung**                                              |
+| ----------- | ---------------------------------------------------------- |
+| **Server**  | Programm, das Anfragen annimmt und Antworten sendet        |
+| **Backend** | Logik und Datenverarbeitung hinter der Benutzeroberfläche  |
+| **Client**  | Gerät oder Anwendung, die Anfragen sendet                  |
+| **API**     | Schnittstelle zur Kommunikation zwischen Client und Server |
+
+---

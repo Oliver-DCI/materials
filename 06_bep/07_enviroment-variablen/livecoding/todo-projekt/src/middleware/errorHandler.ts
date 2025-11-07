@@ -7,17 +7,28 @@ export function errorHandler(
   res: Response,
   next: NextFunction
 ): void {
-  try {
-    let errorMessage = "An unknown error occurred";
-    let statusCode = 500;
+  console.error("Global error caught:", {
+    name: (error as Error)?.name, // TypeError
+    message: (error as Error)?.message, // Cann not read property
+    stack: (error as Error)?.stack, // // Stack Trace
+  });
 
-    if (isHttpError(error)) {
-      statusCode = error.status;
-      errorMessage = error.message || errorMessage;
-    }
-
-    res.status(statusCode).json({ error: errorMessage });
-  } catch (error) {
-    next(error);
+  let errorMessage: string = "An unknown error occurred";
+  let statusCode: number = 500;
+  // ## Fehler loggen
+  console.error("Global error caught:", {
+    message: error.message,
+    name: error.name,
+    stack: error.stack,
+  });
+  if (isHttpError(error)) {
+    statusCode = error.status || 500;
+    errorMessage = error.message || errorMessage;
   }
+  // ## . Generic error
+  else if (error instanceof Error) {
+    errorMessage = errorMessage || "Internal Server-error";
+  }
+
+  res.status(statusCode).json({ error: errorMessage, status: statusCode });
 }
