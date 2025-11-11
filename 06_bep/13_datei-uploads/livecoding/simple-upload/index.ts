@@ -7,6 +7,9 @@ import fs from "fs"; // FileSystem
 const app = express();
 const port: number = 3001;
 
+// ### Middleware -- express.json()
+app.use(express.json());
+
 // ## Wo soll gespeichert werden
 const upload = multer({ dest: "uploads/" });
 
