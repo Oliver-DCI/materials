@@ -2,15 +2,15 @@
 
 **Unsere Ziele für heute**
 
-- Grundlagen des Datei-Uploads mit Multer (`bun add multer`)
+- Grundlagen des Datei-Uploads mit Multer (`bun add multer`) lernen
 - Einfache Express-Api aufsetzen
 - Bilder local speichern
 
-## Multer
+## 1. Multer
 
 "Multer ist eine Middleware, die das Verarbeiten von Formulardaten, insbesondere das Hochladen von Dateien, in Express-Anwendungen erleichtert. Mit **_Multer_** kannst du Dateiuploads einfach verwalten, indem du eine Vielzahl von Konfigurationsoptionen und Erweiterungen bereitstellst."[1].
 
-### Daten mit Multer speichern
+### 1.2 Daten mit Multer speichern
 
 **`multer.diskStorage({ destination, filename})`**
 
@@ -39,21 +39,21 @@ const storage = multer.diskStorage({
   },
 });
 //Erstelle des Upload , abhängig vom Storage
-const upload = multer({ storage });
+exportconst upload = multer({ storage });
 // zum Test Zweck const upload = multer ({dest: "uploads"})
 ```
 
-## Implementierung in den Controllers
+### 1.3 Implementierung in den Controllers
 
 ![alt text](./assest/controllers_upload.png)
 
-## Einrichten
+#### Setup einrichten
 
 1. Multer installieren
 
    ```bash
-   npm install multer # JavaScript
-   npm install -D @types/multer # TypeScript
+   bun add multer            # JavaScript
+   bun add -D @types/multer  # TypeScript
 
    ```
 
@@ -82,7 +82,7 @@ const upload = multer({ storage });
    upload.array("ProfileImage", 5);
    ```
 
-- **_`Upload.none()`_** verarbeitet nur Textdaten, also kei Datei-upload.
+- **_`Upload.none()`_** verarbeitet nur Textdaten, also keine Datei-upload.
 
 - **_`req.file.filename`_**: Multer gibt den generierten Dateinamen zurück (z. B. profileImage-12345678.jpg). Dies wird in der Datenbank gespeichert.
 
@@ -92,30 +92,31 @@ const upload = multer({ storage });
 2. URL: `http://localhost:3000/api/upload-multi`(Bilder) oder `http://localhost:3010/api/upload-single`
 3. Body :`form-data`, Key: `ProfileImage`, option:`file`, `selects files``
 
-![Text](./assest/postman_choose.png)
+![Text](./assest/test-postman.png)
 
-## Anwendung im Frontend
+## 2 Anwendung im Frontend
 
 ![Bild-Form](./assest/form_frontend.png)
 
-## Validierung
+## 3. Bilder Validierung und automatische Verarbeitung
 
-- Größe des File-Uploads
-- Bilder automatisch verarbeitet werden
+Beim Upload von Bildern sollte man immer prüfen:
 
-  - geprüft auf Viren
-  - automatisch verkleinert/vergrößert
+- Dateigröße des File-Uploads (z.B 1,2 MB)
+- Dateityp (nur `jpg`, `jpeg`, `png`, etc )
+- Automatisch verarbeitung(verkleinerung, auf Virenprüfung)
 
-  **Lösung**
+**Lösung**
 
 - Man kann diese Optionen im `const upload = multer({}) ` enrichten.
 
 ```ts
+// ## Upload-Konfiguration mit Validierung
 const upload = multer({
   storage,
   fileFilter,
   limits: {
-    fileSize: 10 * 1024 * 1024, // 10 MB Erlaub
+    fileSize: 5 * 1024 * 1024, // 5 MB Erlaub
   },
 });
 ```
@@ -141,11 +142,6 @@ const upload = multer({
 
 - `multer.diskStorage` speichert Dateien im lokalen Ordner uploads/.
 
-## Aufgabe
-
-- [250721-be-security-dataview-multer](https://classroom.github.com/a/7c8zymgK)
-- [250721-be-security-image-uploads](https://classroom.github.com/a/STjP8-s-)
-
 ## Referenz
 
 1. [NPM -- Multer](https://www.npmjs.com/package/multer)
@@ -158,6 +154,7 @@ const upload = multer({
 
 ## Videos
 
-1. [Uploading Files with React + NodeJS and Multer](https://www.youtube.com/watch?v=-7w2KtfiMEM)
-2. [Using a Cloudinary Upload Widget in a React App - Cloudinary Tutorial](https://www.youtube.com/watch?v=USKv2d02hOA)
-3. [Optimize Images in React with Cloudinary - Dev Hints](https://www.youtube.com/watch?v=OfdzJZHvhwo)
+- [So laden Sie Dateien in Node.js mit Express und Multer hoch](https://www.youtube.com/watch?v=i8yxx6V9UdM)
+- [Uploading Files with React + NodeJS and Multer](https://www.youtube.com/watch?v=-7w2KtfiMEM)
+- [Using a Cloudinary Upload Widget in a React App - Cloudinary Tutorial](https://www.youtube.com/watch?v=USKv2d02hOA)
+- [Optimize Images in React with Cloudinary - Dev Hints](https://www.youtube.com/watch?v=OfdzJZHvhwo)
