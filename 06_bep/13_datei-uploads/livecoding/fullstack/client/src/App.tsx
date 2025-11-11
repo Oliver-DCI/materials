@@ -2,7 +2,7 @@ import { useState } from "react";
 import "./App.css";
 
 const URL_API = import.meta.env.VITE_URL_API;
-console.log(URL_API);
+//console.log(URL_API);
 
 function App() {
   const [file, setFile] = useState<File | null>(null);
@@ -18,9 +18,9 @@ function App() {
     const formData = new FormData();
     formData.append("file", file);
 
-    console.log(formData);
+    //console.log(`${URL_API}/api/upload`);
 
-    fetch(`${URL_API}/api/upload-file`, {
+    fetch(`${URL_API}/api/upload`, {
       method: "POST",
       body: formData,
     })

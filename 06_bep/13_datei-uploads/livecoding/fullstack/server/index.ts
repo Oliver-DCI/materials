@@ -13,14 +13,14 @@ app.use(
     origin: "http://localhost:5173",
   })
 );
-app.use(express.json());
 // Stelle statische Dateien bereit
 app.use("/uploads", express.static("uploads"));
+app.use(express.json());
 
 // ## Post für Upload-files
 
 app.post(
-  "/api/upload-file",
+  "/api/upload",
   upload.single("file"),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
