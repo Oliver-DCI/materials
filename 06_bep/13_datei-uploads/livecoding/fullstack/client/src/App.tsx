@@ -6,7 +6,7 @@ const URL_API = import.meta.env.VITE_URL_API;
 
 function App() {
   const [file, setFile] = useState<File | null>(null);
-  const [uploadedUrl, setUploadedUrl] = useState<string>("");
+  const [uploadedUrl, setUploadedUrl] = useState<string | null>("");
 
   //########### handleUpload
   const handleUpload = async () => {
@@ -26,7 +26,9 @@ function App() {
     })
       .then((res) => res.json())
       .then((data) => {
-        setUploadedUrl(data.url || "");
+        //console.log(data.fileUrl);
+
+        setUploadedUrl(data.fileUrl || "");
       })
       .catch((err) => console.error("Fehler", err));
   };
@@ -42,7 +44,7 @@ function App() {
           className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
           type="file"
           name="file"
-          accept=".png, .jpg, .jpeg"
+          accept="image/*"
           onChange={changeFile}
         />
         <button
@@ -53,13 +55,15 @@ function App() {
           Upload
         </button>
         {uploadedUrl && (
-          <div className="mt-4">
+          <div className="mt-4 flex flex-col items-center">
             <p>Bild erfolgreich hochgeladen:</p>
-            <img
-              src={uploadedUrl}
-              alt="Hochgeladenes Bild"
-              className="mt-2 max-w-full h-auto rounded shadow"
-            />
+            <div className="w-50 h-50 rounded-full border-2 overflow-hidden">
+              <img
+                src={uploadedUrl}
+                alt="Hochgeladenes Bild"
+                className="w-full h-full  object-cover"
+              />
+            </div>
           </div>
         )}
       </div>

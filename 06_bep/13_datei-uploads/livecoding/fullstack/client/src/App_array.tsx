@@ -12,7 +12,7 @@ function App() {
   //########### handleUpload
   const handleUpload = async () => {
     if (files.length === 0) {
-      console.warn("Wähle mindesten eine Datei");
+      alert("Wähle mindesten eine Datei");
       return;
     }
 
@@ -21,7 +21,9 @@ function App() {
     files.forEach((file) => {
       formData.append("files", file);
     });
-    fetch(`${URL_API}/api/upload-file`, {
+    console.log(`${URL_API}/api/upload-multi`);
+
+    fetch(`${URL_API}/api/upload-multi`, {
       method: "POST",
       body: formData,
     })
@@ -59,28 +61,32 @@ function App() {
           Upload
         </button>
         {uploadedUrls && uploadedUrls.length > 0 && (
-          <div className="mt-4">
+          <div className="mt-4 flex flex-col gap-4 items-center">
             {/* Angepasste Nachricht für mehrere Bilder */}
-            <p>{uploadedUrls.length} Bild(er) erfolgreich hochgeladen:</p>
+            <p className="text-2xl">
+              {uploadedUrls.length} Bild(er) erfolgreich hochgeladen:
+            </p>
 
-            <div className="flex flex-wrap gap-4 mt-2">
+            <div className="flex flex-wrap  justify-center gap-6 mt-6 items-center rounded-lg">
               {/* 🚀 KORREKTUR: Das Array mappen, um jedes Bild anzuzeigen */}
               {uploadedUrls.map((fileInfo, index) => (
                 <div
                   key={fileInfo.fileName || index}
-                  className="border p-2 rounded shadow-lg"
+                  className=" flex flex-col items-center justify-center rounded-lg shadow-lg p-4"
                 >
-                  {/* WICHTIG: fileInfo.url ist der String, den src erwartet */}
-                  <img
-                    src={fileInfo.url}
-                    alt={`Hochgeladenes Bild ${index + 1}: ${
-                      fileInfo.fileName
-                    }`}
-                    className="max-w-xs h-auto object-cover rounded"
-                    style={{ maxWidth: "200px", maxHeight: "200px" }} // Beispiel-Styling
-                  />
+                  <div className="w-50 h-50 rounded-full overflow-hidden flex items-center justify-center ">
+                    {/* WICHTIG: fileInfo.url ist der String, den src erwartet */}
+                    <img
+                      src={fileInfo.url}
+                      alt={`Hochgeladenes Bild ${index + 1}: ${
+                        fileInfo.fileName
+                      }`}
+                      className="max-w-xs h-auto object-cover rounded-full"
+                      style={{ maxWidth: "200px", maxHeight: "200px" }} // Beispiel-Styling
+                    />
+                  </div>
                   <p className="text-sm mt-1 text-gray-600 truncate">
-                    {fileInfo.fileName}
+                    {fileInfo.fileName.slice(-30)}
                   </p>
                 </div>
               ))}

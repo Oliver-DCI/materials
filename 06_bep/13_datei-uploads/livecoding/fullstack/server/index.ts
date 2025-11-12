@@ -3,6 +3,7 @@ import express from "express";
 import { upload } from "./middleware/multer-configuration";
 import CreateHttpError from "http-errors";
 import { errorHandler } from "./middleware/errorHandler";
+import path from "path";
 import cors from "cors";
 
 const app = express();
@@ -14,7 +15,8 @@ app.use(
   })
 );
 // Stelle statische Dateien bereit
-app.use("/uploads", express.static("uploads"));
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+
 app.use(express.json());
 
 // ## Post für Upload-files
@@ -25,11 +27,13 @@ app.post(
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       if (!req.file) {
-        throw CreateHttpError(400, "Datei konnt nicht gefunden werden");
+        throw CreateHttpError(400, "Datei konnte nicht gefunden werden");
       }
-      //## Einstellung für Frontend
-      const fileUrl = `http://localhost:3000/api/upload-file/${req.file.fieldname}`;
-      return res.json({ message: "successfully", file: req.file.filename });
+      // ## Einstellung für Frontend
+      // ## Hier müsen wir die Adresse des Ordners im Backend mitsenden: uploads/bild.jpg
+      // ## Im Frontend data.fileUrl ansprechen
+      const fileUrl = `http://localhost:3000/uploads/${req.file.filename}`;
+      return res.json({ message: "successfully", fileUrl });
     } catch (error) {
       next(error);
     }
