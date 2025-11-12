@@ -43,4 +43,33 @@ const storage = multer.diskStorage({
   },
 });
 //Erstelle des Upload , abhängig vom Storage
-export const upload = multer({ storage: storage });
+export const upload = multer({
+  // ## Einstellung zum Speicher und  Dateienumbenennung
+  storage: storage,
+
+  // ## Eistellung für Anzahl der Bilder, Dateiegröße und Felderanzahl
+  limits: {
+    // ## Dateigröße festlegen
+    // ## 1M := 1 * 1024 * 1024 Bytes
+    fileSize: 2 * 1024 * 1024,
+
+    // ## Anzal der Dateien festlegen
+    files: 3,
+
+    // ## Anzahl der Felder
+    fields: 10,
+  },
+  fileFilter: (req, file, cb) => {
+    const callback: (error: Error | null, accepted: boolean) => void =
+      cb as any;
+
+    if (file.mimetype.startsWith("image/")) {
+      callback(null, true);
+    } else {
+      callback(
+        new Error("FileType: Nur Bilddateien (JPEG, PNG, GIF, SVG) sind erlaubt."),
+        false
+      );
+    }
+  }
+});
