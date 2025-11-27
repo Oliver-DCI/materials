@@ -113,7 +113,8 @@ export default UnmountingExample;
   - Ressourcen aufräumen
 
 1.  UseEffect wird verwendet, beim Laden der Komponenten.
-    **Beispiel:** Daten laden
+
+**Beispiel:** Daten laden
 
 ```tsx
 useEffect(() => {
@@ -122,7 +123,8 @@ useEffect(() => {
 ```
 
 2.  UseEffect wird verwendet, beim Aktualisieren der Komponenten.
-    **Beispiel:** Reaktion auf Änderungen von Props oder State
+
+**Beispiel:** Reaktion auf Änderungen von Props oder State
 
 ```tsx
 useEffect(() => {
@@ -130,7 +132,9 @@ useEffect(() => {
 }, [value]);
 ```
 
-> 3. useEffect wird beim Unmounten (Cleanup) verwendet
+3. useEffect wird beim Unmounten (Cleanup) verwendet
+
+**Beispiel:**
 
 ```tsx
 useEffect(() => {

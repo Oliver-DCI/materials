@@ -33,7 +33,7 @@ bun create vite projectname
    });
    ```
 
-3. **Tailwind CSS eintargen in der Datei `index.css`**
+3. **Tailwind CSS eintragen in der Datei `index.css`**
    ```css
    /* index.css*/
    @import "tailwindcss";
