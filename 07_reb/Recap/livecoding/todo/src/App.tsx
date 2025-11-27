@@ -39,23 +39,25 @@ const App = () => {
   }, []);
 
   return (
-    <div className="min-h-screen  bg-gray-100 max-auto">
-      <h2 className="text-3xl font-bold text-center">Todo</h2>
-      <ul>
-        {todos.map((item) => (
-          <li key={item.id} className="bg-yellow-200">
-            <span
-              className={`text-gray-600 ${
-                item.completed
-                  ? "line-through text-gray-500 italic"
-                  : "font-medium"
-              }`}
-            >
-              {item.title}
-            </span>
-          </li>
-        ))}
-      </ul>
+    <div className="min-h-screen max-auto bg-gray-100 flex items-flex justify-center">
+      <div className="w-full max-w-sm bg-white shadow-md rounded-xl p-6">
+        <h2 className="text-3xl font-bold text-center">Todo</h2>
+        <ul className="space-y-3">
+          {todos.map((item) => (
+            <li key={item.id} className="bg-gray-300 p-4">
+              <span
+                className={`text-gray-600 ${
+                  item.completed
+                    ? "line-through text-gray-500 italic"
+                    : "font-medium"
+                }`}
+              >
+                {item.title}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 };
