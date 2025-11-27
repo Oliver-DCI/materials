@@ -44,8 +44,15 @@ const App = () => {
       <ul>
         {todos.map((item) => (
           <li key={item.id} className="bg-yellow-200">
-            <span className="text-lg font-semibold">Title: </span>
-            {item.title}
+            <span
+              className={`text-gray-600 ${
+                item.completed
+                  ? "line-through text-gray-500 italic"
+                  : "font-medium"
+              }`}
+            >
+              {item.title}
+            </span>
           </li>
         ))}
       </ul>
