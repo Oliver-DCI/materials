@@ -44,7 +44,7 @@ const FormLogin = () => {
           type="email"
           name="email"
           id="email"
-          className=" w-full border rounded"
+          className=" w-full border rounded py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
           placeholder="your email"
           value={loginData.email}
           onChange={(e) =>
@@ -60,7 +60,7 @@ const FormLogin = () => {
           type="password"
           name="password"
           id="password"
-          className="w-full border rounded"
+          className="w-full border rounded py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
           placeholder="your password"
           value={loginData.password}
           onChange={(e) =>
