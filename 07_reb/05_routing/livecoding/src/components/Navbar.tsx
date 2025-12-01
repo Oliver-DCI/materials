@@ -3,7 +3,7 @@ import { Link, NavLink } from "react-router-dom";
 const Navbar = () => {
   return (
     <header className="bg-gray-900 p-6 text-white flex  justify-between">
-      <div>Logo</div>
+      <div className="">Logo</div>
       <nav className="flex justify-around gap-30">
         <div className="flex justify-around gap-5">
           <NavLink

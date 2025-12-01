@@ -10,10 +10,9 @@ const MainLayout = () => {
         {/* Hier erscheinen alle Seiten */}
         <Outlet />
       </main>
-      <footer className="bg-gray-900 text-white p-6">
-        {/* Footer sichtbar für die ganze App*/}
+     {/*  <footer className="bg-gray-900 text-white p-6">
         @test
-      </footer>
+      </footer> */}
     </>
   );
 };
