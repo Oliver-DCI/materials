@@ -243,8 +243,6 @@ Das ist wichtig für:
 
 ## Referenz
 
-## Referenz
-
 - [Function createBrowserRouter](https://reactrouter.com/en/main/routers/create-browser-router)
 - [Tutorial ](https://reactrouter.com/6.28.0/start/tutorial)
 - [Beherrschen Sie React Router auf einfache Weise - Video ](https://www.youtube.com/watch?v=c02YoWR9gSY)

@@ -1,0 +1,51 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://marketplace.visualstudio.com/items?itemName=pomdtr.excalidraw-editor",
+  "elements": [
+    {
+      "id": "SCo90Y_lY09qQVHRqgab-",
+      "type": "text",
+      "x": 486.46478271484375,
+      "y": 153.1510467529297,
+      "width": 417.7997131347656,
+      "height": 175,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a0",
+      "roundness": null,
+      "seed": 1342546918,
+      "version": 189,
+      "versionNonce": 1478781818,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1764574760595,
+      "link": null,
+      "locked": false,
+      "text": "- Templates\n- Props\n- useState\n- useEffect\n- Events : onClick, onChange und onSubmit \n- Routing/Navigation (Diese Woche)\n- useContext (Am Montag)",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "- Templates\n- Props\n- useState\n- useEffect\n- Events : onClick, onChange und onSubmit \n- Routing/Navigation (Diese Woche)\n- useContext (Am Montag)",
+      "autoResize": true,
+      "lineHeight": 1.25
+    }
+  ],
+  "appState": {
+    "gridSize": 20,
+    "gridStep": 5,
+    "gridModeEnabled": false,
+    "viewBackgroundColor": "#f8f9fa"
+  },
+  "files": {}
+}
