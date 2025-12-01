@@ -1,1 +1,17 @@
 @import "tailwindcss";
+
+/*  Einstellung fürs Body */
+@layer base {
+  body {
+    @apply bg-gray-300;
+    @apply font-sans;
+  }
+}
+
+/* Man kann die Komponenten selber festlegen und beliebig wieder
+verwenden */
+@layer components {
+  .navbar-component {
+    @apply bg-gray-900 p-6 text-white flex  justify-between;
+  }
+}

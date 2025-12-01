@@ -1,4 +1,5 @@
 import React, { type FormEvent } from "react";
+import { Link } from "react-router-dom";
 
 const Login = () => {
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -32,6 +33,12 @@ const Login = () => {
         <button className="w-full bg-blue-700 text-white py-2 rounded-md">
           Einloggen
         </button>
+        <p className="text-sm text-gray-500">
+          Noch kein Konto?
+          <Link to="/register" className="text-blue-700 hover: underline">
+            Jetz Registrieren
+          </Link>
+        </p>
       </form>
     </div>
   );
