@@ -187,9 +187,13 @@ Home   **Shop**   Login
 Das ist wichtig für:
 
 ➡ Barrierefreiheit
+
 ➡ UX (Benutzer sollen sofort sehen, wo sie sind)
+
 ➡ Navigationsleisten
+
 ➡ Seitliche Menüs (Sidebar)
+
 ➡ Tabs in Dashboards
 
 **Beispiel:**
