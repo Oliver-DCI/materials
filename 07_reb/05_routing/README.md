@@ -143,8 +143,11 @@ export default MainLayout;
 ### Was ist `<Link>`
 
 ➡ Normaler NavigationsLink
+
 ➡ Er ersetzt den klassischen <a href="...">-Tag
+
 ➡ ABER: er lädt die Seite nicht neu — ideal für eine Single Page Application (**SPA**)
+
 ➡ `<Link>` wird verwendet, wenn man navigieren will, ohne besonderen Stil oder aktiven Zustand:
 
 **Anwendung**
@@ -163,6 +166,7 @@ export default MainLayout;
 ### Was ist `<NavLink>`?
 
 ➡ <NavLink> ist ein intelligenter Link
+
 ➡ Er weiß, ob die aktuelle Seite gerade aktiv ist oder nicht
 
 > React Router liefert automatisch ein Objekt mit:
