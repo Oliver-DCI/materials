@@ -1,12 +1,12 @@
 import { Outlet } from "react-router-dom";
-
+import Navbar from "../components/Navbar";
 const MainLayout = () => {
   return (
     <>
-      {/* Navigation immer sichtbar für die ganze App
-      <NavBar />
-      */}
-      <main className="p-6">
+      {/* Navigation immer sichtbar für die ganze App */}
+      <Navbar />
+
+      <main className="">
         {/* Hier erscheinen alle Seiten */}
         <Outlet />
       </main>

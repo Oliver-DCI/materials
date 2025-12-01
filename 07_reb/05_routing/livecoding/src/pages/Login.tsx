@@ -2,8 +2,8 @@ import React from "react";
 
 const Login = () => {
   return (
-    <div className="bg-yellow-400 p-4">
-      <h2>Login</h2>
+    <div className="min-h-screen bg-gray-100">
+      <h2 className="text-2xl font-bold text-center">Login</h2>
     </div>
   );
 };

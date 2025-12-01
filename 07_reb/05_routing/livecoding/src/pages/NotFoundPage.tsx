@@ -2,8 +2,10 @@ import React from "react";
 
 const NotFoundPage = () => {
   return (
-    <div>
-      <h2>Seite nicht gefunden X (404)</h2>
+    <div className="min-h-screen bg-gray-100">
+      <h2 className="text-2xl font-bold text-center">
+        Seite konnte nicht gefunden werden (404)
+      </h2>
     </div>
   );
 };
