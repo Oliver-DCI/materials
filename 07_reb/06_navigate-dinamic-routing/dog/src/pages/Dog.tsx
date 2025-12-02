@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 
 //const getUrl = (b: string) => `https://dog.ceo/api/breed/${b}/images/random`;
 type ImageResp = { message: string; status: string };
@@ -73,8 +73,29 @@ const Dog = () => {
     );
   }
   return (
-    <div>
-      <img src={breedImg} alt={`Ein  ${breed}`} />
+    <div className="min-h-screen flex items-center justify-center p-6 bg-gray-100">
+      <div className="flex flex-col items-center gap-6 bg-white p-6 md:p-10 rounded-2xl shadow-xl w-full max-w-xl">
+        <div className="w-full text-center">
+          <h2 className="text-3xl font-bold capitalize text-gray-800 mb-4">
+            {breed}
+          </h2>
+
+          <div className="w-full overflow-hidden rounded-xl shadow-md bg-gray-50">
+            <img
+              src={breedImg}
+              alt={`Ein ${breed}`}
+              className="w-full object-cover"
+            />
+          </div>
+        </div>
+
+        <Link
+          to="/"
+          className="px-6 py-3 text-lg font-medium bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700 transition"
+        >
+          Zurück zur Startseite
+        </Link>
+      </div>
     </div>
   );
 };
