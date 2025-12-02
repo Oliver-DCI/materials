@@ -65,25 +65,31 @@ src/
 - React Router wird in deiner App eingebunden (z. B. über `createBrowserRouter` und `RouterProvider`).
 - Wir werden `<createBrowserRouter>` verwenden, weil es moderner ist als klassicher `<BrowserRouter>`-Wrapper
 
-  ```tsx
-  import { createBrowserRouter } from "react-router-dom";
-  import Home from "../pages/Home";
-  import Login from "../pages/Login";
-  // ...
+### `createBrowserRouter`
 
-  export const routes = createBrowserRouter([
-    {
-      path: "/",
-      element: <MainLayout />,
-      children: [
-        { index: true, element: <Home /> },
-        { path: "login", element: <Login /> },
-        // mehr ...
-        { path: "*", element: <NotFoundPage /> },
-      ],
-    },
-  ]);
-  ```
+`createBrowserRouter` ist eine Funktion, die einen Router erstellt, der das HTML5-Geschichtennavigations-API (pushState, replaceState und popstate-Event) verwendet. Dies ist die Standardmethode für moderne Webanwendungen, um Navigation ohne vollständiges Neuladen der Seite zu ermöglichen.
+
+**Beispiel**
+
+```tsx
+import { createBrowserRouter } from "react-router-dom";
+import Home from "../pages/Home";
+import Login from "../pages/Login";
+// ...
+
+export const routes = createBrowserRouter([
+  {
+    path: "/",
+    element: <MainLayout />,
+    children: [
+      { index: true, element: <Home /> },
+      { path: "login", element: <Login /> },
+      // mehr ...
+      { path: "*", element: <NotFoundPage /> },
+    ],
+  },
+]);
+```
 
 ## Seiten erstellen + Router konfigurieren
 
@@ -91,9 +97,9 @@ src/
 
 2. **Layout erstellen** (`MainLayout.tsx`)
 
-- Eine Komponente ist wie ein Container, in der die Unterseiten angezeigt werden
-- D.h. immer Inhalt von Container + Inhalt Unterseite (an der Position von `<Outlet>` im Container steht)
-- `Outlet` rendet die Kind-Komponenenten
+Die `Outlet` wird verwendet, um eine geschachtelte Routing-Struktur zu erstellen. Wenn eine Route untergeordneten Routen hat, wird Outlet verwendet, um die untergeordnete Route an der richtigen Stelle in der UI einzubetten.
+
+**Beispiel**
 
 ```tsx
 import { Outlet } from "react-router-dom";
@@ -119,20 +125,24 @@ export default MainLayout;
 
 3. **RouterProvider einbinden** (`main.tsx`)
 
-   ```tsx
-   import { StrictMode } from "react";
-   import { createRoot } from "react-dom/client";
-   import "./index.css";
-   //import App from './App.tsx'
-   import { RouterProvider } from "react-router-dom";
-   import { routes } from "./utils/routes";
+Der `RouterProvider` ist eine der zentralen Komponenten von react-router-dom. Er stellt der gesamten Anwendung den Router zur Verfügung, der die verschiedenen Routen definiert und verwaltet. Der RouterProvider umhüllt deine Anwendung und sorgt dafür, dass Routing-Funktionalitäten in allen untergeordneten Komponenten verfügbar sind.
 
-   createRoot(document.getElementById("root")!).render(
-     <StrictMode>
-       <RouterProvider router={routes} />;
-     </StrictMode>
-   );
-   ```
+**Beispiel**
+
+```tsx
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "./index.css";
+//import App from './App.tsx'
+import { RouterProvider } from "react-router-dom";
+import { routes } from "./utils/routes";
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <RouterProvider router={routes} />;
+  </StrictMode>
+);
+```
 
 ## Link und NavLink Eigenschaften
 
