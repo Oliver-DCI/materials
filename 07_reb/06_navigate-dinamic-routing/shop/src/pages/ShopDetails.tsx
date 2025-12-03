@@ -71,6 +71,10 @@ const ShopDetails = () => {
             <p>{product.category}</p>
             <p>{product.description}</p>
             <p>{product.price}</p>
+            <div>
+              <button>In den Warenkorb</button>
+              <button>Merken</button>
+            </div>
           </div>
         </div>
       </article>
