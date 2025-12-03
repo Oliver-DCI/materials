@@ -5,6 +5,7 @@ import Register from "../pages/Register";
 import Login from "../pages/Login";
 import NotFoundPage from "../pages/NotFoundPage";
 import Shop from "../pages/Shop";
+import ShopDetails from "../pages/ShopDetails";
 
 export const routes = createBrowserRouter([
   {
@@ -17,9 +18,7 @@ export const routes = createBrowserRouter([
       { path: "/login", element: <Login /> },
       { path: "*", element: <NotFoundPage /> },
       { path: "shop", element: <Shop /> },
-      /*
-      Morgen dynamische Routes 
-       */
+      { path: "shop/:id", element: <ShopDetails /> },
     ],
   },
 ]);
