@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useParams, Link } from "react-router-dom";
 
 type Product = {
   id: string;
@@ -61,21 +61,35 @@ const ShopDetails = () => {
       <div className="flex items-center justify-center p-4">
         <p className="text-2xl text-gray-500">Product: {id}</p>
       </div>
-      <article className="p-6">
-        <div>
-          <div>
-            <img src={product.image} alt="" />
+      <article className="max-w-3xl mx-auto bg-white p-6 rounded shadow">
+        <Link
+          to="/shop"
+          className="px-4 py-1 bg-yellow-400  rounded border mb-2"
+        >
+          back to Shop
+        </Link>
+        <div className="flex flex-col lg:flex-row gap-6">
+          <div className="flex-1 flex items-center justify-center">
+            <img
+              src={product.image}
+              alt={product.title}
+              className="max-h-80 object-contain"
+            />
           </div>
-          <div>
-            <h2>{product.title}</h2>
-            <p>{product.category}</p>
-            <p>{product.description}</p>
-            <p>{product.price}</p>
-            <div className="flex  gap-10">
-              <button className="bg-blue-700 px-4 py-1 text-white rounded">
+
+          <div className="flex-1">
+            <h1 className="text-2xl font-bold mb-2 text-gray-700">
+              {product.title}
+            </h1>
+            <p className="text-slate-700 mb-4">{product.description}</p>
+            <p className="text-sm mb-2">Kategorie: {product.category}</p>
+            <p className="text-2xl font-semibold mb-4">€{product.price}</p>
+
+            <div className="flex gap-3">
+              <button className="px-4 py-2 bg-blue-700 text-white rounded">
                 In den Warenkorb
               </button>
-              <button>Merken</button>
+              <button className="px-4 py-2 border rounded">Merken</button>
             </div>
           </div>
         </div>

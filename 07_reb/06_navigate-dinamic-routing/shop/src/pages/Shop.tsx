@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 
 type Product = {
   id: string;
@@ -35,33 +36,54 @@ const Shop = () => {
         if (isActive) {
           setProducts(data), setError(null);
         }
-      } catch (error) {}
+      } catch (error: any) {
+        if (isActive) {
+          setError(error.message);
+        }
+      } finally {
+        if (isActive) {
+          setLoading(false);
+        }
+      }
     };
     fetchProducts();
   }, []);
+
+  //###. Prüfen .......
+  if (loading) return <div>Loading products…</div>;
+  if (error) return <div className="text-red-600">Error: {error}</div>;
   return (
-    <div className="p-4 min-h-screen">
+    <div className="p-4">
       <h2 className="text-2xl text-center font-semibold mb-6">My Shop</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {products.map((product) => (
+        {products.map((p) => (
           <article
-            key={product.id}
-            className="bg-white p-6 rounded-xl shadow-xl"
+            key={p.id}
+            className="bg-white p-4 rounded shadow hover:shadow-md transition"
           >
-            <img
-              src={product.image}
-              alt={product.title}
-              className="h-40 object-contain w-full mb-2"
-            />
-            <h3 className="text-gray-900 font-medium">
-              <span className="text-lg font-bold">Title</span> {product.title}
-            </h3>
-            {/* <p className="text-gray-500 text-sm mb-2">{product.description}</p> */}
+            <Link to={`/shop/${p.id}`} className="block">
+              <div className="h-40 flex items-center justify-center mb-3">
+                <img
+                  src={p.image}
+                  alt={p.title}
+                  className="max-h-36 object-contain"
+                />
+              </div>
+
+              <h3 className="font-medium hover:underline mb-2">{p.title}</h3>
+              <p className="text-slate-600 text-sm mb-2 line-clamp-2">
+                {p.description}
+              </p>
+            </Link>
+
             <div className="flex items-center justify-between mt-4">
-              <span className="font-semibold">Price: {product.price}</span>
-              <button className="px-3 py-1 bg-blue-800 text-white rounded">
-                add
-              </button>
+              <span className="font-semibold">€{p.price}</span>
+              <Link
+                to={`/shop/${p.id}`}
+                className="px-3 py-1 border rounded text-sm"
+              >
+                Details
+              </Link>
             </div>
           </article>
         ))}
