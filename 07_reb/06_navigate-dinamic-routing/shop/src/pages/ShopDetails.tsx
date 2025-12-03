@@ -61,7 +61,7 @@ const ShopDetails = () => {
       <div className="flex items-center justify-center p-4">
         <p className="text-2xl text-gray-500">Product: {id}</p>
       </div>
-      <article>
+      <article className="p-6">
         <div>
           <div>
             <img src={product.image} alt="" />
@@ -71,8 +71,10 @@ const ShopDetails = () => {
             <p>{product.category}</p>
             <p>{product.description}</p>
             <p>{product.price}</p>
-            <div>
-              <button>In den Warenkorb</button>
+            <div className="flex  gap-10">
+              <button className="bg-blue-700 px-4 py-1 text-white rounded">
+                In den Warenkorb
+              </button>
               <button>Merken</button>
             </div>
           </div>
