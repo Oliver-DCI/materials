@@ -1,7 +1,6 @@
 # Landingpage mit React + TypeScript + Vite erstellen
 
-![alt text](../assest/image.png)
-
+![alt text](../../assets/image.png)
 
 ### 1. Projekt anlegen
 
@@ -45,7 +44,9 @@ src/
 └─ index.css
 
 ```
+
 ### 2. Ordners anlegen
+
 ```bash
 # ./src/
 mkdir pages components utils data
@@ -61,12 +62,14 @@ touch About.tsx  Shop.tsx ShopDetail.tsx Home.tsx  Contact.tsx Service.tsx  Serv
 ### 3. Layout-Komponenten erstellen
 
 - `Navbar.tsx`, `Footer.tsx` erstellen
+
 ```bash
 # ./src/components/
 touch Navbar.tsx Footer.tsx
 ```
 
 ### 4. `routes.tsx`-Datei erstellen
+
 ```bash
 # /src/utils
 touch routes.tsx
