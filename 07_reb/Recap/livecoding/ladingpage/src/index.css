@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    /* h-full ist weiterhin gut für das Layout-Gerüst */
+    @apply h-full;
+  }
+
+  body {
+    /* - h-full → nimmt Höhe von html
+       - min-h-dvh → ersetzt min-h-screen UND den Mobile-Fix.
+         (dvh ist die moderne, korrigierte 100vh-Einheit)
+       - flex layout → Footer unten halten
+    */
+    @apply bg-gray-100 font-sans h-full min-h-dvh flex flex-col m-0;
+
+    /* Mobile 100vh Fix (über JS gesetzt) 
+    min-height: calc(var(--vh, 1vh) * 100); */
+  }
+
+  #root {
+    /* Stellt sicher, dass #root ebenfalls die volle Höhe erhält */
+    @apply h-full flex flex-col;
+  }
+}

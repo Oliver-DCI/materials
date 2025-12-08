@@ -1,0 +1,118 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Alice Johnson",
+      "email": "alice.j@email.com",
+      "tagIds": [1, 3, 4],
+      "bio": "Senior frontend developer passionate about building beautiful UIs. React enthusiast and open source contributor.",
+      "location": "San Francisco, CA",
+      "joinDate": "2022-03-15",
+      "avatar": "https://randomuser.me/api/portraits/women/1.jpg",
+      "role": "Senior Developer"
+    },
+    {
+      "id": 2,
+      "name": "Bob Smith",
+      "email": "bobsmith@email.com",
+      "tagIds": [5],
+      "bio": "Full-stack developer with a focus on PHP and Node.js. Love teaching and sharing knowledge.",
+      "location": "Seattle, WA",
+      "joinDate": "2021-11-28",
+      "avatar": "https://randomuser.me/api/portraits/men/2.jpg",
+      "role": "Full Stack Developer"
+    },
+    {
+      "id": 3,
+      "name": "Carol White",
+      "email": "carol.w@email.com",
+      "tagIds": [1],
+      "bio": "UI/UX designer turned frontend developer. Specializing in responsive design and accessibility.",
+      "location": "Portland, OR",
+      "joinDate": "2023-01-05",
+      "avatar": "https://randomuser.me/api/portraits/women/3.jpg",
+      "role": "Frontend Developer"
+    },
+    {
+      "id": 4,
+      "name": "David Brown",
+      "email": "dbrown@email.com",
+      "tagIds": [3, 4, 5],
+      "bio": "JavaScript expert with 8 years of experience. Conference speaker and technical writer.",
+      "location": "Austin, TX",
+      "joinDate": "2022-07-20",
+      "avatar": "https://randomuser.me/api/portraits/men/4.jpg",
+      "role": "Lead Developer"
+    },
+    {
+      "id": 5,
+      "name": "Emma Davis",
+      "email": "emma.d@email.com",
+      "tagIds": [1, 5],
+      "bio": "Web developer focused on modern frontend frameworks. React and Next.js enthusiast.",
+      "location": "Boston, MA",
+      "joinDate": "2023-04-10",
+      "avatar": "https://randomuser.me/api/portraits/women/5.jpg",
+      "role": "Frontend Developer"
+    }
+  ],
+  "posts": [
+    {
+      "id": 1,
+      "title": "Getting Started with React",
+      "content": "React is a powerful library for building user interfaces. In this comprehensive guide, we'll explore the fundamentals of React development. We'll start with component creation, understand the virtual DOM, and dive into state management. You'll learn about hooks like useState and useEffect, how to handle component lifecycle, and best practices for structuring your React applications. We'll also cover important concepts like props drilling, context API, and how to optimize performance with React.memo and useMemo. By the end of this guide, you'll have a solid foundation in React development.",
+      "userId": 1,
+      "tagIds": [1, 3]
+    },
+    {
+      "id": 2,
+      "title": "PHP Best Practices",
+      "content": "Here are some essential PHP tips and tricks that will elevate your development experience. We'll explore advanced type systems, including generics, utility types, and conditional types. Learn how to properly configure your editor for optimal type checking and development experience. Discover patterns for handling null and undefined, type assertions, and how to create maintainable interfaces. We'll also cover common pitfalls to avoid and how to migrate existing Java projects to PHP gradually. Real-world examples will demonstrate how PHP can catch bugs early and improve code maintainability.",
+      "userId": 2,
+      "tagIds": [5]
+    },
+    {
+      "id": 3,
+      "title": "Web Development in 2024",
+      "content": "The latest trends in web development are reshaping how we build applications. From AI-powered development tools to WebAssembly becoming mainstream, the landscape is evolving rapidly. We'll examine the rise of meta-frameworks like Next.js and Remix, the adoption of Edge computing, and the growing importance of Web3 technologies. Performance optimization techniques, including Core Web Vitals and the Impact of HTTP/3, are becoming crucial. We'll also discuss the evolution of CSS with container queries and cascade layers, plus the impact of AI-driven development tools on productivity. Stay ahead of the curve with these insights into modern web development.",
+      "userId": 1,
+      "tagIds": [1, 4]
+    },
+    {
+      "id": 4,
+      "title": "Understanding CSS Grid",
+      "content": "CSS Grid provides a powerful layout system that revolutionizes web design. This in-depth guide covers everything from basic grid concepts to advanced layout techniques. Learn how to create responsive layouts without media queries, master grid template areas, and understand the fr unit. We'll explore auto-fit and auto-fill for dynamic grid creation, and how to combine Grid with Flexbox for optimal layouts. Real-world examples will show you how to create magazine-style layouts, card systems, and complex dashboard interfaces. By the end, you'll be confident in creating any layout you can imagine with CSS Grid.",
+      "userId": 3,
+      "tagIds": [1]
+    },
+    {
+      "id": 5,
+      "title": "JavaScript Arrays",
+      "content": "Master array methods and functional programming techniques in JavaScript with this comprehensive guide. We'll deep dive into modern array methods like map, reduce, filter, and their practical applications. Learn about performance implications of different array operations, how to chain methods effectively, and when to use which method. We'll cover advanced topics like creating custom iterators, working with TypedArrays, and handling large datasets efficiently. Practical examples will demonstrate how to write clean, functional code using arrays, and how to avoid common pitfalls in array manipulation. You'll also learn about the latest array methods introduced in recent ECMAScript versions.",
+      "userId": 4,
+      "tagIds": [3, 5]
+    }
+  ],
+  "tags": [
+    {
+      "id": 1,
+      "name": "React"
+    },
+    {
+      "id": 2,
+      "name": "TypeScript"
+    },
+    {
+      "id": 3,
+      "name": "JavaScript"
+    },
+    {
+      "id": 4,
+      "name": "Frontend"
+    },
+    {
+      "id": 5,
+      "name": "Web Development"
+    }
+  ]
+}
