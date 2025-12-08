@@ -49,7 +49,7 @@ src/
 
 ```bash
 # ./src/
-mkdir pages components utils data
+mkdir pages components utils data layouts
 ```
 
 ### 2 Pages erstellen
