@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 
 const Shop = () => {
   return (
-    <div className="max-w-6xl max-auto px-6 py-10">
+    <div className="max-w-6xl max-auto px-6 py-10 ">
       <header className="mb-8">
         <h1 className="text-3xl font-semibold">Orchideen Shop</h1>
         <p className="text-gray-600 mt-2">
