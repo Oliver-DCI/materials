@@ -1,4 +1,4 @@
-# 1. React
+# React
 
 ![text](./assest/html_css_ts.png)
 
@@ -6,7 +6,7 @@
 - **CSS**: Fügt den HTML-Elementen Style (Farben, Abstände etc.) hinzu
 - **JavaScript**: Reagiert auf die User-Interaktion mit HTML-Elementen und löst weitere Prozesse aus.
 
-## 1 React
+## 1. React
 
 ### 1.1 Reacts Performance dank Virtual DOM
 
@@ -75,7 +75,7 @@ const name = "Anton";
 const heading = <h1>Hello: {name} </h1>;
 ```
 
-## 3 React Komponenten
+## 3. React Komponenten
 
 Fast alles in React besteht aus Komponenten.
 Eine Komponente ist eine wiederverwendware Funktion, die UI zurückgibt.
@@ -113,7 +113,7 @@ const Test = () => {
 };
 ```
 
-### Warum Komponenten wichtig sind
+### Warum Komponenten wichtig sind?
 
 - Code ist übersichtlicher
 - UI ist wiederverwendbar
@@ -126,7 +126,7 @@ Eine der wichtigsten Eigenschaften von React ist der Umgang mit Daten, der über
 **Props**:
 
 - (Properties) sind **Eingabewerte für React-Komponenten**
-- werden an Komponenten **übergebene**
+- werden an Komponenten **übergeben**
 - machen Komponenten **flexibel**
 - können nicht geändert(**Read Only**) werden
 
@@ -196,3 +196,9 @@ State wid benutzt für:
 
 - [Wie man React, das JavaScript-Framework, verwendet](https://www.taniarascia.com/getting-started-with-react/)
 - [Reactivity](https://component-party.dev/?f=svelte5-react)
+- [React v19.2](https://react.dev/learn/state-a-components-memory)
+- [React Tutorial für Einsteiger - Mit React 19](https://reactjs.de/artikel/react-tutorial-deutsch/)
+
+## Videos
+
+- [TypeScript in React – KOMPLETTES Tutorial (Crashkurs)](https://www.youtube.com/watch?v=TPACABQTHvM)
