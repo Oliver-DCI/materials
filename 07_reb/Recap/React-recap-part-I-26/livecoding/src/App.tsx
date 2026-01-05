@@ -1,5 +1,8 @@
 import Avatar from "./components/Avatar";
 import Profile from "./components/Profile";
+import ScientistList from "./components/ScientistList";
+
+import scientists from "../src/data/scientists.json";
 
 const App = () => {
   return (
@@ -30,6 +33,9 @@ const App = () => {
             imgUrl:
               "https://upload.wikimedia.org/wikipedia/commons/9/9b/Carl_Friedrich_Gauss.jpg",
           }}
+        />
+        <ScientistList data = {scientists} 
+        
         />
       </div>
     </main>
