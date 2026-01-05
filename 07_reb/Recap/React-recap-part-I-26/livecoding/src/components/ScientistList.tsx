@@ -9,7 +9,7 @@ type ScientistListProps = {
 const ScientistList = ({ data }: ScientistListProps) => {
   return (
     <article className="max-w-full">
-      <h2 className="text-2xl font-bold">Wisenschafler</h2>
+      <h2 className="text-2xl font-bold">Wissenschafler</h2>
       <ul className="grid grid-cols gap-4">
         {data.map((item) => (
           <ScientistItem key={item.id} person={item} />
