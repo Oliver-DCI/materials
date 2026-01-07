@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import type { Scientist } from "../helpers/types";
 
 type ScientistItemProps = {
@@ -37,14 +38,14 @@ const ScientistItem = ({ person }: ScientistItemProps) => {
                 {person.profession}
               </code>
             </p>
-            <p className="text-sm">
+            {/*   <p className="text-sm">
               <span className="text-xs font-semibold text-gray-600 uppercase tracking-wider">
                 Bereich:
               </span>
               <span className="text-sm ">{person.field}</span>
-            </p>
+            </p> */}
           </div>
-          <div className="flex flex-wrap gap-2 mb-3 justify-center sm:justify-start">
+          {/* <div className="flex flex-wrap gap-2 mb-3 justify-center sm:justify-start">
             {person.traits.map((trait, index) => (
               <span
                 key={index}
@@ -53,10 +54,16 @@ const ScientistItem = ({ person }: ScientistItemProps) => {
                 {trait}
               </span>
             ))}
-          </div>
-          <p className="text-sm text-gray-700 leading-snug">
+          </div> */}
+          {/* <p className="text-sm text-gray-700 leading-snug">
             <span className="font-bold">Erfolg:</span> {person.achievement}
-          </p>
+          </p> */}
+          <Link
+            className="text-amber-600 font-semibold hover:underline"
+            to={`person/${person.id}`}
+          >
+            More details
+          </Link>
         </div>
       </li>
     </div>

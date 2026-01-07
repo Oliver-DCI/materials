@@ -6,7 +6,9 @@
     "traits": ["ausdauernd", "pionierhaft", "fokussiert"],
     "achievement": "Entdeckung von Polonium und Radium",
     "field": "Chemie",
-    "imgUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Marie_Curie_%28Nobel-Chem%29.jpg/960px-Marie_Curie_%28Nobel-Chem%29.jpg"
+    "imgUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Marie_Curie_%28Nobel-Chem%29.jpg/960px-Marie_Curie_%28Nobel-Chem%29.jpg",
+    "book": "Marie Curie – eine Frau verändert die Welt",
+    "isbn": "978-3-949276-06-4"
   },
   {
     "id": 2,
@@ -15,7 +17,9 @@
     "traits": ["genial", "analytisch", "vielseitig"],
     "achievement": "Gaußsche Normalverteilung",
     "field": "Mathematik",
-    "imgUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Carl_Friedrich_Gauss_%28C._A._Jensen%29.jpg"
+    "imgUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Carl_Friedrich_Gauss_%28C._A._Jensen%29.jpg",
+    "book": "The Prince of Mathematics: Carl Friedrich Gauss ",
+    "isbn": "978-1568814551"
   },
   {
     "id": 3,
@@ -24,7 +28,9 @@
     "traits": ["systematisch", "visionär", "ordnungsliebend"],
     "achievement": "Erstellung des Periodensystems",
     "field": "Chemie",
-    "imgUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Medeleeff_by_repin.jpg"
+    "imgUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Medeleeff_by_repin.jpg",
+    "book": "Grundlagen der Chemie - Band I",
+    "isbn": "978-3958013070"
   },
   {
     "id": 4,
@@ -33,7 +39,9 @@
     "traits": ["kreativ", "mathematisch", "vorausdenkend"],
     "achievement": "Erstes Computerprogramm der Welt",
     "field": "Mathematik",
-    "imgUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Ada_Lovelace.jpg/960px-Ada_Lovelace.jpg"
+    "imgUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Ada_Lovelace.jpg/960px-Ada_Lovelace.jpg",
+    "book": "Ada und die Algorithmen: Wahre Geschichten aus der Welt der künstlichen Intelligenz",
+    "isbn": "978-3406775635"
   },
   {
     "id": 5,
@@ -42,7 +50,9 @@
     "traits": ["präzise", "reformorientiert", "logisch"],
     "achievement": "Vater der modernen Chemie / Massenerhaltung",
     "field": "Chemie",
-    "imgUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/David_-_Portrait_of_Monsieur_Lavoisier_%28cropped%29.jpg/960px-David_-_Portrait_of_Monsieur_Lavoisier_%28cropped%29.jpg"
+    "imgUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/David_-_Portrait_of_Monsieur_Lavoisier_%28cropped%29.jpg/960px-David_-_Portrait_of_Monsieur_Lavoisier_%28cropped%29.jpg",
+    "book": "Elements of Chemistry: in a New Systematic Order containing All the Modern Discoveries",
+    "isbn": "979-8290467443"
   },
   {
     "id": 6,
@@ -51,7 +61,9 @@
     "traits": ["logisch", "unorthodox", "brillant"],
     "achievement": "Knacken der Enigma-Verschlüsselung",
     "field": "Mathematik",
-    "imgUrl": "https://upload.wikimedia.org/wikipedia/commons/7/79/Alan_Turing_az_1930-as_%C3%A9vekben.jpg"
+    "imgUrl": "https://upload.wikimedia.org/wikipedia/commons/7/79/Alan_Turing_az_1930-as_%C3%A9vekben.jpg",
+    "book": "Alan Turing: The Enigma Taschenbuch",
+    "isbn": "978-0099116417"
   },
   {
     "id": 7,
@@ -60,7 +72,9 @@
     "traits": ["akribisch", "hartnäckig", "objektiv"],
     "achievement": "Strukturaufklärung der DNA",
     "field": "Chemie",
-    "imgUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Rosalind_Franklin_%28retouched%29.jpg"
+    "imgUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Rosalind_Franklin_%28retouched%29.jpg",
+    "book": "Die Entdeckerin des Lebens (Bedeutende Frauen, die die Welt verändern 19): ",
+    "isbn": "978-3492062893"
   },
   {
     "id": 8,
@@ -69,7 +83,9 @@
     "traits": ["präzise", "mutig", "rechenstark"],
     "achievement": "Berechnung der Flugbahnen für die Apollo 11 Mission",
     "field": "Mathematik",
-    "imgUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/NASA_human_computers_-_Katherine_Coleman_Goble_Johnson.jpg/960px-NASA_human_computers_-_Katherine_Coleman_Goble_Johnson.jpg"
+    "imgUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/NASA_human_computers_-_Katherine_Coleman_Goble_Johnson.jpg/960px-NASA_human_computers_-_Katherine_Coleman_Goble_Johnson.jpg",
+    "book": "My Remarkable Journey: A Memoir",
+    "isbn": "978-0062897664"
   },
   {
     "id": 9,
@@ -78,7 +94,9 @@
     "traits": ["humanitär", "interdisziplinär", "begabt"],
     "achievement": "Natur der chemischen Bindung",
     "field": "Chemie",
-    "imgUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Herman_Henry_William_Pauling.jpg"
+    "imgUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Herman_Henry_William_Pauling.jpg",
+    "book": "Introduction to Quantum Mechanics: With Applications to Chemistry",
+    "isbn": "978-0486648712"
   },
   {
     "id": 10,
@@ -87,6 +105,8 @@
     "traits": ["strukturierend", "axiomatisch", "lehrend"],
     "achievement": "Grundlagen der Geometrie (Elemente)",
     "field": "Mathematik",
-    "imgUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/EuclidStatueOxford.jpg"
+    "imgUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/EuclidStatueOxford.jpg",
+    "book": "Oliver Byrne. The First Six Books of the Elements of Euclid:",
+    "isbn": "978-3836577380"
   }
 ]

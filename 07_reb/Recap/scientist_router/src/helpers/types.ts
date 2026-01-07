@@ -6,4 +6,6 @@ export type Scientist = {
   achievement?: string;
   field: string;
   imgUrl: string;
+  book?: string;
+  isbn?: string;
 };
