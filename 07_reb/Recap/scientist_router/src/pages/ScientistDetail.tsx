@@ -91,7 +91,11 @@ const ScientistDetail = () => {
             <span className="font-bold">ISBN-10:</span> {person.isbn}
           </p>
         </div>
-        
+        <div className="mt-10">
+          <button className="px-3 py-1 bg-amber-600 text-white rounded">
+            add to read | remove from the List
+          </button>
+        </div>
       </div>
     </div>
   );
