@@ -151,7 +151,7 @@ CountProvider
 
 ### Wann sollte man useContext verwenden?
 
-- Wenn Sie viele Bohrlöcher haben und diese vermeiden möchten.
+- Wenn Sie viele Props-drilling haben und diese vermeiden möchten.
 - Wenn Sie einen globalen Zustand haben, auf den mehrere Komponenten zugreifen müssen.
 - Wenn Sie ein Design oder eine Lokalisierung haben, auf die von mehreren Komponenten zugegriffen werden muss.
 - Wenn Sie viele Komponenten haben, die auf dieselben Daten (normalerweise einen globalen Zustand) zugreifen müssen.
