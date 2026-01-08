@@ -8,7 +8,7 @@ const GrandChild = () => {
 
   //const { count, decrement, increment, reset } = useCount();
   return (
-    <div className="text-white flex flex-col items-center justify-center  rounded-xl">
+    <div className="flex flex-col items-center justify-center  rounded-xl">
       <Card>
         <h2 className="text-xl text-center font-semibold">
           Ich bin GrandChild-component
