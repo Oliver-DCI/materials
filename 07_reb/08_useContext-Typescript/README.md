@@ -1,4 +1,4 @@
-# useContext
+# 1 useContext
 
 ## Lernziele
 
@@ -8,7 +8,7 @@
 - Staatliche Verwaltungen
 - Wann Sie Zustandsverwaltungsbibliotheken verwenden und wann Sie useContext verwenden.
 
-## Prop Drilling und die Lösung durch useContext
+## 1.1 Prop Drilling und die Lösung durch useContext
 
 Prop Drilling bezeichnet den Prozess, bei dem Daten über mehrere Ebenen hinweg von einer Elternkomponente an tief verschachtelte Kindkomponenten weitergegeben werden.
 
@@ -59,13 +59,15 @@ export default App;
 
 In diesem Beispiel wird das Objekt von einer Komponente zur nächsten und dann von dieser wieder zur dritten Komponente `user` weitergegeben. Die erste Komponente benötigt das Objekt nicht , muss es aber an die zweite Komponente weitergeben . Dies ist ein Beispiel für Props Drilling.
 
-## Die Lösung: useContext
+## 1.2 Die Lösung: useContext
 
 Um dieses Problem zu umgehen, bietet React die Context API mit dem useContext Hook an. Anstatt Daten mühsam durch jeden Level zu „Props Drilling“, erstellt man einen zentralen „Daten-Speicher“ (Context).
 
 ### Grundidee von `useContext`
 
 `useContext` ist eine Möglichkeit, Daten global zu teilen, ohne sie über viele Komponenten als Props weiterzugeben.
+
+---
 
 ### Schritt für eine gute Struktur
 
@@ -75,7 +77,9 @@ Um dieses Problem zu umgehen, bietet React die Context API mit dem useContext Ho
 4. **Custom Hook erstellen**
 5. **Context verwenden (consum)**: Jede beliebige Kindkomponente kann direkt auf diese Daten zugreifen, egal wie tief sie im Komponentenbaum liegt.
 
-**Vorteil:** Die Vermittler-Komponenten bleiben sauber und müssen keine Props mehr weiterreichen, die sie nicht selbst benötigen.
+## **Vorteil:** Die Vermittler-Komponenten bleiben sauber und müssen keine Props mehr weiterreichen, die sie nicht selbst benötigen.
+
+---
 
 ![alt text](./assesst/image.png)
 
