@@ -10,19 +10,19 @@ const Count = () => {
         <div className="flex gap-5 p-5">
           <button
             onClick={increment}
-            className="px-3 py-1 bg-amber-500 rounded text-xl font-semibold  cursor-point rounded "
+            className="px-3 py-1 bg-amber-500  text-xl font-semibold  cursor-point rounded "
           >
             +
           </button>
           <button
             onClick={reset}
-            className="px-3 py-1 bg-amber-500 rounded text-xl font-semibold  cursor-point rounded "
+            className="px-3 py-1 bg-amber-500 text-xl font-semibold  cursor-point rounded "
           >
             reset
           </button>
           <button
             onClick={decrement}
-            className="px-3 py-1 bg-amber-500 rounded text-xl font-semibold  cursor-point rounded "
+            className="px-3 py-1 bg-amber-500 text-xl font-semibold  cursor-point rounded "
           >
             -
           </button>

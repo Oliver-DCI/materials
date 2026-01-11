@@ -1,13 +1,10 @@
 import { useTheme } from "../context/ThemeContext";
 const Footer = () => {
-  // Angenommen, dein Context liefert "theme"
-  // const { theme } = useContext(ThemeContext);
   const { theme } = useTheme();
 
   return (
     <footer
       className={`w-full py-12 border-t transition-colors duration-300 ${
-        // Dynamische Klassen für Dark/Light Mode
         theme === "dark"
           ? "bg-slate-800 border-slate-600 shadow-blue-900/20 text-white"
           : "bg-white border-amber-100 shadow-amber-900/10 text-slate-900"
@@ -16,7 +13,7 @@ const Footer = () => {
       <div className="container mx-auto px-4">
         {/* Raster für die Inhalte */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
-          {/* Sektion 1: Brand / Slogan */}
+          {/* ### Sektion 1: Brand / Slogan */}
           <div className="flex flex-col space-y-4">
             <h2 className="text-xl font-black tracking-tighter uppercase italic">
               Prima-Reise
@@ -27,7 +24,7 @@ const Footer = () => {
             </p>
           </div>
 
-          {/* Sektion 2: Quick Links (About) */}
+          {/* ### Sektion 2:  */}
           <div className="flex flex-col space-y-4">
             <h3 className="text-xs uppercase tracking-[0.2em] font-bold opacity-50">
               Über uns
@@ -54,7 +51,7 @@ const Footer = () => {
             </nav>
           </div>
 
-          {/* Sektion 3: Kontakt */}
+          {/* ###Sektion 3: Kontakt */}
           <div className="flex flex-col space-y-4">
             <h3 className="text-xs uppercase tracking-[0.2em] font-bold opacity-50">
               Kontakt

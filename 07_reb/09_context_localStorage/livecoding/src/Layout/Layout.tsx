@@ -19,7 +19,9 @@ const Layout = ({ children }: { children: ReactNode }) => {
           <div className="flex item center justify-evenly gap-4">
             <div className="flex flex-row items-center gap-8">
               <h1 className="text-2xl font-bold">Prima-Reise</h1>
-              <h1 className="text-xl font-bold italic">Entdecke die Welt</h1>
+              <h2 className="text-xl font-bold italic opacity-50">
+                Entdecke die Welt
+              </h2>
             </div>
 
             <button
@@ -39,18 +41,6 @@ const Layout = ({ children }: { children: ReactNode }) => {
       <main className="container mx-auto py-12 px-4 flex flex-col items-center flex-1">
         {children}
       </main>
-      {/* 
-      ### Den Footer kann man  auch als Komponenet anlegen
-      */}
-
-      {/* <footer
-        className={`w-full py-10 text-center text-xs uppercase tracking-[0.3em] opacity-40 ${
-          theme === "dark" ? "text-white" : "text-slate-900"
-        }`}
-      >
-        © 2026
-      </footer> */}
-
       <Footer />
     </div>
   );
