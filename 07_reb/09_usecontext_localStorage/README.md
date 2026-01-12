@@ -94,17 +94,21 @@ Diese Eigenschaft ermöglicht es JavaScript-Websites und -Apps, Schlüssel-Wert-
 
 `localStorage` ist eine Browser-eigene Funktion und perfekt geeignet, wenn ich Daten auch nach Seitenneuladungen beibehalten möchte...[1]:
 
-**Stolpersteine**
+**Typische Stolpersteine**
 
-- Zugriff auf localStorage im Render ❌ ❌
-- useEffect ohne Dependency Array. `useEffect(()=> {...})` ❌
+- Side Effects im Render ( z.B. Zugriff auf localStorage) ❌
+- Fehlende Dependency Array bei useEffect ( z.B. `useEffect(()=> {...})` ❌)
 
 ## 3. `useContext` und `localStorage` kombinieren
 
-Man kombiniert `useContext` und `localStorage`, um nach einem Seitenneuladen (Dark Mode, User-logings) erhalten bleiben müssen(Zustandspersistenz).
+`useContext` und `localStorage` werden kombiniert, um Zustände auch nach einem Seitenneuladen zu erhalten.
 
-- Ohne `localStorage` ist der State im `useContext` nach einem Refresh weg.
-- Durch die Kombination nutzen wir den Speicher des Browsers als "Sicherheitskopie".
+(z.B. Dark Mode, User-logings). Dies nennt man **Zustandspersisitenz**
+
+- Ohne `localStorage` geht der im `useContext` gespeicherte State nach einem Refresh verloren.
+  - useContext verwaltet den Zustand zur Laufzeit.
+- Durch die Kombination nutzen wir den Browser-Speicher als **persistente Sicherung** des States.
+  - localStorage sorgt dafür, dass der Zustand Reloads überlebt.
 
 ---
 
