@@ -4,7 +4,13 @@
 // ### 4. Custom Hook erstellen
 // ###  5. Konsumieren
 
-import { createContext, useContext, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
 
 // ### 1. Type-Definition
 type ThemeContextType = {
@@ -22,8 +28,24 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 // ### 3. Provider erstellen
 // logik
 
+// #### HilfsVariable für LocalStorage
+const localThemeKey = "app_theme";
+
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
-  const [theme, setTheme] = useState<Theme>("light");
+  // ## Lazzy initialiasierung
+  const [theme, setTheme] = useState<Theme>(() => {
+    const savedTheme = localStorage.getItem(localThemeKey);
+
+    if (savedTheme === "light" || savedTheme === "dark") {
+      return savedTheme;
+    }
+    return "light";
+  });
+
+  //## Setz Eienstellung für den ThemeModus
+  useEffect(() => {
+    localStorage.setItem(localThemeKey, theme);
+  }, [theme]);
 
   const toggleTheme = () =>
     setTheme((prev) => (prev === "light" ? "dark" : "light"));
