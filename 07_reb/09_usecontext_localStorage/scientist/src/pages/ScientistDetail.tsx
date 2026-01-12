@@ -5,14 +5,21 @@
 */
 import { Link } from "react-router-dom";
 import scientistData from "../data/scientists.json";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams } from "react-router-dom";
+import { useNextToReadBook } from "../context/NextToReadContext";
 
 const ScientistDetail = () => {
   const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
+  const { readList, readListAdd, readListRemove } = useNextToReadBook();
+  //const navigate = useNavigate();
 
   //### wir suchen nach Personen mithilfe seiner Id
   const person = scientistData.find((p) => p.id === Number(id));
+
+  // #### Funktion, die Prüf, ob das Buch bereits in der Liste ist:
+  const isBookInList = person
+    ? readList.some((item) => item.id === person.id)
+    : false;
 
   if (!person)
     return (
@@ -92,9 +99,27 @@ const ScientistDetail = () => {
           </p>
         </div>
         <div className="mt-10">
-          <button className="px-3 py-1 bg-amber-600 text-white rounded">
+          {/* <button className="px-3 py-1 bg-amber-600 text-white rounded">
             add to read | remove from the List
-          </button>
+          </button> */}
+          {isBookInList ? (
+            <div className="mt-4 flex flex-col  gap-4">
+              <span>√ in deiner Liste</span>
+              <button
+                onClick={() => readListRemove(person.id)}
+                className="px-3 py-1 bg-amber-600 text-white rounded"
+              >
+                entfernen aus de Liste
+              </button>
+            </div>
+          ) : (
+            <button
+              onClick={() => readListAdd(person)}
+              className="text-blue-600 "
+            >
+              Lesen später
+            </button>
+          )}
         </div>
       </div>
     </div>

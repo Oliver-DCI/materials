@@ -1,6 +1,10 @@
 import { NavLink, Outlet } from "react-router-dom";
+import { useNextToBuyBook } from "../context/NextToBuyContext";
+import { useNextToReadBook } from "../context/NextToReadContext";
 
 const MainLayout = () => {
+  const { buyList } = useNextToBuyBook();
+  const { readList } = useNextToReadBook();
   return (
     <div className="min-h-screen  bg-gray-50 text-gray-900 font-sans">
       <header className="bg-white shadow-sm py-8 px-4 mb-8">
@@ -9,11 +13,18 @@ const MainLayout = () => {
             <NavLink to="/" className={`text-gray-500 text-x font-semibold`}>
               List
             </NavLink>
-            <NavLink to="/" className={`text-gray-500 text-x font-semibold`}>
-              Next to Read(2)
+            <NavLink
+              to="/read-books"
+              className={`text-gray-500 text-x font-semibold`}
+            >
+              Next to Read{readList.length}
             </NavLink>
-            <NavLink to="/" className={`text-gray-500 text-x font-semibold`}>
-              Next to Buy(1)
+            <NavLink
+              to="/buy-books"
+              className={`text-gray-500 text-x font-semibold`}
+            >
+              {/*  Die Länge des Array anzeigen */}
+              Next to Buy {buyList.length}
             </NavLink>
           </nav>
           <h1 className="text-2xl font-semibold text-gray-800">

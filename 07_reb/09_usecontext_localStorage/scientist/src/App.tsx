@@ -1,5 +1,7 @@
 import { RouterProvider } from "react-router-dom";
 import { routes } from "./helpers/routes";
+import { NextToBuyProvider } from "./context/NextToBuyContext";
+import { NextToReadProvider } from "./context/NextToReadContext";
 
 const App = () => {
   /* return (
@@ -16,8 +18,14 @@ const App = () => {
   ); */
 
   //#####
-  
-  return <RouterProvider router={routes} />;
+
+  return (
+    <NextToReadProvider>
+      <NextToBuyProvider>
+        <RouterProvider router={routes} />;
+      </NextToBuyProvider>
+    </NextToReadProvider>
+  );
 };
 
 export default App;
