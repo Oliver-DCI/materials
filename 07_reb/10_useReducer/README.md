@@ -34,7 +34,7 @@ Ein Reducer ist eine reine Funktion (Pure Function), die den aktuellen Zustand (
 
   - **State:** Der aktuelle Datenzustand **_(z.B. der Warenkorb)_**
   - **Action:** Ein Objekt, das beschreibt, was passiert ist **_(z.B. "Produkt hinzufügt")_**
-  - **Dispatch:**. Die Funktion, mit der du die Action an den REducer sendest
+  - **Dispatch:**. Die Funktion, mit der du die Action an den Reducer sendest
 
 - Du must selber die Aktionen definieren.
 
@@ -88,7 +88,7 @@ const [state, dispatch] = useReducer(reducer, useReducerInitial);
 ```tsx
 // ## 1. State-Typ-Definieren
 type CountState = {
-  price: count;
+  count: number;
 };
 
 // ## 2. Die Action-Typen definieren (Discriminated Union)
@@ -115,9 +115,10 @@ export const counterReducer = (
 ): CounterState => {
   switch (action.type) {
     case "increment":
-      return { count: state.count + 1 };
+      return {...state, count: state.count + 1 };
     case "decrement":
-      return { count: state.count - 1 };
+      /*  state.count > 0:= state.count - 1 ,  state.count <=0 : initialState */
+      return { ..state, count: state.count > 0 ? state.count - 1: initialState };
     case "reset":
       return initialState;
     default:
