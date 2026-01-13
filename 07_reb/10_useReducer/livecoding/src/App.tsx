@@ -1,5 +1,11 @@
+import CounterReducer from "./components/CounterReducer";
+
 const App = () => {
-  return <div></div>;
+  return (
+    <div>
+      <CounterReducer />
+    </div>
+  );
 };
 
 export default App;
