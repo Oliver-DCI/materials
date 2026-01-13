@@ -83,7 +83,7 @@ const [state, dispatch] = useReducer(reducer, useReducerInitial);
 
 ## 2. `useReducer` mit Typescript Schritt bei Schritt am Beispiel Count
 
-### 2. 1. **Typ- Definition, InitialState und CounterReducer anlegen**
+### 2.1 **Typ-Definition, InitialState und CounterReducer anlegen**
 
 ```tsx
 // ## 1. State-Typ-Definieren
@@ -103,16 +103,16 @@ type CounterAction =
   | { type: "set"; payload: number }
   | { type: "reset" };
 
-// ## 3. Initialer State
+// ## 3. Initial State
 export const initialState: CounterState = { count: 0 };
 
 // ## 4. Der Reducer mit Typ-Annotationen
 // ## Der erste Parameter "state" definiert den aktuellen Zustand der Anwendung, während "action" die aktuelle Aktion zur Zustandsaktualisierung angibt.
-// state:10, action.(state.count +1) := 11
+// state:10, action.(state.count + 1 ) := 11
 export const counterReducer = (
   state: CounterState,
   action: CounterAction
-): CounterState => {
+) => {
   switch (action.type) {
     case "increment":
       return {...state, count: state.count + 1 };

@@ -1,35 +1,5 @@
 import { useReducer } from "react";
-
-// ##. Typ- definition
-export type CounterState = {
-  count: number;
-};
-
-// ## 2. InitialState initialisieren
-export const InitialState: CounterState = { count: 0 };
-
-// ## 3. Actionen erstellen
-export type CounterAction =
-  | { type: "increment" }
-  | { type: "decrement" }
-  | { type: "reset" };
-
-// ## 4. Action implementieren
-export const functionReducer = (state: CounterState, action: CounterAction) => {
-  switch (action.type) {
-    case "increment":
-      return { ...state, count: state.count + 1 };
-    case "decrement":
-      return {
-        ...state,
-        count: state.count > 0 ? state.count - 1 : 0,
-      };
-    case "reset":
-      return InitialState;
-    default:
-      return state;
-  }
-};
+import { functionReducer, InitialState } from "../helpers/functionReducer";
 
 const CounterReducer = () => {
   //const [{ count }, dispatch] = useReducer(counterReducer, InitialState);
@@ -38,27 +8,37 @@ const CounterReducer = () => {
   const btnStyling =
     "bg-amber-500 text-white px-3 py-2  rounded hover:bg-amber-700 cursor-pointer flex items-center justify-center  ";
   return (
-    <div className="min-h-screen bg-gray-50  mt-10 p-4">
-      <h3 className="text-center mb-10 ">{state.count}</h3>
-      <div className=" grid grid-cols-3 gap-3 w-full">
-        <button
-          onClick={() => dispatch({ type: "increment" })}
-          className={btnStyling}
-        >
-          + 1
-        </button>
-        <button
-          onClick={() => dispatch({ type: "reset" })}
-          className={btnStyling}
-        >
-          reset
-        </button>
-        <button
-          onClick={() => dispatch({ type: "decrement" })}
-          className={btnStyling}
-        >
-          - 1
-        </button>
+    <div className=" flex justify-center bg-gray-50 p-4">
+      <div className="bg-gray-100 w-full max-w-sm rounded-lg shadow-lg border border-slate-200 p-10">
+        {/* Header Section */}
+        <h3 className="text-sm text-center font-semibold text-slate-900 uppercase tracking-wider">
+          Counter Statistics
+        </h3>
+        <div className="flex items-center justify-center">
+          <span className="text-2xl font-semibold  text-blue-700 block mb-4 ">
+            {state.count}
+          </span>
+        </div>
+        <div className="grid grid-cols-3 gap-3 w-full max-w-sm">
+          <button
+            className={btnStyling}
+            onClick={() => dispatch({ type: "increment" })}
+          >
+            + 1{" "}
+          </button>
+          <button
+            className={btnStyling}
+            onClick={() => dispatch({ type: "reset" })}
+          >
+            Reset
+          </button>
+          <button
+            className={btnStyling}
+            onClick={() => dispatch({ type: "decrement" })}
+          >
+            - 1
+          </button>
+        </div>
       </div>
     </div>
   );
