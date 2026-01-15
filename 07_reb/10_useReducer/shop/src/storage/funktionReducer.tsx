@@ -1,40 +1,40 @@
 // ## 1. √
 import { type Product } from "./types";
 // product1 = {"Tee", price: 1}
-// ## 2.
+// ## 2. Definiere das Item 
 // product1 = {quantity: 2,  product: {"Tee", price: 1}}
 export interface ShopCartItem extends Product {
   quantity: number;
 }
-// ## 3.
+// ## 3. Definiere den State 
 export type CartState = {
   items: ShopCartItem[];
   total?: number;
 };
 
-// ##4: Action
-// 1. "add_product"-- Füge Produckt // erhöhe Produkte (+)
-// 2. "remove_product" -- Position_Produkt löschen Komplet ( 1. Lampen (2)-- 3.34)
-// 3. "delete_cart". --- Warenkorb komplett löschen ()
-// 4. "sub_product" --- Product verringert ( von 1. Lampen (2)-- 3.34) zu 1. Lampen (1)-- 3.34))
-// 5. "set_cart" --- Setze den Warenkorb (LocalStorage)
-
 export type CartAction =
-  | { type: "add_product"; payload: Product } // product1 = {"Tee", price: 1} + product2 = {"Papier", price: 1}
-  | { type: "sub_product"; payload: number }
-  | { type: "remove_product"; payload: number } // entfernen eine Position
-  | { type: "delete_cart" } // löschen aus der Liste bzw. LocalStorage
-  | { type: "set_cart"; payload: ShopCartItem };
+  | { type: "add_product"; payload: Product }
+  // Fügt ein Produkt hinzu oder erhöht die Menge (+1)
+  | { type: "sub_quantity"; payload: number }
+  // Verringert die Menge (-1) eines Items (Payload: Produkt-ID)
+  | { type: "remove_item"; payload: number }
+  // Entfernt die gesamte Position/Zeile (Payload: Produkt-ID)
+  | { type: "clear_cart" }
+  // Leert den gesamten Warenkorb und bzw. LocalStorage
+  | { type: "set_Ccart"; payload: ShopCartItem[] };
+// Initialisiert den State mit einem Array (z.B. aus LocalStorage)
 
-export const initialState = { items: [] };
+
+
+export const initialState: CartState = { items: [], total: 0 };
 
 export const shopReducer = (state: CartState, action: CartAction) => {
   switch (action.type) {
     /* case "add_product":
          // prüfe, ob Produkt vorhanden ist;
-         const exsitProduct = state.items.find((item) => item.id === action.payload.id )
+         const existingProduct = state.items.find((item) => item.id === action.payload.id )
 
-         if(exsitProduct) {
+         if(existingProduct) {
          return {...state,  items: state.items.map((item) =>)}
            // neues Produkt : item
            // es Gibt bereist eien Product + 1
