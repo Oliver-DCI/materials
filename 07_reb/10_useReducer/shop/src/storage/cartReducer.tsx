@@ -1,14 +1,14 @@
 // ## 1. √
 import { type Product } from "./types";
 // product1 = {"Tee", price: 1}
-// ## 2. Definiere das Item 
+// ## 2. Definiere das Item
 // product1 = {quantity: 2,  product: {"Tee", price: 1}}
-export interface ShopCartItem extends Product {
+export interface CartItem extends Product {
   quantity: number;
 }
-// ## 3. Definiere den State 
+// ## 3. Definiere den State
 export type CartState = {
-  items: ShopCartItem[];
+  items: CartItem[];
   total?: number;
 };
 
@@ -21,10 +21,8 @@ export type CartAction =
   // Entfernt die gesamte Position/Zeile (Payload: Produkt-ID)
   | { type: "clear_cart" }
   // Leert den gesamten Warenkorb und bzw. LocalStorage
-  | { type: "set_Ccart"; payload: ShopCartItem[] };
+  | { type: "set_cart"; payload: CartItem[] };
 // Initialisiert den State mit einem Array (z.B. aus LocalStorage)
-
-
 
 export const initialState: CartState = { items: [], total: 0 };
 
