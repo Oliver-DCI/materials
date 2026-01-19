@@ -28,15 +28,49 @@ export const initialState: CartState = { items: [], total: 0 };
 
 export const shopReducer = (state: CartState, action: CartAction) => {
   switch (action.type) {
-    /* case "add_product":
-         // prüfe, ob Produkt vorhanden ist;
-         const existingProduct = state.items.find((item) => item.id === action.payload.id )
+    // a) Wenn Produkt vorhanden ist, dann  product, quantity: + 1
+    // b) Wenn Produkt nicht vorhanden ist, dann product , quantity: 1
+    case "add_product":
+      // prüfe, ob Produkt vorhanden ist;
+      const existingProduct = state.items.find(
+        (item) => item.id === action.payload.id,
+      );
 
-         if(existingProduct) {
-         return {...state,  items: state.items.map((item) =>)}
-           // neues Produkt : item
-           // es Gibt bereist eien Product + 1
-            } */
+      if (existingProduct) {
+        return {
+          ...state,
+          items: state.items.map((item) =>
+            item.id === action.payload.id
+              ? { ...item, quantity: item.quantity + 1 }
+              : item,
+          ),
+        };
+      } else {
+        return {
+          ...state,
+          items: [...state.items, { ...action.payload, quantity: 1 }],
+        };
+      }
+
+    case "sub_quantity":
+      return {
+        ...state,
+        items: state.items.map((item) =>
+          item.id === action.payload && item.quantity > 1
+            ? { ...item, quantity: item.quantity - 1 }
+            : item,
+        ),
+      };
+    case "clear_cart":
+      return { items: [] };
+
+    case "remove_item":
+      return {
+        ...state,
+        items: state.items.filter((item) => item.id !== action.payload),
+      };
+    case "set_cart":
+      return { items: action.payload };
     default:
       return state;
   }
