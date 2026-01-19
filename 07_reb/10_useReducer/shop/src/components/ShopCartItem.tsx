@@ -14,23 +14,36 @@ const ShopCartItem = () => {
   //2. acc = 12,00 +(*) item: 100
 
   return (
-    <div className="bg-gray-200 mt-10">
-      <h2>Einkaufswagen</h2>
+    <div className="bg-white border border-gray-200 p-4 rounded-lg shadowsm">
+      <h2 className="text-2xl font-bold border-b pb-4 mb-4">
+        {" "}
+        🛒 Einkaufswagen
+      </h2>
       {state.items.length === 0 ? (
-        <p>Der Warenkorb ist leer</p>
+        <p className="text-gray-500 italic py-10 text-center">
+          {" "}
+          🛒 Der Warenkorb ist leer
+        </p>
       ) : (
-        <div className="p-4 flex flex-col gap-4">
-          <div>
+        <div className="space-y-6">
+          <div className="flex felx-col gap-8">
             <Cart />
           </div>
-          <p>Zwischen Summe: {totalSumm.toFixed(2)} </p>
-          <button>Zur Kasse gehen</button>
-          <button
-            onClick={() => dispatch({ type: "clear_cart" })}
-            className="bg-red-500 text-white py-2 rounded cursor-pointer"
-          >
-            Warenkorb leeren
-          </button>
+
+          <div className="pt-6 border-t-2 border-gray-100">
+            <p>Zwischen Summe: {totalSumm.toFixed(2)} </p>
+            <div className="flex  flex-col mt-6 items-center gap-4">
+              <button className="w-full md:w-auto bg-yellow-400 hover:bg-yellow-500 text-black py-2.5 px-12 rounded-lg font-medium shadow-sm transition-colors">
+                Zur Kasse gehen
+              </button>
+              <button
+                onClick={() => dispatch({ type: "clear_cart" })}
+                className="text-lg font-medium  w-full md: auto  text-red-500 py-2 cursor-pointer"
+              >
+                Warenkorb leeren
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>
