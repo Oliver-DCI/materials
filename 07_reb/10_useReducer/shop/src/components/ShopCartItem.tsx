@@ -26,8 +26,10 @@ const ShopCartItem = () => {
         </p>
       ) : (
         <div className="space-y-6">
-          <div className="flex felx-col gap-8">
-            <Cart />
+          <div className="flex flex-col gap-8">
+            {state.items.map((item) => (
+              <Cart key={item.id} item={item} />
+            ))}
           </div>
 
           <div className="pt-6 border-t-2 border-gray-100">
