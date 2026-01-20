@@ -14,7 +14,7 @@ const App = () => {
           <ShopCard />
         </section>
         <aside className="lg:col-span-1">
-          <div className="sticky top-30">
+          <div className="sticky top-30 ">
             <ShopCartItem />
           </div>
         </aside>
