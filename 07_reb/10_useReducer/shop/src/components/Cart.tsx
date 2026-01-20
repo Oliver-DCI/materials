@@ -38,15 +38,16 @@ const Cart = ({ item }: CartProps) => {
               onClick={() =>
                 dispatch({ type: "sub_quantity", payload: item.id })
               }
+              className="px-2"
             >
               -
             </button>
             {/* AK WERT */}
-            <span className="">{item.quantity}</span>
+            <span className="text-slate-500">{item.quantity}</span>
             {/* PLUS */}
             <button
               onClick={() => dispatch({ type: "add_product", payload: item })}
-              className=""
+              className="px-2 "
             >
               +
             </button>
