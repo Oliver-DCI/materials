@@ -1,4 +1,3 @@
-
 import { products } from "../data/products";
 import { useParams } from "react-router-dom";
 
@@ -20,7 +19,6 @@ const ServiceDetail = () => {
           <img src={product?.image} alt={product?.name} />
         </div>
       </div>
-      d
     </div>
   );
 };

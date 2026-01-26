@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 const Home = () => {
   return (
-    <section className="max-w-6xl mx-auto p-4">
+    <section className="max-w-6xl mx-auto p-10">
       <div className="min-h-[60vh] md:min-h-[70vh] flex items-center">
         <div>
           <h1 className="text-5xl md:text-6xl font-serif font-extrabold leading-tight text-rose-900">

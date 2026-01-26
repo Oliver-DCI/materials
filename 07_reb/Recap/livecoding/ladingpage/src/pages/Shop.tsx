@@ -37,8 +37,11 @@ const Shop = () => {
                     </span>
                   </div>
                 </div>
-                <div className="mb-2">
-                  <Link to={`/shop/${item.id}`} className="pointer">
+                <div className="mb-2 flex justify-center text-sm font-semibold text-pink-300 ">
+                  <Link
+                    to={`/shop/${item.id}`}
+                    className="pointer underline capitalize"
+                  >
                     Details
                   </Link>
                 </div>
