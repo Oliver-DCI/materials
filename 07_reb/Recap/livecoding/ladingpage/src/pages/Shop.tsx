@@ -4,43 +4,48 @@ import { Link } from "react-router-dom";
 
 const Shop = () => {
   return (
-    <div className="max-w-6xl max-auto px-6 py-10 ">
-      <header className="mb-8">
-        <h1 className="text-3xl font-semibold">Orchideen Shop</h1>
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 min-h-screen">
+      <header className="mb-12px-4  text-center max-w-2xl mx-auto">
+        <h1 className="text-3xl md:text-5xl font-semibold tracking-tight">
+          Orchideen <span className="text-emerald-600">Shop</span>
+        </h1>
         <p className="text-gray-600 mt-2">
           Handverlesene Orchideen — entdecke unsere Auswahl.
         </p>
       </header>
-      <section
-        id="shop"
-        className="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 "
-      >
-        {products.map((item) => (
-          <article
-            key={item.id}
-            className="shadow-xl rounded-xl bg-gray-50 p-2"
-          >
-            <Link to={`/shop/${item.id}`} className="">
-              <div className="h-80 w-full">
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  className="object-cover h-full w-full transform hover:scale-100
+      <section>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {products.map((item) => (
+            <article
+              key={item.id}
+              className="shadow-xl rounded-xl bg-gray-50 p-4"
+            >
+              <Link to={`/shop/${item.id}`} className="">
+                <div className="h-80 w-full">
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    className="object-cover h-full w-full transform hover:scale-100
                 transition: duration"
-                />
-              </div>
-              <div className="flex justify-between mt-4">
-                <h2 className="text-sm font-medium">{item.name}</h2>
-                <span className="text-red-600">{item.price}</span>
-              </div>
-              <div className="mb-2">
-                <Link to={`/shop/${item.id}`} className="pointer">
-                  Details
-                </Link>
-              </div>
-            </Link>
-          </article>
-        ))}
+                  />
+                </div>
+                <div className="flex justify-between items-baseline mt-4 group">
+                  <h2 className="text-sm font-medium">{item.name}</h2>
+                  <div className="bg-red-50 px-2.5 py-1 rounded-lg border border-red-100">
+                    <span className="text-lg font-bold text-red-600 shrink-0">
+                      {item.price}
+                    </span>
+                  </div>
+                </div>
+                <div className="mb-2">
+                  <Link to={`/shop/${item.id}`} className="pointer">
+                    Details
+                  </Link>
+                </div>
+              </Link>
+            </article>
+          ))}
+        </div>
       </section>
     </div>
   );

@@ -1,4 +1,4 @@
-import React from "react";
+
 import { products } from "../data/products";
 import { useParams } from "react-router-dom";
 
