@@ -1,4 +1,4 @@
-## 1. 🛠️ Erstelle eine neue Next.js-App mit Bun
+## 1. Erstelle eine neue Next.js-App mit Bun
 
 ### 1.1. System-Check
 
@@ -12,11 +12,13 @@ Verwende die interaktive Befehlszeilenschnittstelle (CLI), um eine neue **Next.j
 - Öffne dein Terminal im gewünschten Ordner und gib ein:
 
 ```bash
-# Bun
+# with Bun
 bun create next-app@latest my-app
 cd my-app
 bun dev
-# NPM
+
+
+# with NPM
 npx create-next-app@latest my-app
 cd my-app
 npm run dev
@@ -25,14 +27,15 @@ npm run dev
 
 ### 1.3. Starte den Enwicklungsserver
 
-- Wechsle in das Projektverzeichnis und starte den Entwicklungsserver mit Bun.
+- Wechsle in das Projektverzeichnis und starte den Entwicklungsserver mit Bun oder NPM.
 
   ```bash
     bun dev
     npm run dev
   ```
 
-- Öffne `http://localhost:3000` in deinem Browser. Siehst du die Next.js Startseite? **Glückwunsch!**
+- Öffne `http://localhost:3000` in deinem Browser.
+  - Siehst du die Next.js Startseite? **Glückwunsch!**
 
 - Dadurch wird der Next.js-Entwicklungsserver mit der Bun-Laufzeitumgebung gestartet.
 

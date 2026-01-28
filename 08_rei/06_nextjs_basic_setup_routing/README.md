@@ -1,4 +1,4 @@
-# Next.js Tag-1 : Einführung, Boilerplate
+# Next.js Tag-1 : Einführung & Boilerplate
 
 ![alt text](./assest/next.svg)
 
@@ -12,6 +12,8 @@
 - **Erste Route:** Erstellen einer einfachen `page.tsx`.
   - Die erste Seite (`page.tsx`) erfolgreich im Browser sehen.
 
+![alt text](./assest/ordner-struktur.png)
+
 ---
 
 ## Was ist Next.js?
@@ -21,8 +23,6 @@
 - Es unterstützt serverseitiges Rendering, statische Seitengenerierung, API-Routen und vieles mehr.
 
 - **Next.js** nutzt TypeScript für die Typüberprüfung und bietet eine sofort einsatzbereite Softwarearchitektur für den Aufbau und die Bereitstellung von testbaren Anwendungen.
-
-![alt text](./assest/ordner-struktur.png)
 
 ---
 
@@ -120,10 +120,10 @@ Next.js löst die konzeptionellenm Schwächen klassicher **Single Page Applicati
 
 **Zusammenfassung**
 
-1.  React Framework für FullStack Web Apps
-2.  Build-in: File System Based Routing
-3.  Server/Client Rendering -> `"use client"`
-4.  Tailwind CSS und Typescript
+1.  **React Framework** → für FullStack Web Apps
+2.  **Build-in:** → File System Based Routing
+3.  **Server/Client Rendering** → `"use client"`
+4.  Tailwind CSS und Typescript sind teil von Nextjs
 
 ## 4. Inhaltsverzeichnis
 
@@ -134,7 +134,7 @@ Next.js löst die konzeptionellenm Schwächen klassicher **Single Page Applicati
 
 ## Referenz
 
-- [Next App Router(kostenlsoe Kurs)](https://nextjs.org/learn/dashboard-app)
+- [Next App Router(kostenloser Kurs)](https://nextjs.org/learn/dashboard-app)
 - [Next.js --(App Router, Server Actions)](https://nextjs.org/docs)
 - [Install Tailwind CSS with Next.js](https://tailwindcss.com/docs/installation/framework-guides/nextjs)
 - [TypeScript Execute (tsx)](https://tsx.is/)

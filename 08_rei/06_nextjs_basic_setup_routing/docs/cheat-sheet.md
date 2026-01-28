@@ -59,9 +59,9 @@ Die Skripte beziehen sich auf die verschiedenen Phasen der Anwendungsentwicklung
 
 1. `public`
 2. `app`
-   - `layout.tsx`, definiert das das Stammlayout Layout für die Route und ihre Unterrouten und der Name darf nicht geändert werden, **_(Muss vorhandne sein)_**
+   - `layout.tsx`, definiert das das Stammlayout Layout für die Route und ihre Unterrouten und der Name darf nicht geändert werden, **_(Muss vorhanden sein)_**
    - `page.tsx`, definiert den Inhalt der Seite Name darf nicht geändert werden, **_(Muss vorhandne sein)_**
-   - `globals.css` #####
+   - `globals.css`
 
 ---
 
