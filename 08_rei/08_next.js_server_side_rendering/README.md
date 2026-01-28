@@ -7,7 +7,8 @@ In diesem Modul verlassen wir die Welt der statischen "Visitenkarten-Websites" u
 - Daten ohne `useEffect` direkt auf dem Server abrufen. Das Ergebnis ist schneller, sicherer und SEO-freundlich.
 
 - Eine Liste von Projekten anzeigen, die direkt vom Server kommt.
--
+
+## 1. Themen für heute
 
 - **Server-Side Fetching**
   - Daten werden **direkt auf dem Server** geladen
