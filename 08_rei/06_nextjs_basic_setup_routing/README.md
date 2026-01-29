@@ -120,7 +120,7 @@ Next.js löst die konzeptionellenm Schwächen klassicher **Single Page Applicati
 
 **Zusammenfassung**
 
-1.  **React Framework** → für FullStack Web Apps
+1.  **NextJs Framework** → für FullStack Web Apps
 2.  **Build-in:** → File System Based Routing
 3.  **Server/Client Rendering** → `"use client"`
 4.  Tailwind CSS und Typescript sind teil von Nextjs
