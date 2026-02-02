@@ -44,7 +44,10 @@ Jeder Ordner in `/app` steht für eine **Routensegment**. Damit eine Route errei
 
 "In Next.js werden Routen standardmäßig serverseitig gerendert. Dies bedeutet oft, dass der Client auf eine Serverantwort warten muss, bevor eine neue Route angezeigt werden kann.....[2]"
 
-In Next.js verwenden **wir niemals** das herkommliche `<a>`-Tag für interne Links.
+- **`Link` (Next.js Standard):** Das ist die eingebaute Komponente von Next.js (`next/link`)
+- In Next.js verwenden **wir niemals** das herkommliche `<a>`-Tag für interne Links.
+- **`NavLink` (Benutzerdefiniert):** In Frameworks wie React Router gibt es eine fertige NavLink-Komponente. In Next.js existiert diese nicht standardmäßig.
+-
 
 ### 3.1 die vier Säulen der Next.js Navigation
 
@@ -80,7 +83,27 @@ return (
 );
 ```
 
-## Verschachtelte Route erstellen
+### 3.2 `usePathname()` für isActive
+
+`usePathname()` ist ein Client-Hook, der dir den aktuellen Pfad der URL (z. B. `/about`) als String zurückgibt. Man verwendet ihn, um diesen Pfad mit dem `href` eines Links zu vergleichen und so dynamisch eine CSS-Klasse wie `font-bold` oder `text-blue-500` für den **aktiven Zustand** zuzuweisen.
+
+#### 3.2.1 Syntax und Anwendung
+
+const pathname = usePathname();
+const isActive = pathname === "/todos";
+
+```tsx
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+const pathname = usePathname();
+const isActive = pathname === "/todos";
+
+<Link href="/todos" className={isActive ? "text-blue-500" : "text-white"}>
+  Test
+</Link>;
+```
+
+## 4. Verschachtelte Route erstellen
 
 "Eine verschachtelte Route ist eine Route, die aus mehreren URL-Segmenten besteht. Beispielsweise `/blog/[slug]` besteht die Route aus drei Segmenten:[1]"
 
@@ -89,9 +112,9 @@ return (
 
 ![Referenz](https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Fdocs%2Flight%2Fblog-post-nested-route.png&w=1920&q=75)
 
-## Struktur der Ordner
+## 5. Struktur der Ordner
 
-### Private Ordner (private folders)
+### 5.1 Private Ordner (private folders)
 
 In Next.js wird normalerweise jeder Ordner im `app`-Verzeichnis automatisch zu einer URL (Route). Manchmal möchtest du jedoch Ordner innerhalb von app erstellen, die nicht über den Browser aufrufbar sein sollen.
 
@@ -107,7 +130,7 @@ Ein privater Ordner wird erstellt, indem du dem Namen einen Unterstrich voranste
 
 ![Private Ordner](https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Fdocs%2Flight%2Fproject-organization-private-folders.png&w=1920&q=75)
 
-### Routengruppe (Route Groups)
+### 5.2 Routengruppe (Route Groups)
 
 In Next.js kannst du Ordner nutzen, um deine Dateien zu organisieren, ohne dass diese Ordnernamen in der URL erscheinen. Das erreichst du, indem du den Ordnernamen in Klammern setzt: (name).
 
@@ -125,7 +148,7 @@ Ein Ordner wie `app/(marketing)/about/page.tsx` ist im Browser einfach unter `/a
    - Alle Routen in `(admin)` bekommen eine Sidebar.
    - Beides liegt auf der "obersten" Ebene, hat aber völlig unterschiedliche Designs.
 
-## 5. UI-Struktur (Semantisches HTML & Tailwind)
+## 6. UI-Struktur (Semantisches HTML & Tailwind)
 
 Für eine saubere Landingpage nutzen wir semantische HTML-Tags. Das hilft nicht nur dem SEO (Google), sondern auch Screenreadern (Barrierefreiheit).
 
@@ -135,11 +158,11 @@ Für eine saubere Landingpage nutzen wir semantische HTML-Tags. Das hilft nicht 
 - **`<section>`:** Gruppierung von logisch zusammengehörigen Inhalten (z. B. "Features").
 - **`<footer>`:** Impressum und Copyright.
 
-## 6. Tailwind CSS Layout Cheat-Sheet
+## 7. Tailwind CSS Layout Cheat-Sheet
 
 Diese Klassen sind essenziell, um die `aside` und `section` Struktur deiner Page flexibel und responsiv zu gestalten.
 
-### 1. Flexbox (Für Navigation & Header)
+### 7.1 Flexbox (Für Navigation & Header)
 
 | Klasse            | Beschreibung                                                               |
 | ----------------- | -------------------------------------------------------------------------- |
@@ -150,7 +173,7 @@ Diese Klassen sind essenziell, um die `aside` und `section` Struktur deiner Page
 | `items-center`    | Zentriert Elemente vertikal auf der Querachse.                             |
 | `gap-4`           | Erzeugt einen Abstand von 1rem (16px) zwischen den Elementen.              |
 
-### 2. Grid (Für das Hauptlayout: Aside & Main)
+### 7.2 Grid (Für das Hauptlayout: Aside & Main)
 
 | Klasse           | Beschreibung                                                    |
 | ---------------- | --------------------------------------------------------------- |
@@ -160,7 +183,7 @@ Diese Klassen sind essenziell, um die `aside` und `section` Struktur deiner Page
 | `md:col-span-1`  | Das Element (z.B. `<aside>`) nimmt eine von vier Spalten ein.   |
 | `md:col-span-3`  | Das Element (z.B. `<section>`) nimmt drei von vier Spalten ein. |
 
-### 3. Container & Spacing
+### 7.3 Container & Spacing
 
 | Klasse         | Beschreibung                                                               |
 | -------------- | -------------------------------------------------------------------------- |
@@ -173,3 +196,7 @@ Diese Klassen sind essenziell, um die `aside` und `section` Struktur deiner Page
 
 - [Layouts and Pages](https://nextjs.org/docs/app/getting-started/layouts-and-pages)
 - [Verlinkung und Navigation](https://nextjs.org/docs/app/getting-started/linking-and-navigating)
+
+## Aufgabe
+
+- [20260202-netxjs-routing-components]()

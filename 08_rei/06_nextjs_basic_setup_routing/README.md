@@ -98,7 +98,7 @@ Next.js löst die konzeptionellenm Schwächen klassicher **Single Page Applicati
   - **Visual Stability:** Verhindert **Layout Shifts**(CLS) durch reservierte Platzhalter.
   - **Lazi Loading:** Bilder werden erst geladen, wenn sie in den Viewport rücken.
 
-- **Zero Configuration:** Native Unterstützung für **TypeScript**, **ESLint** und T**ailwind CSS**. Komplexe Build-Toolswie WebPack oder Babel sidn bereits optimal vorkonfiguriert.
+- **Zero Configuration:** Native Unterstützung für **TypeScript**, **ESLint** und T**ailwind CSS**. Komplexe Build-Toolswie Turbopack oder Babel sind bereits optimal vorkonfiguriert.
 
 - **Server Components & Edge Computing:** Code wird standardmäßig auf dem Server ausgeführt. Dies reduziert die Last auf dem Client-Gerät und verbessert die Sicherheit (z. B. Schutz von API-Keys).
 
@@ -118,18 +118,27 @@ Next.js löst die konzeptionellenm Schwächen klassicher **Single Page Applicati
 
 - **Overkill für Kleinstprojekte:** Für statische Visitenkarten ohne dynamische Daten ist Next.js oft ein zu mächtiges Werkzeug (Overkill).
 
-**Zusammenfassung**
+## 4. Anwendungsgebiet
+
+- Blogs und Content-Websites
+- Unternehmerswebsites
+- **SaaS**-Anwendung (Software-as-a-Service-Anwendunge)
+  - Interaktive Dashboard
+  - Benutzerdefinierte Benutzeroberflächen
+
+  **Zusammenfassung**
 
 1.  **NextJs Framework** → für FullStack Web Apps
 2.  **Build-in:** → File System Based Routing
 3.  **Server/Client Rendering** → `"use client"`
 4.  Tailwind CSS und Typescript sind teil von Nextjs
 
-## 4. Inhaltsverzeichnis
+## 5. Inhaltsverzeichnis
 
 - 🚀 [Installation & Setup](./docs/01_install.md)
 - 📂 [Projektstruktur](./docs/02_projectstruktur.md)
 - 🔄 [Das App Router vs Page Router](./docs/app-pages-vs-app-router.md)
+- 📝 [Rendering Strategien](./docs/04_rendering_strategie.md)
 - 📝 [Cheat sheet](./docs/cheat-sheet.md)
 
 ## Referenz
