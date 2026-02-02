@@ -17,6 +17,7 @@ export default function RootLayout({
       <body className="min-h-screen h-full">
         <header>
           <nav>
+            {/* #### wenn es gett, bitte als Array von Objekten speichert */}
             <ul className="p-8 bg-slate-700 text-white flex justify-between">
               <li>
                 <Link href="/"> home</Link>
