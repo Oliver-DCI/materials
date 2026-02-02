@@ -12,7 +12,7 @@ Heute verlassen wir die statische Einzelseite. Wir erschaffen eine professionell
 
 - **Struktur-Tools:** Einführung von **Routengruppen** (`folder`) und privaten Ordnern `_folder`
 
-- **Navigiren** Zwischen den Seiten hin- und hernavigieren
+- **Navigieren** Zwischen den Seiten hin- und hernavigieren
 
 ## 1 Die Architektur: APP Router
 
@@ -29,7 +29,7 @@ Jeder Ordner in `/app` steht für eine **Routensegment**. Damit eine Route errei
 
 - `app/page.tsx` ➔ `www.domain.com/` (Home)
 - `app/about/page.tsx` ➔ `domain.com/about`
-- `app/contact/page.tsx` ➔ `domain.com/about`
+- `app/contact/page.tsx` ➔ `domain.com/contact`
 - `app/login/page.tsx` ➔ `domain.com/login`
 
 ## 2. Layouts vs Pages
