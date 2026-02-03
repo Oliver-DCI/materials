@@ -89,6 +89,8 @@ return(
 > - Renderer
 > - Server-Logik-Eintrittspunkt
 
+**Beispiel:** für die API-Post: `https://jsonplaceholder.typicode.com`
+
 ```tsx
 export type Post = {
   userId: number;
@@ -102,8 +104,11 @@ const BASE_URL: string = "https://jsonplaceholder.typicode.com/posts";
 export const getPostData = async (): Promise<Post[]> => {
   const res = await fetch(BASE_URL, { cache: "no-store" });
   if (!res.ok) throw new Error("Fehler beiem Laden der API-Post");
-  /* const data = await res.json();
+  /*
+  //## ausführlich 
+  const data = await res.json();
     return data; */
+  // ## Kurz
   return res.json();
 };
 ```
@@ -120,11 +125,12 @@ root/
 │   └── post/
 │       ├── page.tsx      # Die Seite, die die Daten anzeigt
 │       └── loading.tsx   # Automatischer Ladezustand (Skeleton)
+│       └── error.tsx     # Automatischer Error
 ├── components/           # Wiederverwendbare UI-Elemente
 │   └── PostCard.tsx      # Die "Visitenkarte" für einen einzelnen Post
 └── lib/                  # Logik-Zentrale
-        ├─ api/          # Hier wohnen alle API-Funktionen (Fetch)
-        │   ├─ posts.ts
+        ├─ api/           # Hier wohnen alle API-Funktionen (Fetch)
+        │   ├─ posts.ts.  # API Post
         │   ├─ todos.ts
         │   ├─ comments.ts
         │   └─ fetcher.ts
@@ -154,7 +160,7 @@ root/
 
 ---
 
-## 5.Zentrale Datenlogik (`lib/api.ts`)
+## 5.Zentrale Datenlogik für kleine Projekte (`lib/api.ts`)
 
 In `lib/api.ts` definieren wir:
 
@@ -167,7 +173,7 @@ In `lib/api.ts` definieren wir:
 - TypeScript erkennt Fehler sofort
 - Autocomplete funktioniert zuverlässig
 
-> **Regel:**
+> **Nicht vergessen Regel:**
 > Pages dürfen Daten **nutzen**, aber nicht wissen, **woher** sie kommen.
 
 ---
@@ -188,6 +194,7 @@ app/
  └─ posts/
     ├─ page.tsx
     └─ loading.tsx
+    └─ error.tsx
 
 ```
 

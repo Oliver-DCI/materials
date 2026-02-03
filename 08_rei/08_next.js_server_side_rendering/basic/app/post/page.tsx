@@ -6,13 +6,19 @@ export default async function PostPage() {
   const posts = await getPostData();
 
   return (
-    <div>
-      <p className="text-2xl font-bold text-center p-4 bg-amber-200 rounded-xl">
-        Totals Post: {posts.length}
-      </p>
-      <div>
-        {posts.slice(0, 12).map((post) => (
-          <PostCard post={post} key={post.id} />
+    <div className="p-8 max-w-6xl mx-auto">
+      <header className="mb-12">
+        <h1 className="text-4xl font-bold text-slate-200 mb-2">
+          Community Posts
+        </h1>
+        <p className="text-slate-400">
+          Direkt vom Server gerendert via JSONPlaceholder
+        </p>
+      </header>
+
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {posts.slice(0, 10).map((post) => (
+          <PostCard key={post.id} post={post} />
         ))}
       </div>
     </div>

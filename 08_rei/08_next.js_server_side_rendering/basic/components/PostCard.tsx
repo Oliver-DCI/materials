@@ -5,16 +5,19 @@ type PostCardProps = {
 };
 export default function PostCard({ post }: PostCardProps) {
   return (
-    <div className="flex gap-4">
-      <div className="bg-slate-700 text-white border-b-2">
-        <div>
-          <span className="text-sm text-blue-600">#{post.userId}</span>
-        </div>
-        <h2>{post.title}</h2>
-        <div className="mt-2 text-white p-4">
-          <p>{post.body}</p>
-        </div>
-      </div>
-    </div>
+    <article
+      key={post.id}
+      className="group p-6 bg-slate-900 border border-slate-800 rounded-2xl hover:border-blue-500/50 transition-all duration-300 shadow-xl"
+    >
+      <span className="text-xs font-mono text-blue-400 mb-3 block">
+        Post #{post.id}
+      </span>
+      <h2 className="text-xl font-semibold text-slate-100 mb-3 group-hover:text-blue-400 transition-colors capitalize">
+        {post.title}
+      </h2>
+      <p className="text-slate-400 leading-relaxed line-clamp-3 text-sm">
+        {post.body}
+      </p>
+    </article>
   );
 }

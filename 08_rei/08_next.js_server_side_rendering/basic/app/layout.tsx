@@ -40,7 +40,7 @@ export default function RootLayout({
         </main>
 
         <footer className="bg-slate-800 p-4 text-center text-white text-sm">
-          © 2026 Next.js Kurs - Tag 2
+          © 2026 Next.js Kurs - Tag 3
         </footer>
       </body>
     </html>
