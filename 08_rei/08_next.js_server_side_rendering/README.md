@@ -90,12 +90,22 @@ return(
 > - Server-Logik-Eintrittspunkt
 
 ```tsx
-const BASE_URL = "https://jsonplaceholder.typicode.com/";
+export type Post = {
+  userId: number;
+  id: number;
+  title: string;
+  body: string;
+};
 
-export async function getData(): Promise<MyData[]> {
-  const res = await fetch(BASE_URL);
+const BASE_URL: string = "https://jsonplaceholder.typicode.com/posts";
+
+export const getPostData = async (): Promise<Post[]> => {
+  const res = await fetch(BASE_URL, { cache: "no-store" });
+  if (!res.ok) throw new Error("Fehler beiem Laden der API-Post");
+  /* const data = await res.json();
+    return data; */
   return res.json();
-}
+};
 ```
 
 ---
@@ -113,12 +123,12 @@ root/
 ├── components/           # Wiederverwendbare UI-Elemente
 │   └── PostCard.tsx      # Die "Visitenkarte" für einen einzelnen Post
 └── lib/                  # Logik-Zentrale
-        ├─ api/.          # Hier wohnen alle API-Funktionen (Fetch)
+        ├─ api/          # Hier wohnen alle API-Funktionen (Fetch)
         │   ├─ posts.ts
         │   ├─ todos.ts
         │   ├─ comments.ts
         │   └─ fetcher.ts
-        └─ types/.        # Hier kommt die ganze Typisierung von
+        └─ types/        # Hier kommt die ganze Typisierung von
             ├─ post.ts
             ├─ todo.ts
             └─ comment.ts
@@ -223,4 +233,4 @@ app/
 
 ## Aufgabe
 
-- [20260203-nextjs-server-site-rendering]()
+- [260203-nextjs-server-site-rendering](https://classroom.github.com/a/vJ7n5Hi8)
