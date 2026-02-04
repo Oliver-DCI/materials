@@ -31,6 +31,12 @@ export default function RootLayout({
             >
               Posts
             </Link>
+            <Link
+              href="/pokemons"
+              className="hover:text-amber-400 text-lg font-semibold"
+            >
+              Pokemons
+            </Link>
           </nav>
         </header>
 
