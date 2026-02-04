@@ -159,4 +159,4 @@ export default function InteraktivList({
 
 ## Aufgabe
 
-- [test](...)
+- [2602024-nextjs-server-client-Interaktiv](https://classroom.github.com/a/dj8xj5Wk)
