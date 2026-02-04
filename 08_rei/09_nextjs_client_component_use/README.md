@@ -155,7 +155,7 @@ export default function InteraktivList({
 
 - [Client verwenden](https://nextjs.org/docs/app/api-reference/directives/use-client)
 - [Server- und Clientkomponenten](https://nextjs.org/docs/app/getting-started/server-and-client-components)
-- [Lucide React](https://lucide.dev/guide/packages/lucide-react)
+- [Lucide React](https://lucide.dev/guide/packages/lucide-react) -[Dashboard design: bewährte Verfahren und Beispiele](https://www.justinmind.com/de/ui-design/dashboard-gestaltung-beste-praktiken-ux)
 
 ## Aufgabe
 
