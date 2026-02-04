@@ -149,7 +149,7 @@ export default function InteraktivList({
 | **4. Resolve**      | `use(usersPromise)` wandelt das Promise in Daten um.                                     | Client (List)    |
 | **`Suspense`**      | Der "Warteraum". Er zeigt den `fallback` (das Skeleton), solange die Daten noch fließen. |
 | **`fallback`**      | Die optische Überbrückung (Lade-Animation).                                              |
-| **`YourComponent`** | Die Client-Komponente, die den `use()` Hook nutzt, um das Promise                        |
+| **`YourComponent`** | Die Client-Komponente, die den `use()` Hook nutzt, um das Promise zu meiden.             |
 
 ## Referez
 
