@@ -151,6 +151,24 @@ export default function InteraktivList({
 | **`fallback`**      | Die optische Überbrückung (Lade-Animation).                                              |
 | **`YourComponent`** | Die Client-Komponente, die den `use()` Hook nutzt, um das Promise zu meiden.             |
 
+### Zusammenfassung
+
+#### Ohne Suspense
+
+```css
+ Page wartet auf Daten
+→ dann rendern
+
+```
+
+#### Mit Suspence
+
+```css
+Daten werden sofort gerendert
+→ datan kann man in Grid anzeigen
+
+```
+
 ## Referez
 
 - [Client verwenden](https://nextjs.org/docs/app/api-reference/directives/use-client)

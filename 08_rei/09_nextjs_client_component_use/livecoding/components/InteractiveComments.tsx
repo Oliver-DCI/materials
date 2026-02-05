@@ -17,8 +17,11 @@ export default function InteraktiveComments({
   // 3. ### Sobald ein Hook verwenden, müssen wir als server-Client "anmelden";
   const [search, setSearch] = useState("");
 
-  const filteredAllComments = allComments.filter((item) =>
-    item.email.toLowerCase().includes(search.toLowerCase()),
+  const filteredAllComments = allComments.filter(
+    (item) =>
+      item.email.toLowerCase().includes(search.toLowerCase()) ||
+      item.name.toLowerCase().includes(search.toLowerCase()) ||
+      item.body.toLowerCase().includes(search.toLowerCase()),
   );
 
   // ### search.toLowerCase(),die kommt aus dem Inputfeld

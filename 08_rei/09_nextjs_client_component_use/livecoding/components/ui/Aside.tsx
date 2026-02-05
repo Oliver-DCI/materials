@@ -15,6 +15,7 @@ const links = [
   { name: "Todos", href: "/todos", icon: CheckSquare },
   { name: "Pokemons", href: "/pokemons", icon: Sparkles },
   { name: "Comments", href: "/comments", icon: FileText },
+  { name: "Photos", href: "/photos", icon: FileText },
 ];
 
 // Wir fügen Props hinzu, damit das Layout die Sidebar steuern kann
