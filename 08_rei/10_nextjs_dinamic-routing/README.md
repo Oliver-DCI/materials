@@ -154,6 +154,8 @@ export default async function UserDetail({ params }: IdParamsUser) {
 
 Mit `generateStaticParams` wechseln wir vom **„Live-Laden“** zum **„Vor-Ab-Laden“**. Next.js erstellt bereits beim **Build-Vorgang** fertige HTML-Dateien für alle User.
 
+Diese **Funktion** ist das „**Gehirn“** hinter der extremen Geschwindigkeit von Next.js. **Sie sorgt dafür**, dass deine **dynamischen Seiten zu statischen Seiten** werden.
+
 ### 💡 Das Konzept
 
 Anstatt erst beim Seitenaufruf nach dem User zu suchen, weiß der Server schon vorher, welche Seiten existieren.
@@ -173,6 +175,7 @@ Anstatt erst beim Seitenaufruf nach dem User zu suchen, weiß der Server schon v
 ```tsx
 // Diese Funktion in die page.tsx einfügen:
 export async function generateStaticParams() {
+  const users = await getUsers();
   // Wir mappen über die lokalen Daten
   return users.map((user) => ({
     id: String(user.id),
@@ -218,6 +221,10 @@ export async function generateStaticParams() {
 - [Dynamic Route Segments](https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes)
 - [Next.js Docs: Dynamic Routes](https://nextjs.org/docs/app/building-your-application/routing/dynamic-routes)
 - [Next.js Docs: generateStaticParams](https://nextjs.org/docs/app/api-reference/functions/generate-static-params)
+
+### 6.3 Weitereführende Videos
+
+- [Beherrschen Sie Next.js generateStaticParams](https://www.youtube.com/watch?v=lgyj-cV9NjA)
 
 ### Aufgabe
 
