@@ -49,7 +49,7 @@ export default async function Page({
   const { id } = await params;
   return <div>Post ID: {id}</div>;
 }
-
+// #### (Empfohlen)
 // #### 2. Möglichkeit
 type IdParamsProps = {
   params: Promise<{ id: string }>;
@@ -111,7 +111,7 @@ Wenn du `generateStaticParams` **weglässt**, nutzt Next.js automatisch **Dynami
 In diesem Beispiel wird die Seite bei jedem Aufruf "live" gerendert. Es findet keine Vorab-Generierung statt.
 
 ```tsx
-// app/[id]/page.tsx
+// app/user/[id]/page.tsx
 import { getUsers, getUserById } from "@/lib/api"; // Deine API-Funktionen
 
 type IdParamsUser = {
@@ -158,7 +158,7 @@ Diese **Funktion** ist das „**Gehirn“** hinter der extremen Geschwindigkeit 
 
 ### 💡 Das Konzept
 
-Anstatt erst beim Seitenaufruf nach dem User zu suchen, weiß der Server schon vorher, welche Seiten existieren.
+Anstatt erst beim Seitenaufruf nach dem User zu suchen, weiß der Server bereits vorher, welche Seiten existieren.
 
 ### ✅ Deine Vorteile
 
@@ -185,7 +185,7 @@ export async function generateStaticParams() {
 
 ---
 
-### 📊 Die ultimative Next.js & TypeScript Vergleichstabelle
+### Die ultimative Next.js & TypeScript Vergleichstabelle
 
 | Thema                         | Methode / Konzept           | Wann verwenden?                                         | Hauptvorteil                                              |
 | ----------------------------- | --------------------------- | ------------------------------------------------------- | --------------------------------------------------------- |
@@ -228,4 +228,4 @@ export async function generateStaticParams() {
 
 ### Aufgabe
 
-- [260209-nextjs-dinamic-routing]()
+- [260209-nextjs-dinamic-routing](https://classroom.github.com/a/2tQ-Milx)

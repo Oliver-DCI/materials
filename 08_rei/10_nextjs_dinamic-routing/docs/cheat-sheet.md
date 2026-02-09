@@ -9,4 +9,12 @@
   Diese funktioniert nur auf dem Server.
 
 **Achtung**
-Die `id` müssen wir zum Typ **Int** umwandeln, also `parseInt(id)` b
+Die `id` müssen wir zum Typ **Int** umwandeln, also `parseInt(id)`
+
+---
+
+<div align="center">
+  <a href="../README.md">⬅️ Go home 🏠</a>
+</div>
+
+---
