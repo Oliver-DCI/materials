@@ -66,7 +66,7 @@ export default async function Page({ params }: IdParamsProps) {
 
 Wenn die Daten nicht von einer **API**, sondern aus einer lokalen Datei (z. B. `data.ts`) kommen, nutzen wir die Array-Methode `.find()`.
 
-### 2.1 Implementierung unter `app/tour/[id]/page.tsx`
+### 2.1 Implementierung unter `app/tour/[city]/page.tsx`
 
 ```tsx
 import { tours } from "@/data/tourss"; // Dein lokales Array
@@ -76,7 +76,7 @@ type IdParamsCity = {
   params: Promise<{ city: string }>;
 };
 
-export default async function UserDetail({ params }: PageProps) {
+export default async function UserDetail({ params }: IdParamscity) {
   const { city } = await params;
 
   // Suche im lokalen Array (Wichtig: String-Vergleich!)
