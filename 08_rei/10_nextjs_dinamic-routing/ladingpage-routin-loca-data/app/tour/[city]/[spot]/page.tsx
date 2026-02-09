@@ -14,7 +14,7 @@ export default async function SpotDetailPage({
     (tour) => tour.city.toLowerCase() === city.toLowerCase(),
   );
   const currentSpot = currentCity?.spots.find(
-    (s) => s.id.toLowerCase() === spot.toLowerCase(),
+    (item) => item.id.toLowerCase() === spot.toLowerCase(),
   );
 
   if (!currentSpot) notFound();
