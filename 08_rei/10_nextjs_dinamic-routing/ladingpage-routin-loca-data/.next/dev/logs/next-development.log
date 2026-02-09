@@ -1,0 +1,84 @@
+[00:20:06.100] Server  ERROR   ⨯ Error: Cannot find module 'next/dist/client/components/builtin/global-not-found'
+Require stack:
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/dev/on-demand-entry-handler.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/dev/hot-reloader-turbopack.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/router-utils/setup-dev-bundler.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/router-server.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/start-server.js
+[00:20:06.155] Server  ERROR   Error: Cannot find module 'next/dist/pages/_error'
+Require stack:
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/dev/on-demand-entry-handler.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/dev/hot-reloader-turbopack.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/router-utils/setup-dev-bundler.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/router-server.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/start-server.js
+[00:20:06.200] Server  ERROR   ⨯ Error: Cannot find module 'next/dist/pages/_error'
+Require stack:
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/dev/on-demand-entry-handler.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/dev/hot-reloader-turbopack.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/router-utils/setup-dev-bundler.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/router-server.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/start-server.js
+[00:20:06.369] Server  ERROR   Error: Cannot find module 'next/dist/pages/_error'
+Require stack:
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/dev/on-demand-entry-handler.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/dev/hot-reloader-turbopack.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/router-utils/setup-dev-bundler.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/router-server.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/start-server.js
+[00:20:06.546] Server  ERROR   ⨯ Error: Cannot find module 'next/dist/client/components/builtin/global-not-found'
+Require stack:
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/dev/on-demand-entry-handler.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/dev/hot-reloader-turbopack.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/router-utils/setup-dev-bundler.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/router-server.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/start-server.js
+[00:20:06.610] Server  ERROR   Error: Cannot find module 'next/dist/pages/_error'
+Require stack:
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/dev/on-demand-entry-handler.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/dev/hot-reloader-turbopack.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/router-utils/setup-dev-bundler.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/router-server.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/start-server.js
+[00:20:06.654] Server  ERROR   ⨯ Error: Cannot find module 'next/dist/pages/_error'
+Require stack:
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/dev/on-demand-entry-handler.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/dev/hot-reloader-turbopack.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/router-utils/setup-dev-bundler.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/router-server.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/start-server.js
+[00:20:06.720] Server  ERROR   Error: Cannot find module 'next/dist/pages/_error'
+Require stack:
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/dev/on-demand-entry-handler.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/dev/hot-reloader-turbopack.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/router-utils/setup-dev-bundler.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/router-server.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/start-server.js
+[00:20:06.873] Server  ERROR   ⨯ Error: Cannot find module 'next/dist/client/components/builtin/global-not-found'
+Require stack:
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/dev/on-demand-entry-handler.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/dev/hot-reloader-turbopack.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/router-utils/setup-dev-bundler.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/router-server.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/start-server.js
+[00:20:06.900] Server  ERROR   Error: Cannot find module 'next/dist/pages/_error'
+Require stack:
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/dev/on-demand-entry-handler.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/dev/hot-reloader-turbopack.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/router-utils/setup-dev-bundler.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/router-server.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/start-server.js
+[00:20:06.942] Server  ERROR   ⨯ Error: Cannot find module 'next/dist/pages/_error'
+Require stack:
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/dev/on-demand-entry-handler.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/dev/hot-reloader-turbopack.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/router-utils/setup-dev-bundler.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/router-server.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/start-server.js
+[00:20:06.964] Server  ERROR   Error: Cannot find module 'next/dist/pages/_error'
+Require stack:
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/dev/on-demand-entry-handler.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/dev/hot-reloader-turbopack.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/router-utils/setup-dev-bundler.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/router-server.js
+- /Users/antoniochampihuarancca/tz-25-d01/tz-25-d01/08_rei/10_nextjs_dinamic-routing/ladingpage-routin-loca-data/node_modules/next/dist/server/lib/start-server.js
