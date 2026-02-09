@@ -22,8 +22,8 @@ export type UserType = {
   name: string;
   username: string;
   email: string;
-  address: Address; //address.street ,...
+  address: Address; // ## address.street ,...
   phone: string;
   website: string;
-  company: Company; //company.name, company.catchPhrase
+  company: Company; // ## company.name, company.catchPhrase
 };
