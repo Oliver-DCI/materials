@@ -45,7 +45,7 @@ export const tours: City[] = [
         img: "https://images.unsplash.com/photo-1674104115289-0e57dd4268b6?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       },
       {
-        id: "sacsayhuaman-city-tour",
+        id: "sacsayhuaman-citytour",
         title: "City Tour & Sacsayhuamán",
         price: "45€",
         duration: "4 Std.",
@@ -81,20 +81,20 @@ export const tours: City[] = [
   // PUNO (1 Tour)
   {
     city: "Puno",
-    title: "Uros-Titika-See",
+    title: "Uros-TitikaSee",
     description:
       "Hier am Titicacasee scheint der Himmel greifbar nah – ein Ort, an dem Wasser und Legenden verschmelzen. Besuchen: Die schwimmenden Inseln der Uros und die Insel Taquile. Essen: Frische Trucha frita (Forelle). Genießen: Die absolute Stille und den Sternenhimmel über dem höchsten schiffbaren See der Welt.",
     img: "https://images.unsplash.com/photo-1536705284215-000a0c2f0406?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     spots: [
       {
-        id: "Uros-Taquile-Inseln",
+        id: "Uros-Taquileinseln",
         title: "Uros & Taquile Inseln",
         duration: "1 Tag",
         price: "55€",
         img: "https://images.unsplash.com/photo-1536705284215-000a0c2f0406?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       },
       {
-        id: "puno-city",
+        id: "Puno-city",
         title: "City-Tour",
         duration: "1 Tag",
         price: "55€",
@@ -102,7 +102,7 @@ export const tours: City[] = [
         img: "https://images.unsplash.com/photo-1568805647831-79a19e414f21?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       },
       {
-        id: "Sillustani Gra",
+        id: "Sillustani-Gra",
         title: "Sillustani Grabtürme",
         duration: "4 Std.",
         price: "40€",
