@@ -82,7 +82,7 @@ export default async function UserDetail({ params }: IdParamscity) {
   // Suche im lokalen Array (Wichtig: String-Vergleich!)
   const currentCity = tours.find((tour) => tour.city === city);
 
-  if (!tour) notFound(); // Zeigt die 404-Seite
+  if (!currentCity  s) notFound(); // Zeigt die 404-Seite
 
   return (
     <article className="p-10 border rounded-xl shadow-sm">
