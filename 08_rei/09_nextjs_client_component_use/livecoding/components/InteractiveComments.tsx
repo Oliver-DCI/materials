@@ -1,6 +1,6 @@
 "use client";
 import React, { use, useState } from "react";
-import { Comment } from "@/lib /types/comment";
+import { Comment } from "@/lib/types/comment";
 // 1. ### Props
 type InteractiveCommentsProps = {
   comments: Promise<Comment[]>;

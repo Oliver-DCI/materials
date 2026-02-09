@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import InteractiveComments from "@/components/InteractiveComments";
-import { getComments } from "@/lib /api/comments";
+import { getComments } from "@/lib/api/comments";
 
 export default function CommentPage() {
   // Wir starten den Fetch, warten aber NICHT (kein await).

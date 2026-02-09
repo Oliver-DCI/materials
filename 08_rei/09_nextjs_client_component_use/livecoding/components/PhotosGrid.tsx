@@ -1,4 +1,4 @@
-import { Photo } from "@/lib /types/photo";
+import { Photo } from "@/lib/types/photo";
 import Image from "next/image";
 import { use } from "react";
 import React from "react";

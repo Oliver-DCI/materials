@@ -1,5 +1,5 @@
 // components/TodoCard.tsx
-import { getComments } from "@/lib /api/comments";
+import { getComments } from "@/lib/api/comments";
 import { FileText } from "lucide-react";
 
 export default async function CommentCard() {

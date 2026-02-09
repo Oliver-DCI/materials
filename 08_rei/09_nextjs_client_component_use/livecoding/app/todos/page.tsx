@@ -1,7 +1,7 @@
 // app/todos/page.tsx
-import { getTodos } from "../../lib /api/todos";
+import { getTodos } from "../../lib/api/todos";
 import TodoList from "@/components/TodoList";
-import { Todo } from "@/lib /types/todo";
+import { Todo } from "@/lib/types/todo";
 
 export default async function TodoPage() {
   const todos: Todo[] = await getTodos();

@@ -1,5 +1,5 @@
-import { getPost } from "@/lib /api/posts";
-import { Post } from "@/lib /types/post";
+import { getPost } from "@/lib/api/posts";
+import { Post } from "@/lib/types/post";
 
 export default async function PostPage() {
   const posts: Post[] = await getPost();

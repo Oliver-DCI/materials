@@ -1,5 +1,5 @@
 // components/TodoCard.tsx
-import { getPhotos } from "@/lib /api/photos";
+import { getPhotos } from "@/lib/api/photos";
 import { CheckCircle } from "lucide-react";
 
 export default async function PhotosCard() {

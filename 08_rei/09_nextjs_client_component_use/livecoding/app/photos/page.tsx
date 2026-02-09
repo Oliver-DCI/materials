@@ -1,5 +1,5 @@
 import PhotosGrid from "@/components/PhotosGrid";
-import { getPhotos } from "@/lib /api/photos";
+import { getPhotos } from "@/lib/api/photos";
 import { Suspense } from "react";
 
 // ### Unsere gefetchten Daten holen, mittels der Get-Funktion
@@ -7,7 +7,7 @@ import { Suspense } from "react";
 // ### 1.1 FallbacK:
 // ### 2. schicken wir als Prosp zum anzeigen
 export default function PhotosPage() {
-   // ## Daten wurden gefetcht.
+  // ## Daten wurden gefetcht.
   const photosPromises = getPhotos();
 
   return (

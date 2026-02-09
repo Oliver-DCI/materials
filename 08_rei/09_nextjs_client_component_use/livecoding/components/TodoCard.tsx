@@ -1,5 +1,5 @@
 // components/TodoCard.tsx
-import { getTodos } from "@/lib /api/todos";
+import { getTodos } from "@/lib/api/todos";
 import { CheckCircle } from "lucide-react";
 
 export default async function TodoCard() {
