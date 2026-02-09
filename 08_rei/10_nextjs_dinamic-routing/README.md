@@ -82,7 +82,7 @@ export default async function UserDetail({ params }: IdParamscity) {
   // Suche im lokalen Array (Wichtig: String-Vergleich!)
   const currentCity = tours.find((tour) => tour.city === city);
 
-  if (!currentCity  s) notFound(); // Zeigt die 404-Seite
+  if (!currentCity) notFound(); // Zeigt die 404-Seite
 
   return (
     <article className="p-10 border rounded-xl shadow-sm">
@@ -177,7 +177,7 @@ Anstatt erst beim Seitenaufruf nach dem User zu suchen, weiß der Server bereits
 export async function generateStaticParams() {
   const users = await getUsers();
   // Wir mappen über die lokalen Daten
-  return users.map((user) => ({
+  return users.slice(0, 5).map((user) => ({
     id: String(user.id),
   }));
 }
