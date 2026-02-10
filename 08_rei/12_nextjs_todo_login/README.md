@@ -52,7 +52,7 @@ Server Actions sind **asynchrone Funktionen**, die direkt auf dem Server ausgef�
 - `src/models/`: Hier definieren wir unsere Datenstruktur für MongoDB (Schemas).
 - `src/components/`: Wiederverwendbare UI-Elemente wie Buttons, Formulare und die Navbar.
 
-## -[Mehr darüber lesen](./docs/ordner_struktur.md)
+- [Mehr darüber lesen](./docs/ordner_struktur.md)
 
 ## 🛠 Installation & Setup
 
