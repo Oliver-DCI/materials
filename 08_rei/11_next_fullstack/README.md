@@ -69,7 +69,7 @@ Dieses Projekt zeigt den **einfachsten möglichen Einstieg in Fullstack-Entwickl
 
 ## Projektstruktur
 
-```
+```bash
 app/
   actions/
     todoActions.ts
