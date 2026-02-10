@@ -241,3 +241,25 @@ Mögliche Erweiterungen:
 - Deployment
 
 ---
+## Helepers
+
+### **CRUD**
+
+* **C**reate (Erstellen): Deine Funktion `createTodo`.
+* **R**ead (Lesen): Das passiert in deiner `TodoPage` durch `Todo.find()` oder das Filtern deiner Liste.
+* **U**pdate (Aktualisieren): Deine Funktion `toggleTodo` (ändert den Status).
+* **D**elete (Löschen): Deine Funktion `deleteTodo`.
+
+Hier ist eine Zusammenfassung, wie die Dateien in deiner Struktur zusammenarbeiten:
+
+### Die vollständige CRUD-Logik
+
+| Aktion | Server Action | Datenbank-Befehl | Zweck |
+| --- | --- | --- | --- |
+| **Create** | `createTodo` | `Todo.create()` | Speichert eine neue Aufgabe. |
+| **Read** | (in der Page) | `Todo.find()` | Lädt alle Aufgaben für die Anzeige. |
+| **Update** | `toggleTodo` | `todo.save()` | Schaltet `completed` zwischen wahr/falsch um. |
+| **Delete** | `deleteTodo` | `findByIdAndDelete()` | Entfernt die Aufgabe endgültig. |
+
+---
+

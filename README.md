@@ -4,6 +4,8 @@
 - [User Interface Basic](https://github.com/dci-fw-tz-025-d01/materials/tree/main/02_uib-I)
 - [User Interface advanced](https://github.com/dci-fw-tz-025-d01/materials/tree/main/04_uib-II)
 - [Backend - Server](https://github.com/dci-fw-tz-025-d01/materials/tree/main/06_bep)
+- [SPA - React Grundlagen](https://github.com/dci-fw-tz-025-d01/materials/tree/main/07_reb)
+- [React Mittelstufe - TypeScript - Nextjs](https://github.com/dci-fw-tz-025-d01/materials/tree/main/08_rei)
 
 ## ⏰ Unterrichtsplan
 
