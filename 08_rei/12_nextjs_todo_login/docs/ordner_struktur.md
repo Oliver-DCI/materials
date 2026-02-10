@@ -44,7 +44,7 @@
 
 ---
 
-### 💡 Wichtige Erklärungen für die Studierenden:
+### 💡 Wichtige Erklärerung
 
 - **`src/actions/`**: Dies ist das "neue Backend". Jede Datei hier nutzt `"use server"`, um sicherzustellen, dass die Logik niemals im Browser landet.
 
@@ -62,4 +62,4 @@
 ### Einordnung für dein Deployment:
 
 - Diese Struktur ist exakt das, was **Vercel** erwartet.
-- Wenn der Code so organisieren ist, wird das Deployment fast automatisch funktionieren.
+- Wenn der Code so organisiert ist, wird das Deployment fast automatisch funktionieren.
