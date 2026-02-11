@@ -12,15 +12,23 @@ export default async function TodoList() {
   // ### Beispiel für deine TodoList Komponente oder Server Action
   const session = await getServerSession(authOptions);
 
-  if (session) {
+  if (!session) {
     // ### Finde nur Todos, die dem aktuell eingeloggten User gehören
-    const todos = await Todo.find({ userId: session.user.id });
+    //const todos = await Todo.find({ userId: session.user.id });
+    return "Du bist nicht berechtigt";
   }
+  //const todos = await Todo.find({ userId: session.user.id });
+
   // ### 1. Row-Daten laden mit lean() und auch sortieren
-  const rawTodos = await Todo.find().sort({ createdAt: -1 }).lean<TodoLean[]>();
+  //const todosUser = await Todo.find({ userId: session.user.id });
+
+  //const rawTodos = await Todo.find().sort({ createdAt: -1 }).lean<TodoLean[]>();
+  const rawTodos = await Todo.find({ userId: session.user.id })
+    .sort({ createdAt: -1 })
+    .lean<TodoLean[]>();
 
   // ### Daten konvertiren/bereiten zur Bearbeitung
-  const todos: SerializedTodo[] = rawTodos.map((todo) => ({
+  const newTodos: SerializedTodo[] = rawTodos.map((todo) => ({
     ...todo,
     _id: todo._id.toString(),
     createdAt: todo.createdAt?.toISOString(),
@@ -32,8 +40,8 @@ export default async function TodoList() {
         Meine Todos
       </h1>
       <div className="space-y-3 mt-6">
-        {todos.length > 0 ? (
-          todos.map((todo) => <TodoItem key={todo._id} todo={todo} />)
+        {newTodos.length > 0 ? (
+          newTodos.map((todo) => <TodoItem key={todo._id} todo={todo} />)
         ) : (
           <div className="text-center py-8 border border-dashed border-slate-800 rounded-xl">
             <p className="text-slate-500 text-sm">Keine Aufgaben gefunden.</p>

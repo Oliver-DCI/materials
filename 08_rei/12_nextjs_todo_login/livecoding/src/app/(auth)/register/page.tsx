@@ -35,7 +35,7 @@ export default function RegisterPage() {
           <div className="space-y-2">
             <label
               htmlFor="username"
-              className="text-sm font-medium text-slate-300 flex items-center gap-2"
+              className="text-sm font-medium text-slate-400 flex items-center gap-2"
             >
               <User size={16} className="text-cyan-400" />
               Nutzername
