@@ -94,3 +94,8 @@ In diesem Projekt nutzen wir **bcrypt**, um Passwörter zu "hashen". Wir speiche
 ## Projekt Deployen bei Vercel
 
 [Mehr darüber lesen](./docs/deployment.md)
+
+## Andere Links
+
+- [NextAuth.js -Authentication for Next.js](https://next-auth.js.org/)
+- [Next.js getServerSession](https://next-auth.js.org/configuration/nextjs)

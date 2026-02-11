@@ -146,6 +146,7 @@ Du kannst ihn in **jedem modernen React-Projekt** verwenden. Er ist nicht an Nex
 ### Links
 
 - [Learn React Hooks: useActionState - Simply Explained!- Video](https://www.youtube.com/watch?v=NVddtG6syJg)
+- [useActionState Explained! The Ultimate Guide for React 19 & Next.js 15](https://www.youtube.com/watch?v=j4B2Nfo0xQs)
 - [useActionState](https://react.dev/reference/react/useActionState)
 - [useActionState in React: A practical guide with examples](https://blog.logrocket.com/react-useactionstate/)
 - [Enhancing Form Handling in React 19: A Look at useTransition,...](https://medium.com/@ignatovich.dm/enhancing-form-handling-in-react-19-a-look-at-action-useformstate-and-useformstatus-a5ee68d6bf93)
