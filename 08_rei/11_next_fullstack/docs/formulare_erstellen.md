@@ -25,3 +25,11 @@ export default function Page() {
 ### Wichtigen Themen in dieser Link
 - Validierungsfehler
 - Formularvalidierung
+
+---
+
+<div align="center">
+  <a href="../README.md">⬅️ Go home 🏠</a>
+</div>
+
+---

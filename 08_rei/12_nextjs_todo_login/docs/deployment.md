@@ -154,3 +154,11 @@ Vergiss nicht, im **MongoDB Atlas Dashboard** unter "Network Access" die IP-Adre
 
 - [Vercel](https://vercel.com/)
 - [The database for dynamic, demanding software](https://www.mongodb.com/)
+
+---
+
+<div align="center">
+  <a href="../README.md">⬅️ Go home 🏠</a>
+</div>
+
+---

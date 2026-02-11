@@ -47,6 +47,7 @@
 ### 💡 Wichtige Erklärerung
 
 - **`src/actions/`**: Dies ist das "neue Backend". Jede Datei hier nutzt `"use server"`, um sicherzustellen, dass die Logik niemals im Browser landet.
+  - [Mehr darüber lesen](./server_funktionen.md)
 
 - **`src/app/(auth)/`**: Die Klammern bedeuten, dass dies eine **Route Group** ist. Sie dient nur der Organisation und erscheint nicht in der URL (es heißt `/login`, nicht `/auth/login`).
 
@@ -63,3 +64,11 @@
 
 - Diese Struktur ist exakt das, was **Vercel** erwartet.
 - Wenn der Code so organisiert ist, wird das Deployment fast automatisch funktionieren.
+
+---
+
+<div align="center">
+  <a href="../README.md">⬅️ Go home 🏠</a>
+</div>
+
+---

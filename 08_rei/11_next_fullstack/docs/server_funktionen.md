@@ -1,4 +1,4 @@
-## Daten aktualiisieren in Next.js
+## Daten aktualisieren in Next.js
 
 In Next.js kann man Daten mithilfe der **Serverfunktionen** von React aktualisieren.
 
@@ -30,3 +30,11 @@ export async function deletePost(formData: FormData) {
 ### Links
 
 - [Creating Server Functions - Form](https://nextjs.org/docs/app/getting-started/updating-data)
+
+---
+
+<div align="center">
+  <a href="../README.md">⬅️ Go home 🏠</a>
+</div>
+
+---
