@@ -242,8 +242,6 @@ Mögliche Erweiterungen:
 
 ---
 
-## Helepers
-
 ### **CRUD**
 
 - **C**reate (Erstellen): Deine Funktion `createTodo`.

@@ -3,7 +3,7 @@ import { Todo } from "@/models/Todo";
 import { revalidatePath } from "next/cache";
 import { connect } from "@/lib/mongodb";
 
-/**
+/*******************************
  * Erstellt ein neues Todo in der Datenbank.
  * @param formData - Die Daten aus dem HTML-Formular.
  */
@@ -60,8 +60,8 @@ export async function toggleTodo(id: string) {
     await todo.save();
 
     // 6. Cache aktualisieren, damit die UI sofort die Änderung zeigt
-    // Nutze den Pfad, auf dem die Liste angezeigt wird (z.B. "/todo")
-    revalidatePath("/todo");
+    // Nutze den Pfad, auf dem die Liste angezeigt wird (z.B. "/")
+    revalidatePath("/");
 
     return { success: true };
   } catch (error) {
