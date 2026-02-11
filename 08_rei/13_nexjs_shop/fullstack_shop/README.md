@@ -1,16 +1,15 @@
 # Shop
 
 ## Tech
+
 ```tsx
 bun add bcrypt
 bun add -d @types/bcrypt
 ```
+
 bun add react-icons
 bun add lucide-react
 bun add @heroicons/react
-
-### Stylin:
-- 
 
 ### Die Ordnerstruktur (Next.js 15)
 
@@ -18,7 +17,7 @@ bun add @heroicons/react
 src/
 ├── app/
 │   ├── layout.tsx                # Root-Layout (HTML, Body, Global CSS, CartProvider)
-│   ├── page.tsx                  # 
+│   ├── page.tsx                  #
 │   │
 │   ├── (auth)/                   # GROUP: Authentifizierung
 │   │   ├── layout.tsx            # Zentriertes Layout (grauer Hintergrund, Logo oben)
@@ -85,7 +84,7 @@ src/
 
 Damit dein TypeScript keine Fehler wirft, hier die Vorbereitung:
 
-**1. `lib/db/product-service.ts**`
+**1.`lib/db/product-service.ts**`\*\*
 
 ```typescript
 export interface Product {
@@ -108,7 +107,7 @@ export const products: Product[] = [
 ];
 ```
 
-**2. `lib/db/user-service.ts**`
+**2.`lib/db/user-service.ts`**
 
 ```typescript
 export const users = [
