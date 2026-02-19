@@ -1,0 +1,51 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://marketplace.visualstudio.com/items?itemName=pomdtr.excalidraw-editor",
+  "elements": [
+    {
+      "id": "Pi9iYpP9vBig8AqN3apC3",
+      "type": "text",
+      "x": 245.6751515919512,
+      "y": 119.30340576171875,
+      "width": 616.8795166015625,
+      "height": 280.1242897727273,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a0",
+      "roundness": null,
+      "seed": 297705345,
+      "version": 785,
+      "versionNonce": 943764623,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1748243460494,
+      "link": null,
+      "locked": false,
+      "text": "Informationen =>  Daten     =>.  Datenbanksystem\n                        Struktur.     - löschen, aktualsieren, erstellen,\n   \n\n\nHallo, Ich bin Anja und bin 23 Jahre alt und ich habe einen Hund, der tony heißt\nHallo, Ich bin Hannes, bin 33 Jahre alt und ich wohne in Köln \n\n\nDaten modellieren\n\nName.      age   residens  \nAnja.      23.    \nHanni.     33.   köln",
+      "fontSize": 16.007102272727273,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "Informationen =>  Daten     =>.  Datenbanksystem\n                        Struktur.     - löschen, aktualsieren, erstellen,\n   \n\n\nHallo, Ich bin Anja und bin 23 Jahre alt und ich habe einen Hund, der tony heißt\nHallo, Ich bin Hannes, bin 33 Jahre alt und ich wohne in Köln \n\n\nDaten modellieren\n\nName.      age   residens  \nAnja.      23.    \nHanni.     33.   köln",
+      "autoResize": true,
+      "lineHeight": 1.25
+    }
+  ],
+  "appState": {
+    "gridSize": 20,
+    "gridStep": 5,
+    "gridModeEnabled": false,
+    "viewBackgroundColor": "#ffffff"
+  },
+  "files": {}
+}
