@@ -301,3 +301,7 @@ SELECT * FROM student;
 - [SQL für Data Science: Die 8 Minuten, die Ihre Karriere verändern werden](https://www.youtube.com/watch?v=ubyZXK3a28I)
 
 - [“Comparing MongoDB and SQL Databases: Understanding Their Role in Data Analysis and Data Mining”](https://medium.com/@shubavarma/comparing-mongodb-and-sql-databases-understanding-their-role-in-data-analysis-and-data-mining-d916704dde5c)
+
+### Aufgabe
+
+- [260223-database-sql](https://classroom.github.com/a/cF82Plsy)
