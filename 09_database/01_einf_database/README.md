@@ -299,3 +299,5 @@ SELECT * FROM student;
 - [Erstellen von Entity-Relationship-Diagrammen mit Draw.io](https://www.youtube.com/watch?v=lAtCySGDD48)
 - [Next Js 15 | Tutorial para Principiantes 2025 1era parte | Completo en Español](https://www.youtube.com/watch?v=c_DPfd85qTM)
 - [SQL für Data Science: Die 8 Minuten, die Ihre Karriere verändern werden](https://www.youtube.com/watch?v=ubyZXK3a28I)
+
+- [“Comparing MongoDB and SQL Databases: Understanding Their Role in Data Analysis and Data Mining”](https://medium.com/@shubavarma/comparing-mongodb-and-sql-databases-understanding-their-role-in-data-analysis-and-data-mining-d916704dde5c)
