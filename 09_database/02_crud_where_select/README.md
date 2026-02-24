@@ -80,7 +80,7 @@ CREATE TABLE IF NOT EXISTS test_produkte (
 
 ```sql
 
-INSERT INTO test_produkte (name, preis) VALUES ('Caffee', -1.50);  -- FEHLER: Preis ist  negativ
+INSERT INTO test_produkte (name, preis) VALUES ('Caffee', -1.50);  -- Fehler: Preis ist  negativ
 INSERT INTO test_produkte (name, preis) VALUES ('', 2.00); -- Fehler Name ist leer.
 INSERT INTO test_produkte (name, preis,verified) VALUES ('Espresso', 2.20);
 INSERT INTO test_produkte (name, preis,verified) VALUES ('Caffee', 1.50);
@@ -252,7 +252,7 @@ Auch hier gilt: Ohne `WHERE` löscht `DELETE FROM test_product;` **alle** Zeilen
 
 Bisher haben wir alles live getippt. Profis schreiben SQL-Befehle in Dateien (`.sql`), um sie zu speichern und zu automatisieren.
 
-### 5.1 Erstellen der Datei
+### 5.1 Erstellung der Datei
 
 1. Öffne einen Texteditor (VS Code).
 2. Schreibe deine Befehle hinein und speichere sie als **`product.sql`** (z. B. auf dem Schreibtisch).
@@ -287,4 +287,4 @@ test#:`\i` code_example.sql
 
 Man kann auf die Datenbank, Tabellen, sowie Spalten und Zeilen das CRUD anwenden.
 
-[Explizite Tabelle ](./docs/crud.md)
+[Explizite Beschreibung ](./docs/crud.md)

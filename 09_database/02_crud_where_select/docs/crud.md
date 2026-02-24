@@ -46,3 +46,11 @@ Das sind die eigentlichen Inhalte (CRUD im klassischen Sinne).
 1. **Anführungszeichen:** Nutze für Textwerte (Strings) immer **einfache** Anführungszeichen: `'Expresso'`.
 2. **Sicherheit beim Löschen:** Nutze immer `IF EXISTS`, um Fehlermeldungen zu vermeiden, falls die Tabelle/Datenbank schon weg ist (`DROP TABLE IF EXISTS...`).
 3. **Die WHERE-Klausel:** Sei bei `UPDATE` und `DELETE` extrem vorsichtig. Ohne `WHERE` überschreibst oder löschst du **alle** Daten in der Tabelle.
+
+---
+
+<div align="center">
+  <a href="../README.md">⬅️ Go home 🏠</a>
+</div>
+
+---
