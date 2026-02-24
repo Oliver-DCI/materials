@@ -288,3 +288,7 @@ test#:`\i` code_example.sql
 Man kann auf die Datenbank, Tabellen, sowie Spalten und Zeilen das CRUD anwenden.
 
 [Explizite Beschreibung ](./docs/crud.md)
+
+### Aufgabe
+
+[260224-database_crud](https://classroom.github.com/a/T7jjua1v)
