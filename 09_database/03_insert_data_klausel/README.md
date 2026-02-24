@@ -9,6 +9,13 @@
   - `WHERE`,- `GROUP BY`, - `COUNT()`
   - `orderinbg`, `limit` und `as`
 
+## 0. Recap: Was bisher geschah
+
+- Daten gezielt filtern mit `WHERE`.
+- Bestehende Datensätze sicher aktualisieren (`UPDATE`).
+- Daten präzise löschen (`DELETE`).
+- SQL-Skripte aus Dateien ausführen (`Batch-Processing`).
+
 ## 1. Daten validieren
 
 Bevor wir Daten abfragen, müssen wir sicherstellen, dass sie "sauber" sind.
@@ -127,5 +134,5 @@ LIMIT 2;            -- Nur die ersten 2 Ergebnisse zeigen
 > "Mit WHERE wähle ich aus, mit GROUP BY fasse ich zusammen und mit ORDER BY bringe ich Struktur rein."
 
 ### Aufgabe
- 
- [26025-database-queries]()
+
+[26025-database-queries]()
