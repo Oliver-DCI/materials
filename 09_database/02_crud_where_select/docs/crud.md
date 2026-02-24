@@ -6,10 +6,10 @@ Auf dieser Ebene verwaltest du den Container für deine Tabellen.
 | ---------- | --------------------- | ------------------------------------------------------ |
 | **Create** | Datenbank erstellen   | `CREATE DATABASE test;`                                |
 | **Read**   | Datenbanken auflisten | `\l` (in psql) oder `SELECT datname FROM pg_database;` |
-| **Update** | Datenbank umbenennen  | `ALTER DATABASE test RENAME TO "Test-1";`\*            |
+| **Update** | Datenbank umbenennen  | `ALTER DATABASE test RENAME TO "tes_new";`\*           |
 | **Delete** | Datenbank löschen     | `DROP DATABASE test;`                                  |
 
-\*_Hinweis: Namen mit Bindestrichen wie `Test-1` müssen in Anführungszeichen gesetzt werden._
+\*_Hinweis: Namen mit Bindestrichen wie `test_1` müssen in Anführungszeichen gesetzt werden._
 
 ---
 

@@ -1,7 +1,7 @@
-# 🎓 SQL Modul 2: Daten beherrschen (CRUD & Automatisierung)
+# 🎓 SQL Modul: Daten beherrschen (CRUD & Automatisierung)
 
 **Recap**
-Eine realtionale Datenbank ist eine Datenbank, die Informationen in einer oder mehreren Tabellen darstellt.
+Eine relationale Datenbank ist eine Datenbank, die Informationen in einer oder mehreren Tabellen darstellt.
 
 **Lernziele für heute:**
 
@@ -16,7 +16,13 @@ Eine realtionale Datenbank ist eine Datenbank, die Informationen in einer oder m
 
 Gestern haben wir die Basis gelegt:
 
-3. **Erstellung** einer Struktur mit `CREATE TABLE db (id, name, etc);`.
+1. **Erstellung** einer Datenbank
+2. **CRUD**-Datenbank Ebene:
+   - `CREATE DATABASE test;`
+   - `\l`
+   - `ALTER DATABASE test RENAME TO "test_new";`
+   - `DROP DATABASE test;`
+3. **Erstellung** einer Struktur(Tabelle) mit `CREATE TABLE db (id, name, etc);`.
 4. **Daten hinzufügen** `INSERT TO table(....) VALUES(....);`
 5. **Tabellen lesen** `SELECT * FROM db;`
 
