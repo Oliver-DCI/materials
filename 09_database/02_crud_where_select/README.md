@@ -55,19 +55,33 @@ In der Informatik nutzen wir das Akronym **CRUD** für die vier Grundoperationen
 ### 3.1 CREATE
 
 ```sql
-CREATE TABLE test_produkte (
-    id SERIAL PRIMARY KEY,    -- Erzeugt automatisch die ID-Sequenz
-    name TEXT NOT NULL,
-    preis NUMERIC(10, 2),
+-- Tabelle erstellen, falls sie noch nicht existiert
+CREATE TABLE IF NOT EXISTS test_produkte (
+    -- Primärschlüssel: SERIAL sorgt für automatische Inkrementierung (1, 2, 3...)
+    id SERIAL PRIMARY KEY,
+
+    -- NOT NULL verhindert leere Namen; CHECK stellt sicher, dass kein leerer String kommt
+    name TEXT NOT NULL CHECK (char_length(name) > 0),
+
+    -- NUMERIC ist perfekt für Geld; CHECK verhindert negative Preise (sehr wichtig!)
+    preis NUMERIC(10, 2) NOT NULL CHECK (preis >= 0),
+
+    -- DEFAULT setzt den Wert auf 'false', wenn nichts angegeben wird
     verified BOOLEAN DEFAULT FALSE,
-    created_at TIMESTAMP    DEFAULT CURRENT_TIMESTAMP
+
+    -- TIMESTAMP mit Zeitzone ist Best Practice für Node.js Anwendungen (Stichwort: ISO-Strings)
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
 );
+
 
 ```
 
 #### Datensatz einfügen
 
 ```sql
+
+INSERT INTO test_produkte (name, preis) VALUES ('Caffee', -1.50);  -- FEHLER: Preis ist  negativ
+INSERT INTO test_produkte (name, preis) VALUES ('', 2.00); -- Fehler Name ist leer.
 INSERT INTO test_produkte (name, preis,verified) VALUES ('Espresso', 2.20);
 INSERT INTO test_produkte (name, preis,verified) VALUES ('Caffee', 1.50);
 INSERT INTO test_produkte (name, preis,verified) VALUES ('Kräuter Tee', 1.50), ('Kakao', 2.10)('Schwarzer Tee', 1.20);
