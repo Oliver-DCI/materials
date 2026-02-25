@@ -135,4 +135,4 @@ LIMIT 2;            -- Nur die ersten 2 Ergebnisse zeigen
 
 ### Aufgabe
 
-[26025-database-queries]()
+[26025-database-queries](https://classroom.github.com/a/0pG0SMwd)
