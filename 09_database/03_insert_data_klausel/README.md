@@ -7,7 +7,7 @@
 - Mit Datem ungehen
 - Arbeiten mit:
   - `WHERE`,- `GROUP BY`, - `COUNT()`
-  - `ORDER BY`, `limit` und `as`
+  - `ORDER BY`, `LIMIT` und `AS`
 
 ## 0. Recap: Was bisher geschah
 
