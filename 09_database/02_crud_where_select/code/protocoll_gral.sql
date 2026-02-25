@@ -1,98 +1,84 @@
--- Verbindung zum Server
+-- ==========================================================
+-- EINFÜHRUNG: DATENBANK- & SERVER-VERWALTUNG
+-- Lernziel: Verbindung aufbauen und die "Container" (DBs) verwalten.
+-- ==========================================================
+
+-- Verbindung zum PostgreSQL-Server herstellen
 psql postgres
 
--- ###### CRUD
+-- Datenbank erstellen (CREATE)
+-- Wichtig: Namen mit Sonderzeichen oder Großbuchstaben in "Anführungszeichen" setzen.
+CREATE DATABASE "1_class"; 
+CREATE DATABASE test1; 
 
--- Eine Datenbank erstellen
-CREATE DATABASE "1_class"; -- mit Anführugszeichen bei Kompositer von Wörtern
-CREATE DATABASE test1; -- 
+-- Navigation und Übersicht (Meta-Befehle)
+\c test1    -- 'Connect': Wechselt in die Datenbank 'test1'
+\c postgres -- Zurück zur Standard-Datenbank
+\l          -- 'List': Zeigt alle existierenden Datenbanken an
 
-\c test1. -- wechseln zum Datenbank test1
-\c postgres -- komme ich zur Postgres zurück
-\l --- Datenbanken einlesen
+-- Struktur anpassen (UPDATE) & Löschen (DELETE)
+ALTER DATABASE test1 RENAME TO "test-1"; 
+DROP DATABASE "test-1"; -- Achtung: Löscht alle enthaltenen Tabellen unwiderruflich!
 
-ALTER DATABASE test1 RENAME TO "test-1"; -- Datenbank aktualisieren
-DROP DATABASE "test-1"; -- Damit kann man eine Datenbank löschen
+-- ==========================================================
+-- TABELLEN-EBENE (Struktur/Schema)
+-- Lernziel: Datentypen und Integritätsregeln definieren.
+-- ==========================================================
 
-
--- #### CRUD Tabelle Ebene
--- ## 1. Tabelle erstellen (CREATE)
+-- Tabelle erstellen mit "Constraints" (Einschränkungen für die Datenintegrität)
 CREATE TABLE my_user (
-   id SERIAL PRIMARY KEY,
-   name VARCHAR(100) NOT NULL,
-   age INTEGER NOT NULL CHECK (age >0)
-
+   id SERIAL PRIMARY KEY,      -- EINDEUTIGKEIT: Automatische Nummerierung
+   name VARCHAR(100) NOT NULL, -- INTEGRITÄT: Name darf nicht leer sein
+   age INTEGER NOT NULL CHECK (age > 0) -- INTEGRITÄT: Alter muss logisch sein
 );
--- ## 2. Tabellen einlesen (READ)
-SELECT * FROM my_user;
-SELECT name FROM my_user;
 
--- ##
--- ## 3. neur Spalte hinzufügen
+-- Struktur lesen
+-- Frage: Was passiert, wenn wir versuchen, ein Alter von -5 einzugeben?
+SELECT * FROM my_user;
+
+-- Struktur ändern: Eine neue Eigenschaft (Spalte) hinzufügen
 ALTER TABLE my_user ADD COLUMN email VARCHAR(100); 
 
--- ### Daten Ebene (CRUD)
--- Daten fügen ind Tabelle my_user ein.
--- ## Daten hinzufügen(CREATE)... kreieren eine Zeile
-test1=# INSERT INTO my_user (name, age ) VALUES('Sandra', 18);
-test1=# INSERT INTO my_user (name, age, email ) VALUES('Thomas', 34, 'thomas@thomas.de');
+-- ==========================================================
+-- DATEN-EBENE (CRUD Operationen)
+-- Lernziel: Datensätze manipulieren und filtern.
+-- ==========================================================
 
--- Daten aktualisieren. (UPDATE)
-UPDATE my_user SET email = 'sandra@sandra.com' where id =1;
-UPDATE my_user SET email = 'jan@jan.com' where id =5;
+-- 1. CREATE: Neue Datensätze (Zeilen) einfügen
+INSERT INTO my_user (name, age) VALUES ('Sandra', 18);
+INSERT INTO my_user (name, age, email) VALUES ('Thomas', 34, 'thomas@thomas.de');
 
--- Daten(Zeile) löschen(DELETE)
+-- 2. UPDATE: Bestehende Daten sicher ändern
+-- WICHTIG: Immer 'WHERE' nutzen, sonst ändern wir ALLE User!
+UPDATE my_user SET email = 'sandra@sandra.com' WHERE id = 1;
+
+-- 3. DELETE: Datensätze entfernen
+-- Warum ist das Löschen über die ID sicherer als über den Namen?
 DELETE FROM my_user WHERE id = 4;
-DELETE FROM my_user WHERE name = 'Tommy';
 
+-- ==========================================================
+-- ABFRAGEN (QUERIES) AM BEISPIEL 'PRODUCTS'
+-- Lernziel: Gezieltes Filtern und Sortieren von Informationen.
+-- ==========================================================
 
---- ######### Products #################
--- ### Queries
-SELECT * FROM test_produkte;  -- Die ganze Tabelle ausgeben lassen.
-SELECT * name FROM  test_produkte;  -- Die Spalte name aus der Tabelle ausgeben lassen.
-SELECT * name, preis FROM  test_produkte;  -- Die Spalten name, preis aus der Tabelle ausgeben lassen.
+-- Alle Spalten anzeigen (Vorsicht bei großen Tabellen!)
+SELECT * FROM test_produkte;
 
--- ## Queries für bestimmte Produkte
-SELECT name, preis  FROM test_produkte WHERE id= 6;
--- Wähle die Produkten in der DB, die über 2 Euro konsten 
-SELECT name  FROM test_produkte WHERE preis >= 2;
-SELECT name  FROM test_produkte WHERE preis >= 1.50 AND preis <= 2.10;
-SELECT name  FROM test_produkte WHERE preis >= 1.50 AND preis <= 2.10;
+-- Projektion: Nur bestimmte Spalten wählen (spart Ressourcen)
+SELECT name, preis FROM test_produkte;
 
--- ### Produkten ändern
--- Wir ändern den Preis eines Produkts mithilfe seiner Id, es ist der sicherste Weg;
-UPDATE test_produkte
-SET preis = 2.50
-WHERE id = 6;
+-- Filtern mit logischen Operatoren (WHERE)
+-- Vergleich: >, <, >=, <=, =
+SELECT name FROM test_produkte WHERE preis >= 2;
 
--- Geändertes Produkt anzeigen lassen
-SELECT name, preis  FROM test_produkte WHERE id =6;
---## Spalte verified möchten wir ändern.
+-- Bereichsabfragen mit AND
+SELECT name FROM test_produkte WHERE preis >= 1.50 AND preis <= 2.10;
+
+-- Massen-Update: Mehrere Zeilen gleichzeitig basierend auf Bedingungen ändern
+-- Setzt 'verified' auf true für alle Produkte ab 2 Euro
 UPDATE test_produkte 
-SET verified = true,
-preis = 2.50
-WHERE id= 5;
-
--- ### Mehrere Zeile ändern
-UPDATE test_produkte 
-SET verified = false
-WHERE preis <= 2;
-
-UPDATE test_produkte 
-SET verified = true
+SET verified = true 
 WHERE preis >= 2;
 
--- ## Zeige mir, alle Produkte(name, preis), die den Wert true haben.
-
+-- Filtern nach Booleans (Wahrheitswerten)
 SELECT name, preis FROM test_produkte WHERE verified = true;
--- ## Zeige mir, alle Produkte(name, preis), die den Wert false haben.
-
-SELECT name, preis FROM test_produkte WHERE verified = false;
-
--- ############ DELETE ZEILEN
--- ## Löschen mithilfe einer ID
-DELETE FROM test_produkte 
-WHERE id = 7;
--- ## Löschen mithilfe eines Namens
-DELETE FROM test_produkte 
-WHERE name = 'Schwarzer Tee';
