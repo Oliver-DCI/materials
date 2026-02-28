@@ -8,6 +8,8 @@
 
 ---
 
+## ![treatment](./assets/treatment.png)
+
 ## 1. Die Logik: Beziehungsarten verstehen
 
 Bevor wir Code schreiben, müssen wir die Realität in Logik übersetzen.
@@ -107,7 +109,6 @@ Hier füge die Testdaten ein, die genau deine Anforderungen erfüllen (2 Besitze
 [Daten zum Test](./code/treatment.sql)
 
 ## 3. Daten abfragen mit `JOIN` 🔗
-
 
 [Hier ist die finale, optimierte Fassung für deine Verlinkung](./docs/join_queries.md)
 
@@ -213,9 +214,8 @@ Man könnte sich fragen: _"Warum schreiben wir den Namen des Besitzers nicht dir
 
 1. [SQL Relationships with PostgreSQL](https://medium.com/@tkachuk.m_ak17/sql-relationships-with-postgresql-26c9a75c29c9)
 
-## 🛠️ Aufgaben für euch
-
-1. **Schema-Check:** Erstellt die Tabellen in eurer Datenbank.
-2. **Daten füttern:** Fügt mindestens 2 Besitzer, 3 Tiere und 5 Behandlungen ein (`INSERT INTO`).
-
 ---
+
+### Aufgabe
+
+[260302_database_relationship_todo](database_relationship_todo)

@@ -8,11 +8,11 @@
 CREATE TABLE pet(
     -- SERIAL erstellt automatisch eine fortlaufende Nummer (1, 2, 3...)
     -- PRIMARY KEY stellt sicher, dass jede ID absolut einzigartig ist
-    id SERIAL PRIMARY KEY,
+    pet_id SERIAL PRIMARY KEY,
 
     -- NOT NULL bedeutet: Das Tier MUSS einen Namen haben (keine leeren Felder)
     -- VARCHAR(50) begrenzt die Länge auf 50 Zeichen (Sicherheitsgurt)
-    pet_name VARCHAR(50) NOT NULL,
+    name VARCHAR(50) NOT NULL,
    
 
     -- Wir lassen breed (Rasse) optional, aber setzen ein Limit
@@ -33,7 +33,7 @@ CREATE TABLE pet(
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 -- ## 2.1 Datensätze für Haustiere
-INSERT INTO pet (pet_name, breed, species, age, verified) VALUES
+INSERT INTO pet (name, breed, species, age, verified) VALUES
 ('Shamte', 'Europäisch Kurzhaar', 'cat',2, true),
 ('Twix', 'Mischling', 'cat', 6,false),
 ('Gina', 'Deutscher Schäferhund', 'dog', 2, true),
