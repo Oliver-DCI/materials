@@ -30,12 +30,18 @@ Nehmen wir das Beispiel **Besitzer** und **Hunde**:
 
 - **customer → order**, Ein Kunde kann mehrere Bestellungen haben
 
-### 1.3 `Many_to_Many`:`m:m` -Beziehung
+### 1.3 `Many_to_Many`:`n:m` -Beziehung
 
 "... eine Beziehung zwischen zwei Tabellen, bei der jeder Datensatz in der einen Tabelle mit mehreren Datensätzen in der anderen Tabelle verknüpft sein kann und umgekehrt. Dies bedeutet, dass zwischen den Datensätzen beider Tabellen eine n:m-Beziehung besteht[1]."
-**Beispiele:**
+**Beispiel:**
+Ein Benutzer kann in vielen **Teams** sein, und ein Team hat viele **Benutzer**.
+**Die 3 benötigten Tabellen:**
 
-- **team → user**, Ein Kunde kann mehrere Bestellungen haben
+1. `app_user`: Speichert die Person,
+1. `team`: Speichert die Teams (Marketing, Entwicklung, Design),
+1. `user_team`: Die zwichentabelle, die `user_id und. team_id`verbindet,
+
+- **team → user\*\***team → user\*\*, Ein Kunde kann mehrere Bestellungen haben
 
 > [!TIP]
 > **Merksatz:** Der "Fremdschlüssel" steht immer auf der "`n-Seite`" (bei den vielen). Der Hund sagt: "Das hier ist die ID meines Herrchens!"
@@ -52,20 +58,25 @@ Wir erstellen unsere Tabellen. Achte auf den Datentyp `SERIAL` (automatische ID-
 ```sql
 -- 1. Tabelle für Besitzer (owner)
 CREATE TABLE owner (
-    id SERIAL PRIMARY KEY,    -- Unser eindeutiger "Anker"
-    name TEXT NOT NULL,       -- Name des Besitzers und er soll nicht Leer sein
-    email TEXT UNIQUE         -- Optional: E-Mail darf nicht doppelt vorkommen
+    owner_id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,                    -- VARCHAR ist oft performanter als TEXT für Namen
+    email VARCHAR(255) UNIQUE NOT NULL,            -- E-Mail sollte meistens Pflicht (NOT NULL) sein
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP -- Hilfreich: Wann wurde der User angelegt?
 );
 
--- 2. Tabelle für Haustiere(pet)
+-- 2. Tabelle für Haustiere (pet)
 CREATE TABLE pet (
-    id SERIAL PRIMARY KEY,
-    name TEXT NOT NULL,
-    species TEXT,             -- z.B. Dog, Cat
-    breed TEXT,
-    owner_id INTEGER REFERENCES owner(id) ON DELETE CASCADE -- Der Foreign Key (FK) zum Besitzer
-);
+    pet_id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    species VARCHAR(50) NOT NULL,      -- Pflichtfeld, damit kein "leeres" Tier existiert
+    breed VARCHAR(100) DEFAULT 'Mischling', -- Standardwert, falls Rasse unbekannt
+    age INTEGER CHECK (age >= 0),      -- Validierung: Kein negatives Alter erlaubt
+    owner_id INTEGER REFERENCES owner(owner_id) ON DELETE CASCADE -- Der Foreign Key (FK) zum Besitzer
+         -- Ein Haustier muss zwingend einem Besitzer gehören
 
+
+);
+--
 ```
 
 ### 2.2 Erweiterung: Die Tierarztpraxis 🏥
@@ -73,15 +84,17 @@ CREATE TABLE pet (
 Ein Tier kann viele Behandlungen erhalten. Wir fügen eine `Treatment`-Tabelle hinzu, um die Historie zu speichern.
 
 ```sql
--- 3. Tabelle für Behandlungen
+-- Tabelle für Behandlungen (treatment)
 CREATE TABLE treatment (
-    id SERIAL PRIMARY KEY,
-    description TEXT NOT NULL,
-    cost DECIMAL(10, 2),      -- Für Preise nutzen wir Decimal/Numeric
-    treatment_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    pet_id INTEGER REFERENCES pet(id) ON DELETE CASCADE-- Verknüpfung zum behandelten Tier
-);
+    treatment_id SERIAL PRIMARY KEY,        -- Konsistente Benennung (treatment_id statt id)
+    description VARCHAR(255) NOT NULL,      -- VARCHAR für schnellere Suche, NOT NULL ist gut
+    cost DECIMAL(10, 2) NOT NULL CHECK (cost >= 0), -- Kosten dürfen nicht negativ sein!
+    treatment_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP, -- Automatischer Zeitstempel
 
+    -- Fremdschlüssel-Verknüpfung
+    -- WICHTIG: Die Referenz muss auf 'pet_id' zeigen, da wir die Spalte so benannt haben
+    pet_id INTEGER NOT NULL REFERENCES pet(pet_id) ON DELETE CASCADE
+);
 ```
 
 **ON DELETE CASCADE:** (Optionaler Profi-Tipp im Code oben) Das sorgt dafür, dass wenn ein Besitzer gelöscht wird, auch automatisch alle seine Tiere gelöscht werden. Das hält die Datenbank sauber.
@@ -95,110 +108,17 @@ Hier füge die Testdaten ein, die genau deine Anforderungen erfüllen (2 Besitze
 
 ## 3. Daten abfragen mit `JOIN` 🔗
 
-Tabellen sind getrennt gespeichert. Mit einem **JOIN** verbinden wir sie über gemeinsame Schlüssel (z. B. `besitzer_id`, `tier_id`). So können wir zusammengehörige Daten in **einer Abfrage** anzeigen.
 
-Beispiel aus der Tierarztpraxis:
-Wir möchten **Besitzer + Tiername + Behandlungskosten** gemeinsam sehen. Dafür verbinden wir die Tabellen logisch.
+[Hier ist die finale, optimierte Fassung für deine Verlinkung](./docs/join_queries.md)
 
----
+### Spickzettel: Welchen JOIN wähle ich?
 
-### 3.1 `INNER JOIN`
-
-### 👉 Bedeutung:
-
-Zeigt **nur Datensätze, die in beiden Tabellen eine passende Verbindung haben**.
-
-### 📌 Einfach erklärt:
-
-Nur die Schnittmenge beider Tabellen wird angezeigt.
-
-**In unserem Beispiel:**
-
-Nur Tiere, die auch wirklich eine Behandlung haben.
-
-```
-Besitzer     Tiere     Behandlungen
-   ✔           ✔             ✔   → wird angezeigt
-   ✔           ✔             ✖   → wird NICHT angezeigt
-```
-
----
-
-### 3.2 `LEFT JOIN` (LEFT OUTER JOIN)
-
-### 👉 Bedeutung:
-
-Zeigt **alle Datensätze aus der linken Tabelle** und die passenden aus der rechten.
-Wenn es keine passenden gibt, werden `NULL`-Werte angezeigt.
-
-### 📌 Einfach erklärt:
-
-Alles von links – auch wenn rechts nichts existiert.
-
-**In unserem Beispiel:**
-
-Alle Tiere – auch wenn sie noch **keine Behandlung** hatten.
-
-```
-Linke Tabelle (Tiere) wird vollständig gezeigt.
-Fehlende Behandlungen → NULL
-```
-
----
-
-### 3.4 `RIGHT JOIN` (RIGHT OUTER JOIN)
-
-### 👉 Bedeutung:
-
-Zeigt **alle Datensätze aus der rechten Tabelle** und passende aus der linken.
-
-### 📌 Einfach erklärt:
-
-Alles von rechts – auch wenn links nichts existiert.
-
-**In unserem Beispiel:**
-
-Alle Behandlungen werden angezeigt – auch wenn ein Tier-Datensatz fehlen würde.
-
-```
-Rechte Tabelle (Behandlungen) wird vollständig gezeigt.
-Fehlende Tierdaten → NULL
-```
-
----
-
-### 3.4 `FULL JOIN` (FULL OUTER JOIN)
-
-### 👉 Bedeutung:
-
-Zeigt **alle Datensätze aus beiden Tabellen**.
-Wenn keine passende Verbindung existiert, werden fehlende Werte als `NULL` angezeigt.
-
-### 📌 Einfach erklärt:
-
-Vereinigung beider Tabellen – alles wird angezeigt.
-
-**In unserem Beispiel:**
-
-- Tiere mit Behandlung
-- Tiere ohne Behandlung
-- (Theoretisch) Behandlungen ohne Tier
-
-```
-Alles aus beiden Tabellen.
-Fehlende Partner → NULL
-```
-
----
-
-### Wann benutzt man welchen JOIN?
-
-| Situation                              | Passender JOIN |
-| -------------------------------------- | -------------- |
-| Nur gültige Kombinationen anzeigen     | INNER JOIN     |
-| Alle Tiere sehen, auch ohne Behandlung | LEFT JOIN      |
-| Alle Behandlungen anzeigen             | RIGHT JOIN     |
-| Vollständige Übersicht                 | FULL JOIN      |
+| Dein Ziel                                                    | Passender JOIN |
+| ------------------------------------------------------------ | -------------- |
+| **Präzision:** Nur Tiere mit Behandlungen sehen.             | `INNER JOIN`   |
+| **Vollständigkeit:** Alle Tiere sehen (auch die gesunden).   | `LEFT JOIN`    |
+| **Fehlersuche:** Behandlungen ohne zugeordnetes Tier finden. | `RIGHT JOIN`   |
+| **Maximalansicht:** Alles anzeigen, was existiert.           | `FULL JOIN`    |
 
 ---
 
@@ -206,14 +126,11 @@ Fehlende Partner → NULL
 
 **Wie funktioniert das?**
 
-Stell dir vor, du klebst die Zeilen der Tabellen dort aneinander, wo die IDs übereinstimmen (`pet.owner_id` = `Owner.id`).
+Stell dir vor, du klebst die Zeilen der Tabellen dort aneinander, wo die IDs übereinstimmen: Der Fremdschlüssel der einen Tabelle muss auf den Primärschlüssel der anderen Tabelle zeigen (z. B. `pet.owner_id` = `owner.owner_id`).
 
 ### 4.1 Praxis-Abfrage: Wer wurde wie behandelt?
 
-Wir möchten eine Liste mit dem Namen des Besitzers, dem Namen des Tieres und der erbrachten Leistung:
-
-- Diese SQL-Abfrage ist wie eine Kettenreaktion
-- Um die Daten zusammenzuführen, geht die Datenbank Schritt für Schritt vor und nutzt die "ID-Anker", die wir im Schema definiert haben.
+Wir möchten eine Liste mit dem Namen des Besitzers, dem Namen des Tieres und der erbrachten Leistung. Um diese Daten zusammenzuführen, geht die Datenbank Schritt für Schritt vor und nutzt die "ID-Anker" (Foreign Keys), die wir im Schema definiert haben.
 
 **Test-Abfrage**
 
@@ -222,54 +139,58 @@ SELECT
     o.name AS owner_name,
     p.name AS pet_name,
     t.description AS treatment
-FROM Owner o
-JOIN pet p ON p.owner_id = o.id
-JOIN treatment t ON t.pet_id = p.id;
+FROM owner o
+JOIN pet p ON p.owner_id = o.owner_id
+JOIN treatment t ON t.pet_id = p.pet_id;
 
 ```
 
 > [!IMPORTANT]
-> **Pro-Tipp:** Wir nutzen hier **Aliase** (`o`, `p`, `t`). Das spart Schreibarbeit und macht die Abfrage übersichtlicher!
+> **Pro-Tipp:** Wir nutzen hier **Aliase** (`o`, `p`, `t`). Das spart Schreibarbeit und macht die Abfrage übersichtlicher, besonders wenn mehrere Tabellen die gleichen Spaltennamen (wie `name`) verwenden!
 
-### 4.2 Beschreibung
+### 4.2 Funktionsweise der Kettenreaktion
 
-Diese SQL-Abfrage ist wie eine **Kettenreaktion**. Um die Daten zusammenzuführen, geht die Datenbank Schritt für Schritt vor und nutzt die "ID-Anker", die wir im Schema definiert haben.
+Diese SQL-Abfrage funktioniert wie eine logische Kette:
 
-Hier ist die schrittweise Erklärung, wie diese Verbindung (der Join) zustande kommt:
+1. **Basis:** Wir starten bei den Besitzern (`owner o`).
+2. **1. Glied:** Über `JOIN pet p` finden wir alle Tiere, die einem Besitzer zugeordnet sind.
+3. **2. Glied:** Über `JOIN treatment t` knüpfen wir an jedes Tier die dazugehörigen medizinischen Behandlungen an.
+
+Ohne diese Verknüpfungen hättest du nur isolierte Dateninseln – erst durch die Joins entsteht ein vollständiges Bild deiner Praxis-Daten.
 
 ---
 
 ### 4.3 Der Ausgangspunkt: `FROM owner o`
 
-Die Datenbank schaut zuerst in die Tabelle `owner`. Alleine stehend weiß diese Tabelle nichts über Tiere oder Behandlungen. Sie sieht nur so aus:
+Die Datenbank schaut zuerst in die Tabelle `owner`. Alleine stehend weiß diese Tabelle nichts über Tiere oder Behandlungen. Sie sieht so aus:
 
-| id (PK) | name           |
-| ------- | -------------- |
-| **1**   | Max Mustermann |
-
----
-
-### 4.4 Die erste Brücke: `JOIN pet p ON p.owner_id = o.id`
-
-Jetzt sagt der Befehl: "Suche in der Tabelle `pet` nach allen Zeilen, bei denen die `owner_id` genau der `id` aus der `owner`-Tabelle entspricht."
-
-- **Logik:** Die Datenbank findet den Hund "Bello". Bello hat die `owner_id: 1`.
-- **Match:** Da Max Mustermann die `id: 1` hat, werden diese beiden Zeilen nebeneinandergelegt.
+| owner_id (PK) | name           |
+| ------------- | -------------- |
+| **1**         | Max Mustermann |
 
 ---
 
-### 4.5 Die zweite Brücke: `JOIN treatment t ON t.pet_id = p.id`
+### 4.4 Die erste Brücke: `JOIN pet p ON p.owner_id = o.owner_id`
+
+Jetzt sagt der Befehl: "Suche in der Tabelle `pet` nach allen Zeilen, bei denen die `owner_id` (Fremdschlüssel) genau der `owner_id` (Primärschlüssel) aus der `owner`-Tabelle entspricht."
+
+- **Logik:** Die Datenbank findet den Hund "Bello". Bello hat in der Spalte `owner_id` die **1** stehen.
+- **Match:** Da Max Mustermann die `owner_id: 1` hat, werden diese beiden Zeilen "zusammengeklebt".
+
+---
+
+### 4.5 Die zweite Brücke: `JOIN treatment t ON t.pet_id = p.pet_id`
 
 Nun wird die Kette verlängert. Wir haben bereits die Verbindung **Besitzer ↔ Tier**. Jetzt schauen wir in die Tabelle `treatment`.
 
-- **Logik:** Die Datenbank sucht nach Behandlungen, bei denen die `pet_id` mit der `id` des Tieres übereinstimmt, das wir gerade im vorigen Schritt gefunden haben.
-- **Match:** Wenn Bello die `id: 101` hat, sucht der Join alle Behandlungen (z. B. "Impfung"), die ebenfalls die `pet_id: 101` eingetragen haben.
+- **Logik:** Die Datenbank sucht nach Behandlungen, bei denen die `pet_id` (Fremdschlüssel) mit der `pet_id` (Primärschlüssel) des Tieres übereinstimmt.
+- **Match:** Wenn Bello die `pet_id: 101` hat, sucht der Join alle Behandlungen (z. B. "Impfung"), die ebenfalls die `pet_id: 101` eingetragen haben.
 
 ---
 
 ### 4.6 Das Endergebnis: `SELECT ...`
 
-Erst ganz am Ende filtert SQL aus diesem riesigen "Teppich" aus verbundenen Daten nur die Spalten heraus, die wir wirklich sehen wollen:
+Erst ganz am Ende filtert SQL aus diesem breiten "Datenteppich" nur die Spalten heraus, die du im `SELECT`-Teil angefordert hast:
 
 | besitzer       | tier  | behandlung          |
 | -------------- | ----- | ------------------- |
