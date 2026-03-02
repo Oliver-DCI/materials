@@ -275,4 +275,4 @@ Man könnte sich fragen: _"Warum schreiben wir den Namen des Besitzers nicht dir
 
 ### Aufgabe
 
-[260302-database-relationship_todo](database_relationship_todo)
+[260302-database-relationship_todo](https://classroom.github.com/a/xabm7jwb)

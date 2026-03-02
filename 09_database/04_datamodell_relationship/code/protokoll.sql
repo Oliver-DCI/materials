@@ -51,7 +51,8 @@ JOIN pet p ON t.pet_id = p.pet_id;
 
 
 -- 9. Verschachtelte Filter: Zeige alle Behandlungen für Tiere der Spezies 'dog' an.
-/*  SELECT treatment.*
+/*  
+SELECT treatment.*
 FROM treatment
 JOIN pet ON treatment.pet_id = pet.pet_id
 WHERE pet.species = 'dog';
