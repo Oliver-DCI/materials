@@ -302,6 +302,11 @@ SELECT * FROM student;
 
 - [“Comparing MongoDB and SQL Databases: Understanding Their Role in Data Analysis and Data Mining”](https://medium.com/@shubavarma/comparing-mongodb-and-sql-databases-understanding-their-role-in-data-analysis-and-data-mining-d916704dde5c)
 
+**Online Server zum Testen**
+
+- [Online SQL Editor](https://www.programiz.com/sql/online-compiler)
+- [Online SQL - Testen](https://pg-sql.com/)
+
 ### Aufgabe
 
 - [260223-database-sql](https://classroom.github.com/a/cF82Plsy)
