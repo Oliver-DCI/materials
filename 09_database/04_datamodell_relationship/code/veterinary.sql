@@ -45,4 +45,14 @@ INSERT INTO pet (name, breed, species, age, verified) VALUES
 -- ## 3. Tierarztpraxis erstellen
 -- ## 3.1 Datensätze einfügen
 
+-- Tabelle für Behandlungen (treatment)
+CREATE TABLE treatment (
+    treatment_id SERIAL PRIMARY KEY,        -- Konsistente Benennung (treatment_id statt id)
+    description VARCHAR(255) NOT NULL,      -- VARCHAR für schnellere Suche, NOT NULL ist gut
+    cost DECIMAL(10, 2) NOT NULL CHECK (cost >= 0), -- Kosten dürfen nicht negativ sein!
+    treatment_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP, -- Automatischer Zeitstempel
 
+    -- Fremdschlüssel-Verknüpfung
+    -- WICHTIG: Die Referenz muss auf 'pet_id' zeigen, da wir die Spalte so benannt haben
+    pet_id INTEGER NOT NULL REFERENCES pet(pet_id) ON DELETE CASCADE
+);

@@ -22,7 +22,7 @@ Nehmen wir das Beispiel **Besitzer** und **Hunde**:
 
 **Beispiele:**
 
-- **user → userProfil**, Ein Benutzer kann nur ein Profil haben
+- **user → userProfil**, Ein Benutzer kann nur ein Profil haben.
 
 ### 1.2 `One_to_Many`:`1:m`-Beziehung
 
@@ -30,7 +30,7 @@ Nehmen wir das Beispiel **Besitzer** und **Hunde**:
 
 **Beispiele:**
 
-- **customer → order**, Ein Kunde kann mehrere Bestellungen haben
+- **customer → order**, Ein Kunde kann mehrere Bestellungen haben.
 
 ### 1.3 `Many_to_Many`:`n:m` -Beziehung
 
@@ -39,11 +39,11 @@ Nehmen wir das Beispiel **Besitzer** und **Hunde**:
 Ein Benutzer kann in vielen **Teams** sein, und ein Team hat viele **Benutzer**.
 **Die 3 benötigten Tabellen:**
 
-1. `app_user`: Speichert die Person,
-1. `team`: Speichert die Teams (Marketing, Entwicklung, Design),
-1. `user_team`: Die zwichentabelle, die `user_id und. team_id`verbindet,
+- 1 `app_user`: Speichert die Person,
+- 1 `team`: Speichert die Teams (Marketing, Entwicklung, Design),
+- 1 `user_team`: Die zwichentabelle, die `user_id und. team_id`verbindet,
 
-- **team → user\*\***team → user\*\*, Ein Kunde kann mehrere Bestellungen haben
+- **team → user** **team → user**, Ein Kunde kann mehrere Bestellungen haben
 
 > [!TIP]
 > **Merksatz:** Der "Fremdschlüssel" steht immer auf der "`n-Seite`" (bei den vielen). Der Hund sagt: "Das hier ist die ID meines Herrchens!"
@@ -53,7 +53,10 @@ Ein Benutzer kann in vielen **Teams** sein, und ein Team hat viele **Benutzer**.
 ## 2. Datenbank-Schema (PostgreSQL) am Beispiel Tierarzpraxis 🐘
 
 Wir erstellen unsere Tabellen. Achte auf den Datentyp `SERIAL` (automatische ID-Vergabe) und `REFERENCES` (die Verknüpfung).
+
 **Beachte**, dass wir die Tabellen in einer bestimmten Reihenfolge erstellen müssen (zuerst owner, dann pet), damit die Verknüpfungen (**Foreign Keys**) funktionieren.
+
+- Das `FOREIGN KEY` ist ein Feld in einer Tabelle, das sich auf das Feld `PRIMARY KEY` in einer anderen Tabellen bezieht.
 
 ### 2.1 Die Basis: Besitzer & Tiere
 
@@ -67,16 +70,32 @@ CREATE TABLE owner (
 );
 
 -- 2. Tabelle für Haustiere (pet)
-CREATE TABLE pet (
+CREATE TABLE pet(
+    -- SERIAL erstellt automatisch eine fortlaufende Nummer (1, 2, 3...)
+    -- PRIMARY KEY stellt sicher, dass jede ID absolut einzigartig ist
     pet_id SERIAL PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
-    species VARCHAR(50) NOT NULL,      -- Pflichtfeld, damit kein "leeres" Tier existiert
-    breed VARCHAR(100) DEFAULT 'Mischling', -- Standardwert, falls Rasse unbekannt
-    age INTEGER CHECK (age >= 0),      -- Validierung: Kein negatives Alter erlaubt
-    owner_id INTEGER REFERENCES owner(owner_id) ON DELETE CASCADE -- Der Foreign Key (FK) zum Besitzer
-         -- Ein Haustier muss zwingend einem Besitzer gehören
+
+    -- NOT NULL bedeutet: Das Tier MUSS einen Namen haben (keine leeren Felder)
+    -- VARCHAR(50) begrenzt die Länge auf 50 Zeichen (Sicherheitsgurt)
+    name VARCHAR(50) NOT NULL,
 
 
+    -- Wir lassen breed (Rasse) optional, aber setzen ein Limit
+    breed VARCHAR(50) DEFAULT 'Unknown',
+
+    species VARCHAR(50) NOT NULL,
+
+    -- CHECK stellt sicher, dass keine unlogischen Daten (z.B. -5 Jahre)
+    -- in die Datenbank gelangen (Datenintegrität)
+
+    age INTEGER CHECK (age >= 0 AND age < 20),
+
+    -- DEFAULT false setzt den Wert automatisch auf "nicht verifiziert",
+    -- wenn beim Erstellen nichts anderes angegeben wird
+    verified BOOLEAN DEFAULT false,
+
+    -- Ein Zeitstempel hilft uns zu wissen, wann das Tier registriert wurde
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 --
 ```
@@ -105,14 +124,34 @@ CREATE TABLE treatment (
 
 ### 2.3 Datensätze einfügen (DML)
 
-Hier füge die Testdaten ein, die genau deine Anforderungen erfüllen (2 Besitzer, 3 Tiere, 5 Behandlungen).
+Hier füge die Testdaten ein, die genau deine Anforderungen erfüllen (Besitzer, Tiere, und Behandlungen).
+
 [Daten zum Test](./code/treatment.sql)
+
+```sql
+
+```
 
 ## 3. Daten abfragen mit `JOIN` 🔗
 
-[Hier ist die finale, optimierte Fassung für deine Verlinkung](./docs/join_queries.md)
+Die **JOIN-Klausel** wird verwendet, um Zeilen aus zwei oder mehr Tabellen basierend auf einer gemeinsamen Spalte zu kombinieren.
 
-### Spickzettel: Welchen JOIN wähle ich?
+---
+
+### 3.1 Wann benutzt man welchen JOIN?
+
+| Situation                              | Passender JOIN |
+| -------------------------------------- | -------------- |
+| Nur gültige Kombinationen anzeigen     | INNER JOIN     |
+| Alle Tiere sehen, auch ohne Behandlung | LEFT JOIN      |
+| Alle Behandlungen anzeigen             | RIGHT JOIN     |
+| Vollständige Übersicht                 | FULL JOIN      |
+
+---
+
+[Hier ist die finale, optimierte Fassung](./docs/join_queries.md)
+
+### 3.2 Spickzettel: Welchen JOIN wähle ich?
 
 | Dein Ziel                                                    | Passender JOIN |
 | ------------------------------------------------------------ | -------------- |
@@ -131,11 +170,24 @@ Stell dir vor, du klebst die Zeilen der Tabellen dort aneinander, wo die IDs üb
 
 ### 4.1 Praxis-Abfrage: Wer wurde wie behandelt?
 
-Wir möchten eine Liste mit dem Namen des Besitzers, dem Namen des Tieres und der erbrachten Leistung. Um diese Daten zusammenzuführen, geht die Datenbank Schritt für Schritt vor und nutzt die "ID-Anker" (Foreign Keys), die wir im Schema definiert haben.
+Wir möchten eine Liste mit dem **Namen des Besitzers**, **dem Namen des Tieres** und der **erbrachten Leistung**. Um diese Daten zusammenzuführen, geht die Datenbank Schritt für Schritt vor und nutzt die "ID-Anker" (Foreign Keys), die wir im Schema definiert haben.
 
 **Test-Abfrage**
 
 ```sql
+-- Globale Abfrage ohne Aliase
+SELECT *
+FROM owner
+JOIN pet  ON pet.owner_id = owner.owner_id
+JOIN treatment ON treatment.pet_id = pet.pet_id;
+
+-- Globale Abfrage
+SELECT *
+FROM owner o
+JOIN pet p ON p.owner_id = o.owner_id
+JOIN treatment t ON t.pet_id = p.pet_id;
+
+--
 SELECT
     o.name AS owner_name,
     p.name AS pet_name,
@@ -147,7 +199,7 @@ JOIN treatment t ON t.pet_id = p.pet_id;
 ```
 
 > [!IMPORTANT]
-> **Pro-Tipp:** Wir nutzen hier **Aliase** (`o`, `p`, `t`). Das spart Schreibarbeit und macht die Abfrage übersichtlicher, besonders wenn mehrere Tabellen die gleichen Spaltennamen (wie `name`) verwenden!
+> **Tipp:** Wir nutzen hier **Aliase** (`o`, `p`, `t`). Das spart Schreibarbeit und macht die Abfrage übersichtlicher, besonders wenn mehrere Tabellen die gleichen Spaltennamen (wie `name`) verwenden!
 
 ### 4.2 Funktionsweise der Kettenreaktion
 
@@ -214,8 +266,13 @@ Man könnte sich fragen: _"Warum schreiben wir den Namen des Besitzers nicht dir
 
 1. [SQL Relationships with PostgreSQL](https://medium.com/@tkachuk.m_ak17/sql-relationships-with-postgresql-26c9a75c29c9)
 
+- [Data Models](https://datamodels.databases.biz/)
+- [Relationships in SQL – Complete Guide With Examples](https://www.devart.com/dbforge/sql/studio/sql-relationships.html)
+- [NORMALFORMEN bei Datenbanken einfach erklärt (1. bis 3. Normalform)- video ](https://www.youtube.com/watch?v=caMVrHP-SIs)
+- [Beziehungen in relationalen Datenbanken (1:n, n:m, 1:1). Einfach erklärt.](https://www.youtube.com/watch?v=W4UkIK2BwS8)
+
 ---
 
 ### Aufgabe
 
-[260302_database_relationship_todo](database_relationship_todo)
+[260302-database-relationship_todo](database_relationship_todo)
