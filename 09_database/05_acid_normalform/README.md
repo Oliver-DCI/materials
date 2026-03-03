@@ -208,3 +208,5 @@ Hier siehst du, wie wir die normalisierten Daten wieder zusammenführen:
 - [Normalisierung (Datenbank)](<https://de.wikipedia.org/wiki/Normalisierung_(Datenbank)>)
 - [Was ist die Normalisierung (Normalformen)? - einfach erklärt!](https://www.youtube.com/watch?v=N0M0_xWjIIE)
 
+### Aufgabe
+- [260303-database-modell-normal](https://classroom.github.com/a/tyVo8m6s)
