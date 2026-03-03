@@ -3,7 +3,6 @@ import TodoList from "@/components/TodoList";
 import { Todo } from "@/lib/types";
 
 export default async function Home() {
-  //const todos: Todo[] = await sql`SELECT * FROM todo ORDER BY id DESC`;
   let todos: Todo[] = [{ id: 1, title: "hallo", done: false }];
   return (
     <div className="min-h-screen bg-slate-50 py-12 px-4">
