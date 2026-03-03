@@ -73,20 +73,30 @@ Das ist echtes Fullstack-Denken.
 
 ```
 src/
-  actions
-  app/
-    page.tsx
-  components/
-    TodoItem
-    TodoList
-  db/
-    client.ts
-    schema.ts
-  lib/
-    todo/
-      repository.ts
-    types.ts
-  .env.local
+│
+├── app/
+│   ├── layout.tsx
+│   ├── page.tsx
+│   └── globals.css
+│
+├── components/
+│   ├── TodoItem.tsx
+│   └── TodoList.tsx
+│
+├── actions/
+│   └── todo/
+│       └── actions.ts
+│
+├── lib/
+│   └── todo/
+│       ├── repository.ts
+│       └── types.ts
+│
+├── db/
+│   ├── client.ts
+│   └── schema.ts
+│
+├── .env.local
 ```
 
 Diese Trennung ist wichtig.
@@ -252,6 +262,11 @@ Kein Express
 [Nextjs.org](https://nextjs.org/docs/app/building-your-application/data-fetching/server-actions)
 
 ---
+
+### Referenz
+
+TypeScript
+[Typescript docs](https://www.typescriptlang.org/docs/)
 
 ### Aufgabe
 
