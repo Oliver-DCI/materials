@@ -64,8 +64,19 @@ WHERE p.species = 'dog';
  
 -- 10. Updates: Erhöhe das Alter von 'Shamte' um ein Jahr (weil sie Geburtstag hat).
 
-
+UPDATE pet SET age = age +1 WHERE name = 'Shamte';
 -- 11. Der "Triple Join" (Besitzer, Tier, Behandlung)
+SELECT owner.name AS owner,  pet.name As pet, treatment.description 
+FROM owner 
+JOIN pet  ON owner.owner_id = pet.owner_id;
+JOIN treatment  ON pet.pet_id = treatment.pet_id;
+
+/* 
+SELECT o.name, p.name, t.description 
+FROM owner o
+JOIN pet  p ON  o.owner_id = p.owner_id 
+JOIN treatment t ON p.pet_id = t.pet_id; 
+*/
 
 -- 12. Umsatz-Ranking pro Besitzer
 

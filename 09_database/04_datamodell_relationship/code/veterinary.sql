@@ -11,7 +11,7 @@ DROP TABLE owner;
 CREATE TABLE owner (
     owner_id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
-    email VARCHAR(100) NOT NULL UNIQUE
+    email VARCHAR(100) NOT NULL UNIQUEpet
 );
 -- Daten einfügen in die DB
 INSERT INTO owner (name, email) VALUES('Oli', 'oli@test.de'),('Stine', 'stine@test.de'),
