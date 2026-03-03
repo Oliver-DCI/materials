@@ -36,11 +36,17 @@ Mit echtem Datenbankverständnis.
 Am Ende dieses Tages sollt ihr:
 
 ✅ Verstehen, wie eine Web-App mit einer Datenbank spricht
+
 ✅ Eine PostgreSQL-Datenbank mit TypeScript verbinden
+
 ✅ Daten speichern (INSERT)
+
 ✅ Daten lesen (SELECT)
+
 ✅ Server Actions einsetzen
+
 ✅ Transaktionen verstehen (ACID-Grundidee)
+
 ✅ Eine saubere Projektstruktur erkennen
 
 ---
@@ -119,8 +125,8 @@ if (process.env.NODE_ENV !== "production") {
 
 📖 Mehr Infos:
 
-- PostgreSQL: [https://www.postgresql.org/docs/](https://www.postgresql.org/docs/)
-- npm postgres client: [https://www.npmjs.com/package/postgres](https://www.npmjs.com/package/postgres)
+- [PostgreSQL:](https://www.postgresql.org/docs/)
+- [npm postgres client:](https://www.npmjs.com/package/postgres)
 
 ---
 
@@ -155,8 +161,7 @@ Das ist die Grundlage jeder Business-Software.
 
 📖 SQL Basics:
 
-- [https://www.w3schools.com/sql/](https://www.w3schools.com/sql/)
-- [https://sqlbolt.com/](https://sqlbolt.com/)
+- [sqlbot](https://sqlbolt.com/)
 
 ---
 
@@ -195,7 +200,7 @@ ACID beschreibt Eigenschaften von Transaktionen:
 - **D**urability → Gespeichert heißt gespeichert
 
 📖 Mehr dazu:
-[https://www.postgresql.org/docs/current/tutorial-transactions.html](https://www.postgresql.org/docs/current/tutorial-transactions.html)
+[postgresql.org](https://www.postgresql.org/docs/current/tutorial-transactions.html)
 
 ---
 
@@ -244,7 +249,7 @@ Kein JSON
 Kein Express
 
 📖 Offizielle Doku:
-[https://nextjs.org/docs/app/building-your-application/data-fetching/server-actions](https://nextjs.org/docs/app/building-your-application/data-fetching/server-actions)
+[Nextjs.org](https://nextjs.org/docs/app/building-your-application/data-fetching/server-actions)
 
 ---
 
