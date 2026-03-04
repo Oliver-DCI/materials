@@ -9,14 +9,16 @@ Was passiert technisch zwischen einem Button-Klick im Browser und einem gespeich
 Heute bauen wir Schritt für Schritt eine echte Fullstack-Todo-App.
 Dabei verbinden wir **TypeScript** mit einer **PostgreSQL-Datenbank** – direkt über Server Actions in Next.js.
 
-Unser Fokus liegt nicht auf Magie oder versteckten Tools, sondern auf dem Verständnis:
+---
+
+**Unser Fokus liegt nicht auf Magie oder versteckten Tools, sondern auf dem Verständnis:**
 
 - Wie entsteht eine Datenbankverbindung?
 - Wie funktionieren SQL-Befehle im echten Projekt?
 - Was passiert im Hintergrund bei einem INSERT oder SELECT?
 - Warum sind Transaktionen wichtig?
 
-## was lernen wir heute?
+## Was lernen wir heute?
 
 Heute bauen wir eine moderne Fullstack-Anwendung mit:
 
