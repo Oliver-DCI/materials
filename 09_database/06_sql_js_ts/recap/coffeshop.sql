@@ -1,9 +1,12 @@
+-- Zuesrt löschen wir die Tabellen, falls es existiert.
 DROP TABLE IF EXISTS customer_orders_items;
 DROP TABLE IF EXISTS customer_orders;
 DROP TABLE IF EXISTS product;
 DROP TABLE IF EXISTS customer;
 
 
+--=============================
+-- Tabelle für Kunden
 CREATE TABLE customer (
    customer_id SERIAL PRIMARY KEY,
    customer_name VARCHAR(100) NOT NULL
@@ -12,6 +15,8 @@ CREATE TABLE customer (
 
 --=============================
 -- Table products
+--=============================
+
 CREATE TABLE product (
    product_id SERIAL PRIMARY KEY,
    product_name VARCHAR(100) NOT NULL,
@@ -22,13 +27,21 @@ CREATE TABLE product (
    
 );
 
+--=============================
+-- Tabelle Bestellung von einem Kunden
 --  Jede Bestellung bekommt hier einen "Stempel" mit Zeit und Kunde.
+--=============================
 CREATE TABLE customer_orders (
    customer_order_id SERIAL PRIMARY KEY,
    customer_id INTEGER REFERENCES customer(customer_id),
    -- Ein Zeitstempel hilft uns zu wissen, wann das Tier registriert wurde
     created_at DATE DEFAULT NOW()
 );
+
+--=============================
+-- JOIN Tabelle, ohne eigene ID
+-- Bei größeren Projekten kann man PRIMARY KEY(customer_order_item, product_id)
+--=============================
 
 CREATE TABLE customer_orders_items (
    customer_order_id INTEGER REFERENCES customer_orders(customer_order_id) ON DELETE CASCADE,
