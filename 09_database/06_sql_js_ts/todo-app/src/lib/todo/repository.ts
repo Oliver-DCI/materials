@@ -9,14 +9,18 @@ Hier kommt  alle SQL-Logik für die App
 - Kein Next.js.
 */
 // Get allTodos...
-/* export async function getTodos(): Promise<Todo[]> {
-  return sql<Todo[]>`
+export async function getTodos(): Promise<Todo[]> {
+  /* return sql<Todo[]>`
+     SELECT * FROM todo ORDER BY id DESC`; */
+  // Davids Solver
+  const result = sql<Todo[]>`
      SELECT * FROM todo ORDER BY id DESC`;
-} */
+  return result;
+}
 
 export async function createTodoDB(title: string) {
   await initDB(); //
-  
+
   await sql.begin(async (tx: any) => {
     await tx`
       INSERT INTO todo (title)

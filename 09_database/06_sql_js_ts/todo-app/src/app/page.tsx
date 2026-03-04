@@ -1,8 +1,7 @@
 //import { sql } from "@/db/client";
 import { createTodo } from "@/actions/todo/actions";
 import TodoList from "@/components/TodoList";
-//import { getTodos } from "@/lib/todo/repository";
-import { Todo } from "@/lib/types";
+import { getTodos } from "@/lib/todo/repository";
 
 export default async function Home() {
   let todos: Todo[] = [{ id: 1, title: "hallo", done: false }];
