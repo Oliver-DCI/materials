@@ -4,9 +4,9 @@ import TodoList from "@/components/TodoList";
 import { getTodos } from "@/lib/todo/repository";
 
 export default async function Home() {
-  let todos: Todo[] = [{ id: 1, title: "hallo", done: false }];
+  //let todos: Todo[] = [{ id: 1, title: "hallo", done: false }];
   //cosnt todos = getTodos....
-  //const todos = await getTodos();
+  const todos = await getTodos();
 
   return (
     <div className="min-h-screen bg-slate-50 py-12 px-4">
