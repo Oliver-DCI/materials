@@ -1,8 +1,8 @@
 // Das ist der Next.js-Standard für DB-Connections.
 import postgres from "postgres";
-const url = process.env.DATABASE_URL;
+//const url = process.env.DATABASE_URL;
 
-console.log("######", url);
+//console.log("######", url);
 
 const globalForDb = globalThis as unknown as {
   sql: ReturnType<typeof postgres> | undefined;

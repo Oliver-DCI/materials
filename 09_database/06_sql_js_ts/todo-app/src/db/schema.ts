@@ -2,7 +2,7 @@ import { sql } from "./client";
 
 // Das ist unsere Todo-Tabelle
 // mit den Spalten: id title, done, created_at
-export async function initDB() {
+export async function createTable() {
   await sql`
     CREATE TABLE IF NOT EXISTS todo (
       id SERIAL PRIMARY KEY,

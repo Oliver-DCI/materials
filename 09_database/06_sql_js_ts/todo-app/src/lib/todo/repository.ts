@@ -1,6 +1,6 @@
 import { sql } from "@/db/client";
 import { Todo } from "../types";
-import { initDB } from "@/db/schema";
+import { createTable } from "@/db/schema";
 /*
 --================================================ 
 Hier kommt  alle SQL-Logik für die App
@@ -19,7 +19,7 @@ export async function getTodos(): Promise<Todo[]> {
 }
 
 export async function createTodoDB(title: string) {
-  await initDB(); //
+  //await createTable(); //
 
   await sql.begin(async (tx: any) => {
     await tx`
