@@ -91,7 +91,7 @@ Normalisierung bedeutet, eine Datenbank so zu strukturieren, dass **Redundanzen*
 1. **1. Normalform (1NF): Atomarität** ⚛️
 
 - Jedes Feld enthält nur **einen** Wert (z. B. nicht "Hund, Beagle" in einer Zelle, sondern getrennt).
-**Wrong Tabelle** 
+  **Wrong Tabelle**
 
   | owner_id | pet_name    | spezies | owner_name | email           |
   | -------- | ----------- | ------- | ---------- | --------------- |
@@ -159,6 +159,10 @@ Hier siehst du, wie wir die Daten effizient aufteilen. Ein Besitzer kann **viele
 
 ---
 
+[Mehr dazu hier](./docs/normalform.md)
+
+---
+
 ### 💡 10 Beispiele für die Abfrage (Queries)
 
 Hier siehst du, wie wir die normalisierten Daten wieder zusammenführen:
@@ -209,4 +213,5 @@ Hier siehst du, wie wir die normalisierten Daten wieder zusammenführen:
 - [Was ist die Normalisierung (Normalformen)? - einfach erklärt!](https://www.youtube.com/watch?v=N0M0_xWjIIE)
 
 ### Aufgabe
+
 - [260303-database-modell-normal](https://classroom.github.com/a/tyVo8m6s)

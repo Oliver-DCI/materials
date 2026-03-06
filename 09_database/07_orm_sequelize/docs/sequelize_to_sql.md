@@ -63,3 +63,12 @@ Um das Thema abzurunden, solltest du diese Links hinzufügen:
 - [Model Configuration Reference](https://www.google.com/search?q=https://sequelize.org/docs/v6/core-concepts/model-basics/%23configuration) – Alle Optionen für `Model.init()`.
 
 ---
+
+
+---
+
+<div align="center">
+  <a href="../README.md">⬅️ Go home 🏠</a>
+</div>
+
+---

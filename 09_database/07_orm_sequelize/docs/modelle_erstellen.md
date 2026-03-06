@@ -85,3 +85,11 @@ Student.init(
 ### Referenz
 
 1. [Sequelize Dokumentation: Model Basics](https://sequelize.org/docs/v6/core-concepts/model-basics/)
+
+---
+
+<div align="center">
+  <a href="../README.md">⬅️ Go home 🏠</a>
+</div>
+
+---

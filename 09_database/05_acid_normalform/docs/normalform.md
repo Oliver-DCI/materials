@@ -1,41 +1,45 @@
-Die ersten 3 normaliesierungs Regeln:
+## Die ersten 3 Normalisierungsregeln (NF)
 
-1. Normalform (1NF): "Atomarität & Keine Listen"
-   Regel: Jedes Feld darf nur einen einzigen Wert enthalten (atomar sein), und es darf keine Wiederholungsgruppen (Listen) geben.
+### 1. Normalform (1NF): "Atomarität & Eindeutigkeit"
 
-Problem: In einer Spalte "Hobbys" steht Fußball, Lesen, Kochen.
+**Regel:** Jedes Attribut (Feld) muss **atomar** sein (nur ein Wert pro Zelle) und die Tabelle muss **frei von Wiederholungsgruppen** sein. Zudem ist ein eindeutiger Primärschlüssel zwingend erforderlich.
 
-Lösung: Jeder Wert bekommt eine eigene Zeile oder wird in eine eigene Tabelle ausgelagert. Außerdem braucht jede Tabelle einen Primärschlüssel.
+- **Problem:** In der Spalte `Hobbys` stehen mehrere Werte: "Fußball, Lesen, Kochen".
+- **Lösung:** Die Werte werden aufgeteilt. Entweder erhält jeder Wert eine eigene Zeile (wobei der Primärschlüssel dann aus der Kombination von Person und Hobby besteht) oder – sauberer – die Hobbys werden in eine eigene Tabelle ausgelagert.
 
-2. Normalform (2NF): "Vollständige Abhängigkeit"
-   Voraussetzung: Die Tabelle ist bereits in der 1NF.
-   Regel: Jedes Nicht-Primärschlüssel-Feld muss vom gesamten Primärschlüssel abhängen, nicht nur von einem Teil davon.
+### 2. Normalform (2NF): "Vollständige funktionale Abhängigkeit"
 
-Problem: Du hast einen zusammengesetzten Primärschlüssel aus RechnungsNr und ArtikelID. Wenn in dieser Tabelle auch der Kundenname steht, ist das falsch, denn der Name hängt nur von der RechnungsNr ab, nicht vom speziellen Artikel.
+**Voraussetzung:** Die Tabelle befindet sich bereits in der **1NF**.
+**Regel:** Jedes Nicht-Schlüssel-Attribut muss vom **vollständigen** Primärschlüssel abhängen. Das ist nur relevant, wenn der Primärschlüssel aus mehreren Spalten besteht (zusammengesetzter Schlüssel).
 
-Lösung: Erstelle separate Tabellen. Eine für die Rechnung (mit Kundendaten) und eine für die Rechnungs-Positionen (welcher Artikel ist in welcher Rechnung).
+- **Problem:** Ein zusammengesetzter Schlüssel aus `RechnungsNr` und `ArtikelID`. Wenn in dieser Tabelle der `Kundenname` steht, ist das ein Fehler: Der Name gehört zur Rechnung, egal welcher Artikel darauf steht. Er hängt also nur von einem _Teil_ des Schlüssels ab.
+- **Lösung:** Aufsplittung in zwei Tabellen:
 
-3. Normalform (3NF): "Keine Umwege (Transitivität)"
-   Voraussetzung: Die Tabelle ist bereits in der 2NF.
-   Regel: Felder, die keine Primärschlüssel sind, dürfen nicht von anderen Feldern abhängen, die ebenfalls keine Primärschlüssel sind. (Keine "Abhängigkeit über Bande").
+1. **Rechnung:** `RechnungsNr` (PK), `Kundenname`.
+2. **Rechnungspositionen:** `RechnungsNr` (FK), `ArtikelID` (FK), `Menge`.
 
-Problem: In einer Tabelle Mitarbeiter hast du die Spalten MitarbeiterID, Name und PLZ sowie Stadt.
+### 3. Normalform (3NF): "Keine transitiven Abhängigkeiten"
 
-Die Stadt hängt direkt von der PLZ ab.
+**Voraussetzung:** Die Tabelle befindet sich bereits in der **2NF**.
+**Regel:** Es dürfen keine Abhängigkeiten zwischen Nicht-Schlüssel-Attributen bestehen. Ein Feld darf nicht über einen "Umweg" (transitiv) vom Primärschlüssel abhängen.
 
-Die PLZ hängt von der MitarbeiterID ab.
+- **Problem:** In der Tabelle `Mitarbeiter` gibt es `MitarbeiterID` (PK), `Name`, `PLZ` und `Stadt`.
+- Die `Stadt` hängt direkt von der `PLZ` ab.
+- Die `PLZ` hängt von der `MitarbeiterID` ab.
+- **Resultat:** Die `Stadt` hängt "über Bande" von der `MitarbeiterID` ab.
 
-Damit hängt die Stadt indirekt (transitiv) von der MitarbeiterID ab.
+- **Lösung:** Die `Stadt` wird in eine separate Tabelle `Orte` (`PLZ`, `Stadt`) ausgelagert. In der Mitarbeiter-Tabelle bleibt nur die `PLZ` als Fremdschlüssel.
 
-Lösung: Die Stadt fliegt raus und kommt in eine eigene PLZ-Tabelle. In der Mitarbeiter-Tabelle bleibt nur die PLZ als Fremdschlüssel stehen.
+---
 
-Zusammenfassung als Merksatz
-In der Datenbank-Welt gibt es einen berühmten Spruch, um sich die 3NF zu merken (eine Anlehnung an den US-Gerichtseid):
+### Der Merksatz (The "Codd" Oath)
 
-"The fields must provide the truth, the whole truth (2NF), and nothing but the truth (3NF), so help me Codd (der Erfinder der Normalisierung)."
+Der von dir zitierte Spruch ist der Goldstandard unter Datenbank-Entwicklern. Er stammt ursprünglich von William Kent und ehrt Edgar F. Codd:
 
-Was bedeutet das?
+> "Every non-key attribute must provide information about **the key** (1NF), **the whole key** (2NF), and **nothing but the key** (3NF), so help me Codd."
 
-The whole truth: Alles muss vom ganzen Schlüssel abhängen (2NF).
+- **The Key:** Jedes Feld braucht einen Bezug zum Schlüssel (1NF).
+- **The Whole Key:** Es darf nicht nur von einem Teil des Schlüssels abhängen (2NF).
+- **Nothing But the Key:** Es darf keine Abhängigkeiten untereinander geben, die nichts mit dem Schlüssel zu tun haben (3NF).
 
-Nothing but the truth: Es dürfen keine Infos drin sein, die eigentlich zu einem anderen Feld gehören (3NF).
+---

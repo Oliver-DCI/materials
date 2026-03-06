@@ -58,3 +58,12 @@ Hier kannst du auch in der  `Package.json`-Datei deienr Script erstellen
 ### Referenz
 
 - [Sequelize Getting Started](https://sequelize.org/docs/v6/getting-started/)
+
+
+---
+
+<div align="center">
+  <a href="../README.md">⬅️ Go home 🏠</a>
+</div>
+
+---
