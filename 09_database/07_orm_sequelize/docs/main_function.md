@@ -1,4 +1,5 @@
 ## Server starten
+
 ### 1. Den Server starten & Tabellen synchronisieren (`src/index.ts`)
 
 In der `index.ts` führen wir alles zusammen. Hier testen wir die Verbindung und lassen Sequelize die Tabellen automatisch in der Datenbank anlegen.
@@ -43,10 +44,16 @@ Um dein Projekt zu starten, führe einfach diesen Befehl aus:
 bun run src/index.ts
 
 ```
-Hier kannst du auch in der  `Package.json`-Datei deienr Script erstellen
+
+Hier kannst du auch in der `Package.json`-Datei deiner eigenen Skript erstellen
+
 ```json
-"dev": "bun -watch src/index.ts"
+"scripts": {
+    "dev": "bun --watch src/index.ts",
+    "start": "bun run src/index.ts"
+  },
 ```
+
 ---
 
 ### Hinweise`sync()`
@@ -58,7 +65,6 @@ Hier kannst du auch in der  `Package.json`-Datei deienr Script erstellen
 ### Referenz
 
 - [Sequelize Getting Started](https://sequelize.org/docs/v6/getting-started/)
-
 
 ---
 
