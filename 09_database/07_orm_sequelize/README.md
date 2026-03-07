@@ -162,6 +162,8 @@ Durch diese Abstraktion entfallen manuelle, fehleranfällige SQL-Abfragen im App
 2. [von Sequelize Code zu SQL](./docs/sequelize_to_sql.md)
 3. [Modelle erstellen](./docs/modelle_erstellen.md)
 4. [Main-Funktion implementieren](./docs/main_function.md)
+5. [CRUD - Operatione](./docs/crud.md)
+6. [Modellabfrage - Suchfunktionen](./docs/search_function.md)
 
 ### Zusammenfassung
 
@@ -193,4 +195,3 @@ Ein ORM:
 - [Sequelize & Typescript](https://sequelize.org/docs/v6/other-topics/typescript/)
 - [Model Querying - Basics](https://sequelize.org/docs/v6/core-concepts/model-querying-basics/)
 - [Simple UPDATE/DELETE queries](https://sequelize.org/docs/v6/core-concepts/model-querying-basics/#simple-update-queries)
-
