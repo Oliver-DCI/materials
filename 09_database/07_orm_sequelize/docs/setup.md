@@ -80,12 +80,11 @@ export const sequelize = new Sequelize(dbUrl, {
 });
 ```
 
----
+
 
 ---
 
 <div align="center">
   <a href="../README.md">⬅️ Go home 🏠</a>
 </div>
-
 ---

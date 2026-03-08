@@ -87,3 +87,10 @@ Manchmal brauchst du keine Instanzen, sondern nur eine Zahl:
 - **`sum()`**: `await Student.sum('grade', { where: {...} })`
 
 ---
+
+---
+
+<div align="center">
+  <a href="../README.md">⬅️ Go home 🏠</a>
+</div>
+---

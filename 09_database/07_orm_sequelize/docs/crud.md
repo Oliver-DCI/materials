@@ -177,3 +177,10 @@ const topStudents = await Student.findAll({
 ### Referenz
 
 - [Modellabfragen – Grundlagen](https://sequelize.org/docs/v6/core-concepts/model-querying-basics/)
+
+---
+
+<div align="center">
+  <a href="../README.md">⬅️ Go home 🏠</a>
+</div>
+---
