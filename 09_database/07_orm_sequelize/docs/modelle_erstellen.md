@@ -1,5 +1,7 @@
 ## 1. Grundlagen des Modells
 
+![alt text](../assest/Ebene.png)
+
 ### 1.1 Die Klasse `Student` erstellen
 
 Ein Modell ist das Herzstück von Sequelize. Es ist eine **Abstraktion**, die eine Tabelle in deiner Datenbank repräsentiert. In Sequelize ist ein Modell eine Klasse, die von der Basis-Klasse `Model` erbt.

@@ -1,5 +1,7 @@
 # SQL - Modul : Object Relational Mapping (ORM) mit Sequelize
 
+![alt text](./assest/sequelize_nodejs.png)
+
 ### Lernziele
 
 - **Einführung:** was ist ein ORM?
