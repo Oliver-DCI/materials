@@ -135,8 +135,8 @@ const newStudent = await Student.create({
 Erzeugt Sequelize im Hintergrund automatisch den passenden SQL-Befehl:
 
 ```sql
-INSERT INTO students (name, subject, created_at, updated_at)
-VALUES ('Jutta', 'JavaScript', NOW(), NOW());
+INSERT INTO students (name, subject)
+VALUES ('Jutta', 'JavaScript');
 
 ```
 
