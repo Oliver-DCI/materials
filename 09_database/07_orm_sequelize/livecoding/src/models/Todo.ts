@@ -7,7 +7,7 @@ class Todo extends Model {
   declare title: string;
   declare done: boolean;
 }
-// ## 2. Schema
+// ## 2. Schema bzw. Model
 Todo.init(
   {
     id: {
@@ -16,10 +16,12 @@ Todo.init(
       primaryKey: true,
     },
     title: {
-      type: DataTypes.STRING,
+      type: DataTypes.STRING(255),
       allowNull: false, // es Soll nicht leer sein;
       validate: {
-        len: [3, 20], // Min: 3 Zeichen und Max: 20 Zeichen
+        //len: [3, 20], // Min: 3 Zeichen und Max: 20 Zeichen
+        notEmpty: { msg: "Dein Title soll mindesten 3 Zeichen haben" },
+        notNull: { msg: "Dein Title darf leer sein" },
       },
     },
     done: {
@@ -31,7 +33,8 @@ Todo.init(
     sequelize,
     tableName: "todos",
     modelName: "Todo",
-    underscored: true,
+    underscored: true, //
+    //created_at: true,
   },
 );
 

@@ -46,7 +46,7 @@ project/
 Bevor wir den Code starten, muss die Datenbank in PostgreSQL existieren. Erstelle sie über dein Terminal oder ein Tool wie DBeaver/pgAdmin:
 
 ```sql
-CREATE DATABASE sequelize_todo;
+CREATE DATABASE todo_lesson;
 
 ```
 
@@ -54,7 +54,7 @@ Erstelle danach eine `.env` Datei im Hauptverzeichnis:
 
 ```bash
 # Aufbau: postgres://BENUTZERNAME:PASSWORT@localhost:PORT/DATENBANKNAME
-DATABASE_URL="postgres://dein_user:dein_passwort@localhost:5432/sequelize_todo"
+DATABASE_URL="postgres://dein_user:dein_passwort@localhost:5432/todo_lesson"
 
 ```
 
@@ -79,8 +79,6 @@ export const sequelize = new Sequelize(dbUrl, {
   logging: false, // Setze auf 'console.log', um die SQL-Befehle im Terminal zu sehen
 });
 ```
-
-
 
 ---
 
