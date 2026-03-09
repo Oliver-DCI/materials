@@ -197,3 +197,7 @@ Ein ORM:
 - [Sequelize & Typescript](https://sequelize.org/docs/v6/other-topics/typescript/)
 - [Model Querying - Basics](https://sequelize.org/docs/v6/core-concepts/model-querying-basics/)
 - [Simple UPDATE/DELETE queries](https://sequelize.org/docs/v6/core-concepts/model-querying-basics/#simple-update-queries)
+
+### Aufgabe
+
+[260309-database_schema_coffeshop](https://classroom.github.com/a/xK2zjKcN)
