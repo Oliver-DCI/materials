@@ -88,10 +88,10 @@ Es stellt eine Schicht bereit, die datenbankagnostisch ist. Das bedeutet: Du sch
 
 ```sql
 
-SELECT  FROM users;
+SELECT * FROM users;
 ```
 
-**nutz due ienfach Methoden:**
+**nutz du einfach Methoden:**
 
 ```ts
 const allUsers = await User.findAll();
