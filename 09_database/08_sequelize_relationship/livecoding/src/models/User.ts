@@ -43,6 +43,8 @@ User.init(
     tableName: "users",
     modelName: "User",
     underscored: true,
+    createdAt: "created_at",
+    updatedAt: "updated_at",
   },
 );
 // ## 3. Objekt exportieren

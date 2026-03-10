@@ -76,13 +76,20 @@ try {
   });
 
   //console.log(getUserTodos?.toJSON());
-
-  console.log(
-    `\n ----- Todos von ${getUserTodos?.username}---- ${getUserTodos?.email}`,
-  );
-  getUserTodos?.todos?.forEach((t) => {
-    console.log(t.title);
+  // Hole User mit der ID 1 UND packe direkt alle seine Todos dazu
+  const userWithTodos = await User.findByPk(2, {
+    include: [{ model: Todo, as: "todos" }],
   });
+
+  console.log(`\n ----- Todos von ${getUserTodos?.username} -----`);
+
+  const showList = getUserTodos?.todos?.map((t) => ({
+    ID: t.id,
+    Aufgabe: t.title,
+    Status: t.done ? "✅" : "⏳",
+  }));
+
+  console.table(showList);
 } catch (error: any) {
   console.log("fehler", error);
 } finally {
