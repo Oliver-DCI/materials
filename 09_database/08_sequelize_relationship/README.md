@@ -1,4 +1,4 @@
-# 🔗 Sequelize Modellbeziehungen: am Beispeil Todo
+# 🔗 Sequelize Modellbeziehungen: am Beispiel Todo
 
 ## Das Herzstück relationaler Daten
 
