@@ -65,6 +65,7 @@ try {
   await Todo.create({
     title: "Rechnung bezahlen!",
     user_id: user.id,
+    done: true,
   });
 
   //===========================
