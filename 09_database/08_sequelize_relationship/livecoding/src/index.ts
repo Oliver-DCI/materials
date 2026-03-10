@@ -23,19 +23,6 @@ try {
   // ## Objekt erstellen
   //======================================
 
-  // ## create single todo
-  // INSERT INTO todos (title, done) VALUES ('Sequelize lernen');
-  const todo1 = await Todo.create({ title: "sequelize lernen" });
-  console.log("todo:", todo1.toJSON());
-  const todo2 = await Todo.create({ title: "David treffen um 15:00 Uhr" });
-  console.log("todo:", todo2.toJSON());
-
-  // ## todos anzeigen lassen
-  const allTodos = await Todo.findAll();
-  allTodos.forEach((t) => {
-    console.log(t.id, "--", t.title);
-  });
-
   // ## create single User
   // INSERT INTO users (username, email) VALUES ('Julian','julian@test.de');
   const user1 = await User.create({
@@ -62,6 +49,13 @@ try {
   allUsers.forEach((u) => {
     console.log(` ID: ${u.id} Name: ${u.username} - Email: ${u.email}`);
   });
+  //##### User => Todo
+  const test1 = await Todo.create({
+    title: "test DB",
+    user_id: user1.id,
+  });
+
+  console.log(test1.toJSON());
 } catch (error: any) {
   console.log("fehler", error);
 } finally {

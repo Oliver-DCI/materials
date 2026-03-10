@@ -1,11 +1,14 @@
 import { sequelize } from "../db/sequelize";
-import { DataTypes, Model } from "sequelize";
+import { DataTypes, Model, type NonAttribute } from "sequelize";
+import type Todo from "./Todo";
 
 // ## 1. Objekt festlegen
 class User extends Model {
   declare id: number;
   declare username: string;
   declare email: string;
+  // declare userId: ....
+  declare todos?: NonAttribute<Todo[]>;
 }
 
 // ## 2. Objkt initilaisieren

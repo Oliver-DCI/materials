@@ -1,6 +1,6 @@
 //## 1. Class implemenetieren
 import { sequelize } from "../db/sequelize";
-import { DataTypes, Model } from "sequelize";
+import { DataTypes, Model, type NonAttribute } from "sequelize";
 
 class Todo extends Model {
   declare id: number;
