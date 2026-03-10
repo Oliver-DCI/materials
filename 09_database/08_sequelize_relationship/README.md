@@ -139,3 +139,7 @@ console.log(userWithTodos.todos); // Ein Array aller zugehörigen Todos!
 
 - [Associations](https://sequelize.org/docs/v6/core-concepts/assocs/)
 - [Sequelize Associations](https://medium.com/@vinayak-singh/sequelize-associations-c8a87706ce1d)
+
+### Aufgabe
+
+-[260310-database_schema-relationship](https://classroom.github.com/a/NqD9GYe8)

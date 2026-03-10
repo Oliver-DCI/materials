@@ -2,9 +2,9 @@
 
 import { where } from "sequelize";
 import { sequelize } from "./db/sequelize";
-import Todo from "./models/Todo";
-import User from "./models/User";
-
+//import Todo from "./models/Todo"; !!!!!
+//import User from "./models/User"; !!!!
+import { Todo, User } from "./models/index";
 // ## testen
 async function main() {}
 try {
@@ -25,11 +25,11 @@ try {
 
   // ## create single User
   // INSERT INTO users (username, email) VALUES ('Julian','julian@test.de');
-  const user1 = await User.create({
+  const user = await User.create({
     username: "Julian",
     email: "julian@test.de",
   });
-  console.log("\nuser:", user1.toJSON());
+  console.log("\nuser:", user.toJSON());
 
   // ### create many users wit bulkCreate
   await User.bulkCreate([
@@ -46,16 +46,43 @@ try {
   // SELECT * FROM users;
   const allUsers = await User.findAll();
 
-  allUsers.forEach((u) => {
-    console.log(` ID: ${u.id} Name: ${u.username} - Email: ${u.email}`);
-  });
+  /* allUsers.forEach((u) => {
+      console.log(` ID: ${u.id} Name: ${u.username} - Email: ${u.email}`);
+   }); */
   //##### User => Todo
   const test1 = await Todo.create({
-    title: "test DB",
-    user_id: user1.id,
+    title: "Sequelize Lernen",
+    user_id: user.id,
+  });
+  console.log("######", test1.toJSON());
+
+  // ### Neue Todos erstellen
+  await Todo.create({
+    title: "Kochen Suppe",
+    user_id: user.id,
   });
 
-  console.log(test1.toJSON());
+  await Todo.create({
+    title: "Rechnung bezahlen!",
+    user_id: user.id,
+  });
+
+  //===========================
+  // Todos von einem User ausgeben lassen
+  //====================================
+  const getUserTodos = await User.findOne({
+    where: { id: user.id }, // (filter):  wir scuhen hier nach der Id?
+    include: [{ model: Todo, as: "todos" }], // wonach und wo suchen wir?
+  });
+
+  //console.log(getUserTodos?.toJSON());
+
+  console.log(
+    `\n ----- Todos von ${getUserTodos?.username}---- ${getUserTodos?.email}`,
+  );
+  getUserTodos?.todos?.forEach((t) => {
+    console.log(t.title);
+  });
 } catch (error: any) {
   console.log("fehler", error);
 } finally {
