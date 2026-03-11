@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "seed": "bun run src/scripts/seedDatabase.ts"
+    "seed": "bun run src/scripts/seedDatabase.ts",
+    "seed2": "bun run src/scripts/seed.ts"
+
   },
   "dependencies": {
     "lucide-react": "^0.577.0",
