@@ -57,7 +57,7 @@ bun add sequelize pg pg-hstore lucide-react
 ```bash
 bun add -d @types/pg
 ```
-4. Schritt
-```bash
-bun add -d @types/pg
+4. Schritt in `package.json`
+```json
+ "seed": "bun run src/scripts/seedDabase"
 ```
