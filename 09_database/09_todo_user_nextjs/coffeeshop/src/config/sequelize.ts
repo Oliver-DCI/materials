@@ -1,5 +1,4 @@
 import { Sequelize } from "sequelize";
-//import * as pg from "../../../node_modules/@types/pg";
 import pg from "pg";
 
 const dbName = process.env.DB_NAME as string;
@@ -29,10 +28,5 @@ const sequelize =
 
 if (process.env.NODE_ENV !== "production")
   globalForSequelize.sequelize = sequelize;
-
-// WICHTIG: KEINE User/Todo Importe oben!
-// Erst wenn sequelize exportiert ist, laden wir die Models/Beziehungen.
-//import "../../models/index";
-//import "../models/index";
 
 export default sequelize;
