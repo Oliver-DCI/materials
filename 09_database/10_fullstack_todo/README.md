@@ -118,4 +118,4 @@ Definiert die "Form" deiner Daten in der Datenbank.
 - Schaut euch die **`models/index.ts`** genau an – dort wird bestimmt, wie Daten miteinander "verwandt" sind.
 - Die **`middleware.ts`** (falls vorhanden) ist der Türsteher: Sie lässt niemanden ohne gültiges Cookie von Next-Auth auf die `/admin` Seiten.
 
-**Viel Sapß beim Code**
+**Viel Spaß beim Code**
