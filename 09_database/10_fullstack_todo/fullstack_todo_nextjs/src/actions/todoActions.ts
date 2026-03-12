@@ -48,7 +48,7 @@ export async function createTodo(formData: FormData) {
       return { error: "Der Titel muss mindestens 3 Zeichen lang sein." };
     }
 
-    console.log("Erstelle Todo für User-ID:", userId);
+    //console.log("Erstelle Todo für User-ID:", userId);
 
     // ### 6. In DB speichern
     const newTodo = await Todo.create({

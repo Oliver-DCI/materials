@@ -1,9 +1,7 @@
-//import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { auth } from "@/app/api/auth/[...nextauth]/route";
 import { User } from "@/models";
-//import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
-import { Users, Mail, Calendar, UserCircle, Hash } from "lucide-react";
+import { Users, Mail, Shield, Calendar, UserCircle, Hash } from "lucide-react";
 
 export default async function UsersPage() {
   const session = await auth();
@@ -12,10 +10,17 @@ export default async function UsersPage() {
     redirect("/");
   }
 
-  const rawUsers = await User.findAll({
+  // ### 1. Abfrage der Datenbank
+  // Wir holen alle User-Datensätze und sortieren sie nach dem Erstellungsdatum (Neueste zuerst).
+  // 'rawUsers' enthält hier noch "Model-Instanzen" – das sind komplexe Objekte mit
+  // vielen Sequelize-internen Funktionen (wie .save(), .update(), etc.).
+  const rawUsers: User[] = await User.findAll({
     order: [["createdAt", "DESC"]],
   });
 
+  // ### 2. Umwandlung in reine JavaScript-Objekte (Plain Objects)
+  // .get({ plain: true }) entfernt den gesamten Sequelize-Overhead (Metadaten, SQL-Funktionen).
+  // Zurück bleibt ein sauberes JSON-ähnliches Objekt, das nur noch die reinen Tabellendaten enthält.
   const users = rawUsers.map((u) => u.get({ plain: true }));
 
   return (

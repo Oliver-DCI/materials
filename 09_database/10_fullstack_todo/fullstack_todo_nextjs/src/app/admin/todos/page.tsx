@@ -1,6 +1,3 @@
-//import { authOptions } from "@/app/api/auth/[...nextauth]/route";
-//import { getServerSession } from "next-auth";
-//import {auth} from "@/app/api/auth/[...nextauth]/route"
 import { auth } from "@/app/api/auth/[...nextauth]/route";
 import { redirect } from "next/navigation";
 import { getAllTodosForAdmin } from "@/services/adminTodo";
@@ -17,7 +14,8 @@ export default async function TodosPage() {
 
   const todos = await getAllTodosForAdmin();
 
-  // ✅ RICHTIGE BERECHNUNG
+  // ## Dieses Objekt brauchen wir für das Adsmin-Dashboard
+  // ## RICHTIGE BERECHNUNG
   const stats = {
     gesamt: todos.length,
     erledigt: todos.filter((t) => t.completed).length,

@@ -43,14 +43,16 @@ User.init(
     username: {
       type: DataTypes.STRING,
       allowNull: false, // Nicht leer
-      //validate: { len: [3, 10] },
 
       validate: {
         notNull: {
           msg: "Please enter your name",
         },
 
-        len: [3, 20], //
+        len: {
+          args: [2, 20],
+          msg: "Dein Name soll mindesten 3 Buchstaben haben",
+        }, //
       },
     },
     email: {
@@ -68,7 +70,10 @@ User.init(
           if (!/[A-Z]/.test(value)) throw new Error("Großbuchstabe fehlt");
           if (!/[0-9]/.test(value)) throw new Error("Zahl fehlt");
         },
-        len: [8, 100],
+        len: {
+          args: [8, 100],
+          msg: "Das Password muss mindestens 8 Zeichen haben",
+        },
       },
       defaultValue: "124abcdA!",
     },

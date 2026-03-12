@@ -14,7 +14,10 @@ export const LoginUser = async (formData: FormData): Promise<void> => {
   const email = formData.get("email") as string;
   const password = formData.get("password") as string;
 
-  if (!email || !password) return;
+  if (!email || !password) {
+    console.log("Email oder Password ist falsch");
+    return;
+  }
 
   // ##  Nach User im DB finden
   // ## Sequelize nutzt findOne({ where: { ... } })
@@ -29,7 +32,10 @@ export const LoginUser = async (formData: FormData): Promise<void> => {
   }
   // ### Password vergleichen?
   const isValidPassword = await bcrypt.compare(password, user.password);
-  if (!isValidPassword) return;
+  if (!isValidPassword) {
+    console.log("Email oder Password ist falsch");
+    return;
+  }
 
   const cookieStore = await cookies();
   cookieStore.set("sessionToken", String(user.id), {
@@ -58,8 +64,8 @@ export const RegisterUser = async (prevState: any, formData: FormData) => {
   if (!email || !password || !username) {
     return { error: "Alle Felder sind Pflichtfelder." };
   }
-  if (password.length < 6) {
-    return { error: "Passwort muss mindestens 6 Zeichen lang sein." };
+  if (password.length < 8) {
+    return { error: "Passwort muss mindestens 8 Zeichen lang sein." };
   }
 
   try {
@@ -73,7 +79,10 @@ export const RegisterUser = async (prevState: any, formData: FormData) => {
       return { error: "Diese Email ist bereits vergeben!" };
     }
 
+    //##
+    //const hashedPassword = await bcrypt.hash(password, 10)
     // ## 3. User erstellen
+
     await User.create({
       username,
       email,
@@ -85,4 +94,5 @@ export const RegisterUser = async (prevState: any, formData: FormData) => {
   }
 
   redirect("/login");
+  // redirect("/") => home-verzeichnis
 };

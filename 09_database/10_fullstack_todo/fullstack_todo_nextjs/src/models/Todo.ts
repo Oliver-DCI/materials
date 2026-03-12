@@ -43,9 +43,12 @@ Todo.init(
         // ## 2. Verhindert null
         notNull: { msg: "You have to enter your title" },
         // ## 3.Check long of todo
-        len: [5, 50],
+        len: {
+          args: [5, 50],
+          msg: "Your title has to be min. 3 chars",
+        },
         // ## 4. protect from empty strings ""
-        notEmpty: { msg: "Der Titel darf nicht leer sein." },
+        notEmpty: { msg: "Your Titel may not to be empty." },
 
         // 5. Trim-Logik (Optional, aber empfohlen)
         // Verhindert, dass jemand 5 Leerzeichen eingibt, um die Validierung zu überlisten

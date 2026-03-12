@@ -1,3 +1,6 @@
+//import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+//import { getServerSession } from "next-auth";
+//import {auth} from "@/app/api/auth/[...nextauth]/route"
 import { auth } from "@/app/api/auth/[...nextauth]/route";
 import { redirect } from "next/navigation";
 import { getAllTodosForAdmin } from "@/services/adminTodo";
@@ -14,12 +17,11 @@ export default async function TodosPage() {
 
   const todos = await getAllTodosForAdmin();
 
-  // ## Dieses Objekt brauchen wir für das Adsmin-Dashboard
-  // ## RICHTIGE BERECHNUNG
+  // ✅ RICHTIGE BERECHNUNG
   const stats = {
     gesamt: todos.length,
-    erledigt: todos.filter((t) => t.done).length,
-    offen: todos.filter((t) => !t.done).length,
+    erledigt: todos.filter((t) => t.completed).length,
+    offen: todos.filter((t) => !t.completed).length,
   };
 
   return (
@@ -77,12 +79,12 @@ export default async function TodosPage() {
 
                 <span
                   className={`px-3 py-1 text-sm rounded-full font-medium ${
-                    todo.done
+                    todo.completed
                       ? "bg-emerald-500/20 text-emerald-400"
                       : "bg-rose-500/20 text-rose-400"
                   }`}
                 >
-                  {todo.done ? "Erledigt" : "Offen"}
+                  {todo.completed ? "Erledigt" : "Offen"}
                 </span>
               </div>
             </div>

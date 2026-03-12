@@ -1,7 +1,7 @@
 import { auth } from "@/app/api/auth/[...nextauth]/route";
-import { User } from "@/models/index";
+import { User } from "@/models";
 import { redirect } from "next/navigation";
-import { Users, Mail, Shield, Calendar, Hash, UserCircle } from "lucide-react";
+import { Users, Mail, Calendar, UserCircle } from "lucide-react";
 
 export default async function UsersPage() {
   const session = await auth();
@@ -56,8 +56,7 @@ export default async function UsersPage() {
                 </div>
                 <div>
                   <h3 className="text-lg font-bold text-slate-100 leading-tight">
-                    {u.username || "Gast-User"}src/test/globals.css
-                    src/test/layout.tsx src/test/page.tsx
+                    {u.username || "Gast-User"}
                   </h3>
                   <span className="text-slate-500 text-xs font-mono">
                     ID: #{u.id}
