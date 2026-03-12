@@ -6,7 +6,7 @@ import { Todo } from "@/types/todo";
 import { CheckCircle2, Circle, Loader2 } from "lucide-react";
 import { motion } from "framer-motion";
 import DeleteButton from "./ui/DeleteButton";
-import { log } from "console";
+
 
 export default function TodoItem({ todo }: { todo: Todo }) {
   const [isPending, startTransition] = useTransition();
@@ -21,7 +21,7 @@ export default function TodoItem({ todo }: { todo: Todo }) {
   const handleToggle = () => {
     if (!todo.user_id) return; // Sicherheitsschranke
     startTransition(async () => {
-      await toggleTodo(todo.id, todo.completd, todo.user_id!);
+      await toggleTodo(todo.id, todo.completed, todo.user_id!);
     });
   };
 
@@ -52,7 +52,7 @@ export default function TodoItem({ todo }: { todo: Todo }) {
       <button onClick={handleToggle} disabled={isPending} className="shrink-0">
         {isPending ? (
           <Loader2 className="w-6 h-6 animate-spin text-slate-500" />
-        ) : todo.completd ? (
+        ) : todo.completed ? (
           <CheckCircle2 className="text-emerald-500 w-6 h-6" />
         ) : (
           <Circle className="text-slate-600 w-6 h-6 hover:text-cyan-500" />
@@ -71,7 +71,7 @@ export default function TodoItem({ todo }: { todo: Todo }) {
           />
         ) : (
           <span
-            className={`text-sm truncate block ${todo.completd ? "line-through text-slate-500" : "text-slate-800"}`}
+            className={`text-sm truncate block ${todo.completed ? "line-through text-slate-500" : "text-slate-800"}`}
           >
             {todo.title}
           </span>
