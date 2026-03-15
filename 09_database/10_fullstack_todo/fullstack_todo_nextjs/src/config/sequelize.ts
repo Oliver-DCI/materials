@@ -1,5 +1,4 @@
 import { Sequelize } from "sequelize";
-//import * as pg from "../../../node_modules/@types/pg";
 import pg from "pg";
 
 const dbName = process.env.DB_NAME as string;
