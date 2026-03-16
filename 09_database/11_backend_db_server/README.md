@@ -91,6 +91,8 @@ bun init -y
 
 bun add express sequelize pg pg-hstore jsonwebtoken cors bcryptjs morgan express-jwt
 bun add -d typescript @types/express @types/bcryptjs @types/jsonwebtoken @types/morgan @types/pg @types/express-jwt
+touch .env
+mkdir src
 ```
 
 #### 📦 Bedeutung der wichtigsten Pakete
