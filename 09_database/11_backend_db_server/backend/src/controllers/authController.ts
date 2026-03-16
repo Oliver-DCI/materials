@@ -2,6 +2,9 @@ import { type NextFunction, type Request, type Response } from "express";
 import CreateHttpError from "http-errors";
 import User from "../models/User";
 import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
+
+const secretKey = process.env.JWT_SECRET || "ich-laufe-weg-200";
 
 export const createUser = async (
   req: Request,
@@ -65,10 +68,26 @@ export const loginUser = async (
       throw CreateHttpError(409, "Passwortd oder E-mail ist falsch");
     }
 
-    // ## JsonWebtoke
+    const payload = {
+      sub: user.id,
+      username: user.username,
+      email: user.email,
+      role: user.role,
+    };
 
-    // ## Token erstellen
-    res.status(201).json({ msg: "Du bist eingeloggt" });
+    // 4. Token signieren
+    const token = jwt.sign(payload, secretKey, { expiresIn: "1h" });
+
+    return res.json({
+      msg: "Login erfolgreich",
+      token: token,
+      user: {
+        id: user.id,
+        username: user.username,
+        email: user.email,
+      },
+      role: user.role,
+    });
   } catch (error) {
     console.error("Fehler beim CreateUser", error);
     next(error);
