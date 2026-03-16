@@ -9,6 +9,7 @@ import { connectDB } from "./src/lib/db";
 import { todoRouter } from "./src/routes/todoRoutes";
 import { authRouter } from "./src/routes/authRoutes";
 import { errorHandler } from "./src/middleware/errorHandler";
+import { userRouter } from "./src/routes/userRoutes";
 
 const app = express();
 const port = process.env.PORT || 4001;
@@ -30,6 +31,7 @@ app.get("/", (req: Request, res: Response, next: NextFunction) => {
 //## Routes an den Server anmelden
 app.use("/api/todos", todoRouter);
 app.use("/api/auth", authRouter);
+app.use("/api/users", userRouter);
 
 // ## Errorhandler
 app.use(errorHandler);

@@ -57,7 +57,7 @@ export const loginUser = async (
 
     // ## 3. Sicherheits-Check für fehlgeschlagene Logins
     if (!user) {
-      throw CreateHttpError(409, "Password oder E-mail ist falsch");
+      throw CreateHttpError(401, "Password oder E-mail ist falsch");
     }
 
     // ## Pasword vergleichen
@@ -97,28 +97,3 @@ export const loginUser = async (
   }
 };
 
-// ### Aufgabe 1
-export const getUser = async (
-  req: Request,
-  res: Response,
-  next: NextFunction,
-) => {
-  try {
-  } catch (error) {
-    console.error("Fehler beim CreateUser", error);
-    next(error);
-  }
-};
-
-// ## Aufgabe 2
-export const getUsers = async (
-  req: Request,
-  res: Response,
-  next: NextFunction,
-) => {
-  try {
-  } catch (error) {
-    console.error("Fehler beim CreateUser", error);
-    next(error);
-  }
-};

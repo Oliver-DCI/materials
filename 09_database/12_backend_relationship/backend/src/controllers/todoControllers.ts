@@ -1,7 +1,16 @@
 import { type NextFunction, type Request, type Response } from "express";
-import { Todo } from "../models/index";
+import { Todo, User } from "../models/index";
 import CreateHttpError from "http-errors";
 
+// ############ Todo logik #######################
+
+/**
+ *
+ * @param req
+ * @param res
+ * @param next
+ * @returns
+ */
 export const createTodo = async (
   req: Request,
   res: Response,
@@ -10,16 +19,18 @@ export const createTodo = async (
   try {
     // ## Wir holen und den Title aus dem Body
     const { title } = req.body;
-    const userId = req.user?.id; //(//(req.user as any).id || (req.user as any).sub;
-    // ## Hier wird geprüft, ob der Title gesendet wurde.
+    // ## (req.user as any).id || (req.user as any).sub;
+
+    const userId = req.user?.id;
+
+    // ## 2. Hier wird geprüft, ob der Title gesendet wurde.
     if (!title) {
-      return res.status(400).json({ msg: "Der Title muss mitgendet werden!" });
+      return res.status(400).json({ msg: "Title ist erforderlich!" });
     }
     const todo = await Todo.create({
       title: title,
       user_id: userId,
     });
-    console.log("todo---", todo);
 
     //### Dies vergessen, sonst der Server läuft unendlich
     return res.status(201).json({ msg: "successfully ", todo: todo });
@@ -29,30 +40,13 @@ export const createTodo = async (
   }
 };
 
-// ## Todos anzeigen lassen für jede User
-export const getTodos = async (
-  req: Request,
-  res: Response,
-  next: NextFunction,
-) => {
-  try {
-    if (!req.user || typeof req.user === "string") {
-      throw CreateHttpError(401, "Nicht autos´risiert");
-    }
 
-    const userId = req.user?.id; //(//(req.user as any).id || (req.user as any).sub;
-
-    const todos = await Todo.findAll({
-      where: { user_id: userId },
-    });
-    res.json(await Todo.findAll());
-  } catch (error) {
-    console.error("Fehler beim Lesen der Todos ", error);
-    next(error);
-  }
-};
-
-// ## Update Todos:= {id, title, completed}
+/**
+ *
+ * @param req
+ * @param res
+ * @param next
+ */
 export const updateTodo = async (
   req: Request,
   res: Response,
@@ -88,8 +82,12 @@ export const updateTodo = async (
   }
 };
 
-// ###
-// ## Delete Todos
+/**
+ *
+ * @param req
+ * @param res
+ * @param next
+ */
 export const deleteTodo = async (
   req: Request,
   res: Response,
@@ -114,6 +112,71 @@ export const deleteTodo = async (
     res.status(200).json({ msg: "successfully" });
   } catch (error) {
     console.error("Fehler beim Löschen der Todos ", error);
+    next(error);
+  }
+};
+/**
+ * 
+ * @param req 
+ * @param res 
+ * @param next 
+ * @returns 
+ */
+export const getMyTodos = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    // ## 1. Die ID des eingeloggten Users aus dem Token (req.user) holen
+    const userId = req.user?.id;
+
+    if (!userId) {
+      throw CreateHttpError(
+        401,
+        "Nicht autorisiert.",
+      );
+    }
+
+    // 2. Nur die Todos suchen, die zu dieser user_id gehören
+    const todos = await Todo.findAll({
+      where: { user_id: userId },
+     
+    });
+
+    // 3. Ergebnis zurückgeben
+    return res.json(todos);
+  } catch (error) {
+    console.error("Fehler beim Abrufen der eigenen Todos:", error);
+    next(error);
+  }
+};
+
+/**
+ * 
+ * @param req 
+ * @param res 
+ * @param next 
+ */
+export const getAllTodosAdmin = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    // ## 2.
+    const todos = await Todo.findAll({
+      include: [
+        {
+          model: User,
+          as: "user",
+          attributes: ["id", "username", "email", "role"],
+        },
+      ],
+    });
+    res.json(await Todo.findAll());
+  } catch (error) {
+    console.error("Fehler beim Lesen der Todos ", error);
     next(error);
   }
 };

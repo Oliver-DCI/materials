@@ -99,11 +99,11 @@ export const loginUser = async (
 
 //## UpdateUser
 /**
- * 
- * @param req 
- * @param res 
- * @param next 
- * @returns 
+ *
+ * @param req
+ * @param res
+ * @param next
+ * @returns
  */
 export const UpdateUser = async (
   req: Request,
@@ -112,19 +112,19 @@ export const UpdateUser = async (
 ) => {
   try {
     const { username, email } = req.body;
-    const {id} = req.params;
+    const { id } = req.params;
     if (isNaN(Number(id))) {
       throw CreateHttpError(400, "Diese Id ist ungültig");
     }
 
-    const user = await User.findByPk(Number(id))
+    const user = await User.findByPk(Number(id));
     // Nur überschreiben, wenn die Werte auch im Body vorhanden sind
 
     if (!user) {
       throw CreateHttpError(404, "User wurde nicht gefunden");
     }
 
-    user?.set(req.body)
+    user?.set(req.body);
     // 5. Speichern
     await user.save();
 
@@ -172,9 +172,8 @@ export const getUsers = async (
   res: Response,
   next: NextFunction,
 ) => {
-
   try {
-    res.json(await User.findAll())
+    res.json(await User.findAll());
   } catch (error) {
     console.error("Fehler beim CreateUser", error);
     next(error);

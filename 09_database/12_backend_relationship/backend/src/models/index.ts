@@ -1,9 +1,9 @@
 import sequelize from "../config/sequelize";
 import User from "./User";
 import Todo from "./Todo";
-import { connectDB } from "../lib/db";
+//import { connectDB } from "../lib/db";
 
-connectDB();
+//connectDB();
 const models = { User, Todo };
 
 // Singleton-Marker für den Next.js Hot-Reload
