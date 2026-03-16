@@ -47,17 +47,17 @@ export const loginUser = async (
     // ### 1. req.body
     const { email, password } = req.body;
     if (!email || !password) {
-      throw CreateHttpError(400, "Password oder E-mail ist nicht vorhanden");
+      throw CreateHttpError(400, "Password und E-mail sidn erforderlich");
     }
     // ... SELECT email from users WHERE email = 'hasi@test.de'
-    // Haustür
+    // ## 2. User in der Datenbank suchen
     const user = await User.findOne({
       where: { email },
     });
 
-    // ## Check nach dem User
+    // ## 3. Sicherheits-Check für fehlgeschlagene Logins
     if (!user) {
-      throw CreateHttpError(409, "Password oder E-mail ist nicht vorhanden");
+      throw CreateHttpError(409, "Password oder E-mail ist falsch");
     }
 
     // ## Pasword vergleichen
@@ -65,9 +65,10 @@ export const loginUser = async (
     const isPasswordOk = await bcrypt.compare(password, user.password);
 
     if (!isPasswordOk) {
-      throw CreateHttpError(409, "Passwortd oder E-mail ist falsch");
+      throw CreateHttpError(401, "Passwortd oder E-mail ist falsch");
     }
 
+    // ## 4. JWT erstellen
     // ### Payload erstellen
     const payload = {
       sub: user.id,
@@ -87,12 +88,58 @@ export const loginUser = async (
         id: user.id,
         username: user.username,
         email: user.email,
+        role: user.role,
       },
-      role: user.role,
     });
   } catch (error) {
     console.error("Fehler beim CreateUser", error);
     next(error);
+  }
+};
+
+//## UpdateUser
+/**
+ * 
+ * @param req 
+ * @param res 
+ * @param next 
+ * @returns 
+ */
+export const UpdateUser = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const { username, email } = req.body;
+    const {id} = req.params;
+    if (isNaN(Number(id))) {
+      throw CreateHttpError(400, "Diese Id ist ungültig");
+    }
+
+    const user = await User.findByPk(Number(id))
+    // Nur überschreiben, wenn die Werte auch im Body vorhanden sind
+
+    if (!user) {
+      throw CreateHttpError(404, "User wurde nicht gefunden");
+    }
+
+    user?.set(req.body)
+    // 5. Speichern
+    await user.save();
+
+    // 6. Response (Passwort oder sensible Daten sollten niemals im 'user' Objekt zurückgehen)
+    return res.json({
+      msg: "Profil erfolgreich aktualisiert",
+      user: {
+        id: user.id,
+        username: user.username,
+        email: user.email,
+      },
+    });
+  } catch (error) {
+    console.error("Fehler beim UpdateUser:", error);
+    next(error); // Wichtig für das zentrale Error-Handling
   }
 };
 
@@ -103,6 +150,16 @@ export const getUser = async (
   next: NextFunction,
 ) => {
   try {
+    const { id } = req.params;
+    if (isNaN(Number(id))) {
+      throw CreateHttpError(400, "Die ID ist ungültig");
+    }
+
+    const findUser = await User.findByPk(Number(id));
+    if (!findUser) {
+      throw CreateHttpError(404, "User wurde nicht gefunden");
+    }
+    res.json(findUser);
   } catch (error) {
     console.error("Fehler beim CreateUser", error);
     next(error);
@@ -115,7 +172,9 @@ export const getUsers = async (
   res: Response,
   next: NextFunction,
 ) => {
+
   try {
+    res.json(await User.findAll())
   } catch (error) {
     console.error("Fehler beim CreateUser", error);
     next(error);

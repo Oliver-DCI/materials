@@ -1,13 +1,20 @@
 import { type NextFunction, type Request, type Response } from "express";
 import Todo from "../models/Todo";
 
+/**
+ *
+ * @param req
+ * @param res
+ * @param next
+ * @returns
+ */
 export const createTodo = async (
   req: Request,
   res: Response,
   next: NextFunction,
 ) => {
   try {
-    // ## Wir holen und den Title aus dem Body
+    // ## Wir holen uns den Title aus dem Body(req.body)
     const { title } = req.body;
 
     // ## Hier wird geprüft, ob der Title gesendet wurde.
@@ -17,9 +24,8 @@ export const createTodo = async (
     const todo = await Todo.create({
       title: title,
     });
-    console.log("todo---", todo);
 
-    //### Dies vergessen, sonst der Server läuft unendlich
+    //### Diese Rückmeldung, bitte nicht vergessen, sonst der Server läuft unendlich
     return res.status(201).json({ msg: "successfully ", todo: todo });
   } catch (error) {
     console.error("Fehler beim Estellen des Todos", error);
@@ -40,7 +46,13 @@ export const getTodos = async (
     next(error);
   }
 };
-
+/**
+ *
+ * @param req
+ * @param res
+ * @param next
+ * @returns
+ */
 // ## Update Todos:= {id, title, completed}
 export const updateTodo = async (
   req: Request,
@@ -56,16 +68,16 @@ export const updateTodo = async (
     if (isNaN(Number(id)))
       return res.status(400).json({ msg: "Diese ID ist ungültigt" });
 
-    //## 2. Prüfen wir, ob das Objekt Todo existiert
+    //## 2. Prüfen wir, ob das Objekt per Primary Key existiert
     const todo = await Todo.findByPk(Number(id));
     // todo.title
     // todo.completed
     if (!todo)
-      return res.status(404).json({ msg: "Wir haben kein Todo gefunden" });
-    //## Jetz können wir die Änderung übernehmen
+      return res.status(404).json({ msg: "Todo wurde nicht gefunden" });
 
-    if (title !== undefined) todo.title = title;
-    if (completed !== undefined) todo.completed = completed;
+    // ## 3. Jetz können wir die Änderung übernehmen
+    // ## Sie übernimmt nur Werte, die nicht 'undefined' sind.
+    todo.set({ title, completed });
 
     await todo.save();
     res.status(201).json({ msg: "successfully" });
@@ -75,8 +87,13 @@ export const updateTodo = async (
   }
 };
 
-// ###
-// ## Update Todos:= {id, title, completed}
+/**
+ *
+ * @param req
+ * @param res
+ * @param next
+ * @returns
+ */
 export const deleteTodo = async (
   req: Request,
   res: Response,

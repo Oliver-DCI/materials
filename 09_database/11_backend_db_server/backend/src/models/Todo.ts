@@ -16,8 +16,8 @@ class Todo extends Model<InferAttributes<Todo>, InferCreationAttributes<Todo>> {
   declare id: CreationOptional<number>; // Primärschlüssel
   declare title: string; // Titel des Todos
   declare completed: CreationOptional<boolean>; // Status, erledigt oder nicht
- // declare user_id: ForeignKey<User["id"]>;
- // declare user?: NonAttribute<User>;
+  //declare user_id?: ForeignKey<User["id"]>;
+  //declare user?: NonAttribute<User>;
 }
 
 // ## 2. Definition (Mapping) der Tabelle
@@ -36,7 +36,7 @@ Todo.init(
         model: "users", // Name der Tabelle
         key: "id",
       },
-    }, */
+    }, */ 
     title: {
       type: DataTypes.STRING(255), // ## Begrenzung auf Datenbank-Ebene
       allowNull: false, //## Pflichtfeld
