@@ -3,12 +3,16 @@
 ## Express + Sequelize + Bun + TypeScript + PostgreSQL
 
 Heute machen wir einen **sehr wichtigen Schritt in eurer Backend-Reise**.
-Bis jetzt könnt ihr bereits[..](../../06_bep/05_express-routing-organisation/README.md:
+Bis jetzt könnt ihr bereits[..](../../06_bep/05_express-routing-organisation/README.md)
 
 ✅ Server erstellen
+
 ✅ Routes schreiben
+
 ✅ Controller Struktur verstehen
+
 ✅ Authentifizierung bauen
+
 ✅ Validation und Error-Handling einsetzen
 
 👉 **Heute kommt ein neues, sehr wichtiges Thema dazu:**
@@ -97,7 +101,7 @@ bun add -d typescript @types/express @types/bcryptjs @types/jsonwebtoken @types/
 | sequelize    | ORM → JS spricht mit SQL  |
 | pg           | PostgreSQL Driver         |
 | jsonwebtoken | erstell Token             |
-| express-jwt  | scchütz Routes            |
+| express-jwt  | schütz Routes             |
 | bcryptjs     | Passwort Hash             |
 | cors         | Frontend Zugriff erlauben |
 | morgan       | Logging                   |
@@ -238,7 +242,7 @@ Test Reihenfolge:
 
 - [NPM- Express](https://www.npmjs.com/package/express)
 - [Introduction to TypeScript](https://nodejs.org/en/learn/typescript/introduction)
-- [How To Set Up Sequelize TypeScript and Express Fast!](https://www.youtube.com/watch?v=0iFf0OTEx5Q)
-- [Build REST APIs in Node.js with Sequelize and Express (Complete Tutorial)](https://www.youtube.com/watch?v=J_8JwC06LTo)
+- [How To Set Up Sequelize TypeScript and Express Fast! (Videos)](https://www.youtube.com/watch?v=0iFf0OTEx5Q)
+- [Build REST APIs in Node.js with Sequelize and Express (Complete Tutorial - Videos)](https://www.youtube.com/watch?v=J_8JwC06LTo)
 
 ---
