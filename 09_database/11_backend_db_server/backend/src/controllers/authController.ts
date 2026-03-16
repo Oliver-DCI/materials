@@ -68,6 +68,7 @@ export const loginUser = async (
       throw CreateHttpError(409, "Passwortd oder E-mail ist falsch");
     }
 
+    // ### Payload erstellen
     const payload = {
       sub: user.id,
       username: user.username,
@@ -75,9 +76,10 @@ export const loginUser = async (
       role: user.role,
     };
 
-    // 4. Token signieren
+    // ### Token signieren
     const token = jwt.sign(payload, secretKey, { expiresIn: "1h" });
 
+    // ## Token schicken füs Frontend
     return res.json({
       msg: "Login erfolgreich",
       token: token,
