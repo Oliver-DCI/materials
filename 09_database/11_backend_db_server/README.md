@@ -236,7 +236,9 @@ Test Reihenfolge:
 
 ## 📚 Referenzen
 
-- [https://www.youtube.com/watch?v=0iFf0OTEx5Q](https://www.youtube.com/watch?v=0iFf0OTEx5Q)
-- [https://www.youtube.com/watch?v=J_8JwC06LTo](https://www.youtube.com/watch?v=J_8JwC06LTo)
+- [NPM- Express](https://www.npmjs.com/package/express)
+- [Introduction to TypeScript](https://nodejs.org/en/learn/typescript/introduction)
+- [How To Set Up Sequelize TypeScript and Express Fast!](https://www.youtube.com/watch?v=0iFf0OTEx5Q)
+- [Build REST APIs in Node.js with Sequelize and Express (Complete Tutorial)](https://www.youtube.com/watch?v=J_8JwC06LTo)
 
 ---
