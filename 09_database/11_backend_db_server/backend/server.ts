@@ -8,8 +8,6 @@ import morgan from "morgan";
 import { connectDB } from "./src/lib/db";
 import { todoRouter } from "./src/routes/todoRoutes";
 import { authRouter } from "./src/routes/authRoutes";
-import { userRouter } from "./src/routes/userRoutes";
-import { adminRouter } from "./src/routes/adminRoutes";
 
 const app = express();
 const port = process.env.PORT || 4001;
@@ -31,8 +29,6 @@ app.get("/", (req: Request, res: Response, next: NextFunction) => {
 //## Routes an den Server anmelden
 app.use("/api/todos", todoRouter);
 app.use("/api/auth", authRouter);
-app.use("/api/users", userRouter);
-app.use("/api/admin", adminRouter);
 
 //## Server starten + Datenban
 

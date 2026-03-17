@@ -12,15 +12,18 @@ export const createUser = async (
   next: NextFunction,
 ) => {
   try {
+    // ## 1. Daten wird aus req.body geholt.
     const { username, email, password } = req.body;
     if (!email || !username || !password) {
       throw CreateHttpError(400, "Fehlenden einige Daten");
     }
+
+    // ## 2. Hir wird nach der E-mail geprüft.
     const existingUser = await User.findOne({
       where: { email },
     });
 
-    // ## Check nach der Email
+    // ## 2.1 Check nach der Email
     if (existingUser) {
       throw CreateHttpError(409, "Email ist bereist vorhanden");
     }
@@ -44,10 +47,10 @@ export const loginUser = async (
   next: NextFunction,
 ) => {
   try {
-    // ### 1. req.body
+    // ### 1. Email und Password werdern aus  req.body geholt.
     const { email, password } = req.body;
     if (!email || !password) {
-      throw CreateHttpError(400, "Password und E-mail sidn erforderlich");
+      throw CreateHttpError(400, "Password und E-mail sind erforderlich");
     }
     // ... SELECT email from users WHERE email = 'hasi@test.de'
     // ## 2. User in der Datenbank suchen
@@ -57,11 +60,11 @@ export const loginUser = async (
 
     // ## 3. Sicherheits-Check für fehlgeschlagene Logins
     if (!user) {
-      throw CreateHttpError(409, "Password oder E-mail ist falsch");
+      throw CreateHttpError(401, "Du bist nicht autorisiert");
     }
 
     // ## Pasword vergleichen
-    // ## Wohnungstür
+    // ## Wohnungstür compare(req.body, aus der DB)
     const isPasswordOk = await bcrypt.compare(password, user.password);
 
     if (!isPasswordOk) {
@@ -111,8 +114,8 @@ export const UpdateUser = async (
   next: NextFunction,
 ) => {
   try {
-    const { username, email } = req.body;
     const { id } = req.params;
+    // ## 1. Ist valid die Id?
     if (isNaN(Number(id))) {
       throw CreateHttpError(400, "Diese Id ist ungültig");
     }
@@ -151,14 +154,17 @@ export const getUser = async (
 ) => {
   try {
     const { id } = req.params;
+
     if (isNaN(Number(id))) {
       throw CreateHttpError(400, "Die ID ist ungültig");
     }
 
     const findUser = await User.findByPk(Number(id));
+
     if (!findUser) {
       throw CreateHttpError(404, "User wurde nicht gefunden");
     }
+    
     res.json(findUser);
   } catch (error) {
     console.error("Fehler beim CreateUser", error);

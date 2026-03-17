@@ -1,6 +1,6 @@
 # 📝 Fullstack Todo-App: Backend Guide
 
-Willkommen zum Backend-Projekt! Diese API verwaltet Benutzer und deren Aufgaben. Wir nutzen **Node.js, Express, Sequelize (PostgreSQL)** und **JWT** für die Sicherheit.
+Wir nutzen **Node.js, Express, Sequelize (PostgreSQL)** und **JWT** für die Sicherheit.
 
 ---
 
@@ -90,5 +90,3 @@ Um geschützte Routen (z. B. `/todos/me`) zu testen, musst du dich ausweisen.
 3. **Identitätstest:** Versuche ein Todo zu löschen, das einem anderen User gehört. Lässt dein Controller das zu oder blockt er es ab?
 
 ---
-
-Soll ich dir noch ein kurzes Beispiel-Snippet für den `centralErrorHandler` erstellen, damit die Studis sehen, wie die Fehler "gefangen" werden?
