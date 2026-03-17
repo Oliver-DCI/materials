@@ -10,7 +10,7 @@ export const connectDB = async () => {
     await sequelize.authenticate();
     console.log("✅ Verbindung zur Datenbank erfolgreich.");
 
-    await sequelize.sync({ alter: true });
+    await sequelize.sync();
     isConnected = true;
 
     console.log("✅ Tabellen wurden synchronisiert.");
