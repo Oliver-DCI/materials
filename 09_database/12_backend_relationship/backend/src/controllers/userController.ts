@@ -1,8 +1,6 @@
 import { type NextFunction, type Request, type Response } from "express";
 import CreateHttpError from "http-errors";
 import User from "../models/User";
-import bcrypt from "bcryptjs";
-import jwt from "jsonwebtoken";
 import { Todo } from "../models/index";
 
 // ### Aufgabe 1
@@ -12,10 +10,14 @@ export const getUser = async (
   next: NextFunction,
 ) => {
   try {
+    // ## 1. Dies bekommene wir aus JWT, wer bist?
     const userId = req.user?.id;
+    // ## 1. existiert userId?
     if (!userId) {
-      throw CreateHttpError(401, "Nicht autorisiert");
+      throw CreateHttpError(401, "Nicht autorisiert !");
     }
+
+    // ###
     const user = await User.findByPk(userId, {
       attributes: { exclude: ["password"] },
     });
@@ -23,6 +25,7 @@ export const getUser = async (
     if (!user) {
       throw CreateHttpError(404, "Benutzer wurde Nicht gefunden");
     }
+
     res.json(user);
   } catch (error) {
     console.error("Fehler beim CreateUser", error);
@@ -74,11 +77,12 @@ export const updateUser = async (
   next: NextFunction,
 ) => {
   try {
+    // ### aus dem JWT
     const userId = req.user?.id;
     if (!userId) {
       throw CreateHttpError(401, "Nicht autorisiert");
     }
-
+     
     const user = await User.findByPk(userId);
     // Nur überschreiben, wenn die Werte auch im Body vorhanden sind
 
@@ -106,7 +110,7 @@ export const updateUser = async (
 };
 
 /**
- *
+ * Jeder User kann seine Todos anzeigen lassen.
  * @param req
  * @param res
  * @param next

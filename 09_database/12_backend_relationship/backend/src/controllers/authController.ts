@@ -22,7 +22,7 @@ export const createUser = async (
 
     // ## Check nach der Email
     if (existingUser) {
-      throw CreateHttpError(409, "Email ist bereist vorhanden");
+      throw CreateHttpError(401, "Email ist bereits vorhanden");
     }
     // ## User erstellen
     const newUser = await User.create({
@@ -96,4 +96,3 @@ export const loginUser = async (
     next(error);
   }
 };
-

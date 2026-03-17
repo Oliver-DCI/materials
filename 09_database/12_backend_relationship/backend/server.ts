@@ -49,3 +49,9 @@ const main = async () => {
   }
 };
 main();
+
+/* 
+"username": "test3",
+  "email":"test3@test.de",
+  "password": "A123456!a",
+*/
