@@ -10,13 +10,13 @@ import { todoRouter } from "./src/routes/todoRoutes";
 import { authRouter } from "./src/routes/authRoutes";
 import { errorHandler } from "./src/middleware/errorHandler";
 import { userRouter } from "./src/routes/userRoutes";
-import cors from "cors"
+import cors from "cors";
 const app = express();
 const port = process.env.PORT || 4001;
 
 app.use(
   cors({
-    origin: "http://localhost:5174", // URL deines Vite-Frontends
+    origin: "http://localhost:5173", // URL deines Vite-Frontends
     methods: ["GET", "POST", "PUT", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"],
     credentials: true,

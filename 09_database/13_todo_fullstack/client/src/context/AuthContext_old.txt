@@ -1,0 +1,93 @@
+import { createContext, useState, type ReactNode } from "react";
+import { api } from "../services/api";
+
+// ## 1. Typisierug
+type Role = "admin" | "user" | "viewer" | "null";
+type User = { id: number; username: string; password: string } | null;
+
+type AuthContextType = {
+  token: string | null;
+  role: Role;
+  user: User;
+  login: (email: string, password: string) => Promise<void>;
+  logout: () => void;
+  // setUser
+};
+
+// ## 2.
+const AuthContext = createContext<AuthContextType | null>(null);
+
+// ## 3. Authprovider Implementieren
+export const AuthProvider = ({ children }: { children: ReactNode }) => {
+  // ## 1. Diese Werte werden beim Satarten eingelesen, aus dem LocalStorage
+  // ## 1.1 Für User im LocalStorage
+  // ## JSON {"title": "lesen"}, Obj: {title: "lesen"},
+
+  const [user, setUser] = useState<User>(
+    JSON.parse(localStorage.getItem("user") || "null"),
+  );
+  // ## 1.2 Für Role im LocalStorage
+  const [role, setRole] = useState<Role>(
+    (localStorage.getItem("role") as Role) || null,
+  );
+  // ## 1.3 Für Token im LocalStorage
+  const [token, setToken] = useState<string >(
+    localStorage.getItem("token") || "null",
+  );
+
+  // ## Login
+  const login = async (email: string, password: string) => {
+   
+   try {
+      // VITE_API_URL: http://localhost:4000/api/
+      // auth/login
+     const res = await api.post("auth/login", {
+      email, password
+     })
+
+      // Wir extrahieren die Daten aus: res.data
+   const{user, token} = res.data
+   const role = user?.role; 
+
+   if(!user || !role || !token) {
+   console.log(" Backend hat nicht die Daten vollständig geschickt!", res.data);   
+   return;
+  }
+   
+// ## jetzt setzen wir auf dei useState : setPassword(), usw
+setRole(role);
+setToken(token);
+setUser(user);
+
+//### Jetzt müssen wir im Localstorage setzen
+localStorage.setItem("token", token);
+localStorage.setItem("user", JSON.stringify(user))
+localStorage.setItem("role", role)
+
+} catch (error) {
+      console.error("Fehler beim Einlogen", error);
+      throw error;      
+   }
+};
+
+// ## Logout
+const logout = () => {
+setRole(null);
+setToken(null);
+setUser(null);
+localStorage.removeItem(role);
+localStorage.removeItem(token);
+//localStorage.removeItem(user);
+localStorage.clear();
+
+
+}
+
+return (
+  <AuthContext.Provider  value={{ token, user, role, login, logout}}>
+    {children}
+  </AuthContext.Provider>
+)
+
+//### 4. Customer hook
+export const useAuth = () => {};
