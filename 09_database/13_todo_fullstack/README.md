@@ -12,7 +12,7 @@ Heute bauen wir unser **Frontend** auf und verbinden es mit unserem **Backend**.
 
 ---
 
-##  Lernziele für heute
+## Lernziele für heute
 
 1.  **Grundstruktur aufsetzen:** Ein modulares Projekt-Setup verstehen.
 2.  **Authentication Flow:** Login-Daten sicher verarbeiten und speichern.
@@ -146,6 +146,10 @@ export default ProtectedRoute;
 
 ---
 
+## Axios
+
+"Axios ist eine Drittanbieterbibliothek, die HTTP-Anfragen vereinfacht und zuverlässiger macht. Obwohl die Funktion `fetch()` im Browser integriert ist, vereinfacht Axios einige Vorgänge, wie beispielsweise das automatische Parsen von JSON und eine übersichtlichere Fehlerbehandlung."[2]
+
 ## 📝 Unsere Aufgaben
 
 1.  **Struktur:** Erstelle die Ordner `components`, `context`, `layouts`, `pages`, `services` und `utils`.
@@ -154,3 +158,8 @@ export default ProtectedRoute;
 4.  **Login-Test:** Baue das Login-Formular und verbinde es mit der `login`-Funktion aus dem Context. Prüfe in den DevTools (Network-Tab), ob der Token vom Backend kommt!
 
 ---
+
+## Links zum Lesen
+
+1. [Using Axios with React](https://hostman.com/tutorials/using-react-with-axios/)
+2. [How to Fetch API Data in React Using Axios](https://www.freecodecamp.org/news/how-to-fetch-api-data-in-react-using-axios/)
