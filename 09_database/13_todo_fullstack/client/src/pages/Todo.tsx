@@ -14,6 +14,7 @@ const Todo = () => {
   useEffect(() => {
     const fetchTodos = async () => {
       try {
+        // http://localhost/api/todos/me
         const res = await api.get("/todos/me");
         setTodos(res.data);
       } catch (error) {
@@ -33,8 +34,9 @@ const Todo = () => {
         <h3 className="text-2xl font-bold text-center mb-6 text-gray-800">
           Todo
         </h3>
-
+         {/*  INput todos */}
         {/* todos  */}
+        {/*  completed, bearbeiten die Todos */}
         <ul className="space-y-3">
           {todos.map((t) => (
             <li key={t.id}>{t.title}</li>

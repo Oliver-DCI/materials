@@ -10,11 +10,13 @@ const Register = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [username, setUsername] = useState("");
+
   const [error, setError] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
+    // Leere Set setzen
     setSuccessMsg("");
     setError("");
     try {
@@ -23,12 +25,15 @@ const Register = () => {
         email: email,
         password: password,
       });
+      // ## Rückmeldung
+      setSuccessMsg("Registrierung Erfolreich");
 
-      setSuccessMsg("Regsitrierung Erfolreich");
-
+      // ## Hier werden alle SEt.   auf "" gesetzt
       setEmail("");
       setPassword("");
       setUsername("");
+
+      // ## Wir leiten hier auf login-Router
       navigate("/login");
     } catch (err: any) {
       const msg = setError(err.response?.data?.err || "Registration failed");
@@ -56,7 +61,7 @@ const Register = () => {
           </div>
         )}
         <form onSubmit={handleRegister} className="space-y-4">
-          {/* Email-Feld */}
+          {/* Username-Feld */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Username:

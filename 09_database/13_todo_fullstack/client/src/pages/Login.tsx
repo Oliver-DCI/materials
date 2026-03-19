@@ -27,7 +27,7 @@ const Login = () => {
       setEmail("");
       setPassword("");
     } catch (err: any) {
-      const msg = setError(err.response?.data?.err || "Registration failed");
+      const msg = setError(err.response?.data?.err || "Login failed");
       console.log(msg);
     }
   };

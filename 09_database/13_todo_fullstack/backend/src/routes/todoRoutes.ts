@@ -12,7 +12,7 @@ import { roleMiddleware } from "../middleware/roleMiddleware";
 export const todoRouter = Router();
 
 todoRouter.post("/", authMiddleware, createTodo); // Todo erstellen
-todoRouter.get("/me", authMiddleware, getMyTodos); // Todos anzeigen
+todoRouter.get("/me", authMiddleware, getMyTodos); // Todos anzeigen____
 todoRouter.get(
   "/",
   authMiddleware,
