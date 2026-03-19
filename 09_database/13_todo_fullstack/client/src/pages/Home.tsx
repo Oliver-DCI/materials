@@ -1,5 +1,5 @@
 //import React from 'react'
-import { Mail, Lock, ArrowRight, Sparkles, ShieldCheck } from "lucide-react";
+import {  ArrowRight, Sparkles, ShieldCheck } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { Link } from "react-router-dom";
 

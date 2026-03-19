@@ -3,7 +3,7 @@
 import { useAuth } from "../context/AuthContext";
 
 const Profile = () => {
-  const { user, role, token } = useAuth();
+  const { user } = useAuth();
 
   // Falls der User noch nicht eingeloggt ist oder die Daten laden
   if (!user) {
