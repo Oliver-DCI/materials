@@ -102,7 +102,7 @@ const MainLayout = () => {
           )}
         </div>
       </header>
-      <main className="container mx-auto px-4 py-8 max-w-7x bg-blue-100/60">
+      <main className="min-h-[calc(100vh-64px)] container mx-auto px-4 py-8 max-w-7xl bg-blue-100/60">
         <Outlet />
       </main>
     </div>
