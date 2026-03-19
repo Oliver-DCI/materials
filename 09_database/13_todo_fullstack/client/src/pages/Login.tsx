@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
-
+import { Link } from "react-router-dom";
 const Login = () => {
   const { login, token, role } = useAuth();
   const navigate = useNavigate();
@@ -51,7 +51,7 @@ const Login = () => {
             {successMsg}
           </div>
         )}
-        <form onSubmit={handleLogin} className="space-y-4">
+        <form onSubmit={handleLogin} className="space-y-5">
           {/* Email-Feld */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -88,6 +88,17 @@ const Login = () => {
             </button>
           </div>
         </form>
+        <div className="mt-4 text-center">
+          <p className="text-sm text-gray-500">
+            Noch keinen Account?{" "}
+            <Link
+              to="/register"
+              className="text-blue-600 font-semibold hover:opacity-80"
+            >
+              Jetzt registrieren
+            </Link>
+          </p>
+        </div>
       </div>
     </div>
   );

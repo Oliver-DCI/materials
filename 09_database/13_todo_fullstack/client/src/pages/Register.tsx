@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { api } from "../services/api";
 import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 const Register = () => {
   const navigate = useNavigate();
@@ -56,11 +57,9 @@ const Register = () => {
         )}
 
         {successMsg && (
-          <div className="mb-4 p-3 bg-green-100 border border-green-400 text-green-700 rounded">
-            {successMsg}
-          </div>
+          <div className="mb-4 p-3 bg-green-100 border border-green-400 text-green-700 rounded"></div>
         )}
-        <form onSubmit={handleRegister} className="space-y-4">
+        <form onSubmit={handleRegister} className="space-y-5">
           {/* Username-Feld */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -112,6 +111,17 @@ const Register = () => {
             </button>
           </div>
         </form>
+        <div className="mt-4 text-center">
+          <p className="text-sm text-gray-500">
+            Hast du bereits einen Account?{" "}
+            <Link
+              to="/login"
+              className="text-blue-600 font-semibold hover:opacity-80"
+            >
+              Jetzt einloggen
+            </Link>
+          </p>
+        </div>
       </div>
     </div>
   );

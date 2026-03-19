@@ -28,13 +28,13 @@ const Todo = () => {
 
   return (
     // min-h-screen füllt die Höhe, items-center & justify-center zentrieren den Inhalt perfekt
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4">
+    <div className="min-h-[calc(100vh-64px)] flex items-center justify-center p-4">
       {/* Die Card-Box */}
       <div className="w-full max-w-md bg-white p-8 rounded-xl shadow-md border border-gray-100">
         <h3 className="text-2xl font-bold text-center mb-6 text-gray-800">
-          Todo
+          My Todos
         </h3>
-         {/*  INput todos */}
+        {/*  INput todos */}
         {/* todos  */}
         {/*  completed, bearbeiten die Todos */}
         <ul className="space-y-3">

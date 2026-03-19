@@ -8,6 +8,7 @@ import Profile from "../pages/Profile";
 import NotfoundPage from "../pages/NotfoundPage";
 import Todo from "../pages/Todo";
 import ProtectedRoute from "../components/ProtectedRoute";
+import Users from "../pages/Users";
 
 export const routes = createBrowserRouter([
   {
@@ -40,6 +41,14 @@ export const routes = createBrowserRouter([
         element: (
           <ProtectedRoute allowedRoles={["admin", "user"]}>
             <Profile />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "/users",
+        element: (
+          <ProtectedRoute allowedRoles={["admin"]}>
+            <Users />
           </ProtectedRoute>
         ),
       },
