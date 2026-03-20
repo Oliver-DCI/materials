@@ -111,7 +111,9 @@ SELECT * FROM users WHERE username = '' OR 1=1 --' AND password = '...';
 
 1.  **Classic SQLi:** Daten werden direkt in der Web-Antwort sichtbar.
 
-![Bild](./assest/classic_sql_injection.png) 2. **Blind SQLi:** Man sieht keine Fehlermeldung, kann aber über "Wahr/Falsch"-Fragen an den Server Daten Stück für Stück extrahieren.
+![Bild](./assest/classic_sql_injection.png)
+
+2. **Blind SQLi:** Man sieht keine Fehlermeldung, kann aber über "Wahr/Falsch"-Fragen an den Server Daten Stück für Stück extrahieren.
 
 ![Bild](./assest/blind_sql_injection.png)
 
