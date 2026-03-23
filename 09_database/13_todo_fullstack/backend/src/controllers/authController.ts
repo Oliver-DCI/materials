@@ -16,6 +16,7 @@ export const createUser = async (
     if (!email || !username || !password) {
       throw CreateHttpError(400, "Fehlenden einige Daten");
     }
+    
     const existingUser = await User.findOne({
       where: { email },
     });
@@ -25,6 +26,7 @@ export const createUser = async (
       throw CreateHttpError(401, "Email ist bereits vorhanden");
     }
     // ## User erstellen
+    // const INSERT INTO users ('username','email', 'password', 'role') VALUES (...)
     const newUser = await User.create({
       username,
       email,
@@ -80,6 +82,7 @@ export const loginUser = async (
     // ### Token signieren
     const token = jwt.sign(payload, secretKey, { expiresIn: "1h" });
 
+    //res.cookie("toke", {})
     // ## Token schicken füs Frontend
     return res.json({
       msg: "Login erfolgreich",

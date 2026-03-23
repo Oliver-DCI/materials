@@ -29,10 +29,10 @@ const MainLayout = () => {
           </Link>
 
           <nav className="hidden md:flex items-center gap-6 font-medium text-gray-50 dark:text-gray-300">
-            <Link to="/" className="hover:text-blue-500 transition-colors">
+            {/*             <Link to="/" className="hover:text-blue-500 transition-colors">
               Home
             </Link>
-
+ */}
             {token && (
               <>
                 {/* Profil ist für jeden Sichtbar, der einen Token hat */}
@@ -55,12 +55,20 @@ const MainLayout = () => {
 
                 {/* Admin Panel EXKLUSIV für Admins */}
                 {role === "admin" && (
-                  <Link
-                    to="/admin"
-                    className="text-amber-500 hover:text-amber-600 font-bold border-l pl-6 border-gray-300 dark:border-slate-600"
-                  >
-                    Admin Panel
-                  </Link>
+                  <>
+                    <Link
+                      to="/admin"
+                      className="text-amber-500 hover:text-amber-600 font-bold border-l pl-6 border-gray-300 dark:border-slate-600"
+                    >
+                      Admin Panel
+                    </Link>
+                    <Link
+                      to="/users"
+                      className="text-amber-500 hover:text-amber-600 font-bold border-l pl-6 border-gray-300 dark:border-slate-600"
+                    >
+                      Users
+                    </Link>
+                  </>
                 )}
               </>
             )}

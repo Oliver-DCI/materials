@@ -1,6 +1,6 @@
 import { Sequelize } from "sequelize";
-//import * as pg from "../../../node_modules/@types/pg";
-import pg from "../node_modules/@types/pg";
+
+import pg from "pg";
 
 const dbName = process.env.DB_NAME as string;
 const dbUser = process.env.DB_USER as string;

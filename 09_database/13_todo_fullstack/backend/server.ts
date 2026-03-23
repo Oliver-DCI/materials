@@ -34,7 +34,7 @@ app.get("/", (request: Request, response: Response, next: NextFunction) => {
  */
 // ##
 app.get("/", (req: Request, res: Response, next: NextFunction) => {
-  res.status(200).json({ mgs: " Wir lernen backend !" });
+  res.status(200).json({ mgs: " Wir lernen backend  Sandra!" });
 });
 
 //## Routes an den Server anmelden
