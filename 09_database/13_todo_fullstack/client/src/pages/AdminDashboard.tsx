@@ -2,10 +2,10 @@
 
 const AdminDashboard = () => {
   return (
-    <div className="min-h-screen bg-gray-50 ">
-      <div className="flex items-center justify-center gap-4">
-        <h2>AdminDashboard</h2>
-      </div>
+    <div className="min-h-[calc(100vh-64px)] flex items-center justify-center p-4">
+      <h3 className="text-2xl font-bold text-center mb-6 text-gray-800">
+        Dashboard
+      </h3>
     </div>
   );
 };

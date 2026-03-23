@@ -6,15 +6,12 @@ _Hacker nutzen SQL-Injection-Angriffe, um in eine Website-Datenbank einzudringen
 
 ## Lernziele
 
-- Verständnis der **OWASP Top 10** (Injection als kritischster Punkt).
 - Funktionsweise von **SQL Injections** (SQLi) verstehen und reproduzieren.
 - Implementierung von Abwehrmechanismen (**Prepared Statements & Validation**).
 
 ---
 
 ## 0. Eure aktuellen Kenntnisse
-
-Bevor wir tiefer eintauchen, rufen wir uns in Erinnerung, was ihr bereits wisst:
 
 - **Frontend / Client:**
   - Routen-Schutz (Guards/Redirects) - (z.B. `navigate("/todo")`).
@@ -61,6 +58,7 @@ Der Schutz digitaler Systeme vor Angriffen. Dabei fokussieren wir uns auf die **
 ### 1.3 Das OWASP Top 10 Framework
 
 Die **Open Web Application Security Project (OWASP)** listet regelmäßig die gefährlichsten Lücken auf. **Injection** steht seit Jahrzehnten fast immer auf Platz 1 oder 2.
+
 👉 [Offizielle OWASP Top 10 Seite](https://owasp.org/Top10/)
 
 ---
@@ -92,19 +90,21 @@ SQL Injection entsteht, wenn **User-Eingaben direkt mit SQL-Befehlen verkettet w
 
 Ein klassischer (unsicherer) Query im Backend:
 
-```sql
-SELECT * FROM users WHERE username = '$username' AND password = '$password';
+```ts
+const query = `SELECT * FROM users WHERE email = '$email' AND password = '$password'`;
 ```
 
 **Der Angriff:**
-Ein Angreifer gibt als Username folgendes ein: `' OR 1=1 --`
-Der resultierende SQL-Befehl lautet:
+Ein Angreifer gibt in der Email folgendes ein: `"email": " ' OR '1'= '1' --"`
 
 ```sql
-SELECT * FROM users WHERE username = '' OR 1=1 --' AND password = '...';
+{
+  "email": "' OR '1'='1' --",
+  "password": "egal"
+}
 ```
 
-- **`OR 1=1`**: Ist immer wahr. Die Datenbank gibt den ersten User der Tabelle zurück (meistens den Admin).
+- **`OR '1'='1'`**: Ist immer wahr. Die Datenbank gibt den ersten User der Tabelle zurück (meistens den Admin).
 - **`--`**: Kommentiert den Rest der Zeile (das Passwort-Check) einfach aus.
 
 ### 2.3 Varianten der Injection
@@ -117,45 +117,46 @@ SELECT * FROM users WHERE username = '' OR 1=1 --' AND password = '...';
 
 ![Bild](./assest/blind_sql_injection.png)
 
+**Der Angriff:**
+Ein Angreifer gibt in der Email folgendes ein: `"email": " admin@test.de' --"`
+
+```ts
+{
+  "email": " admin@test.de' --",
+  "password": "egal"
+}
+```
+
+- Die Email wird erkannt und ab `' --"` wird alles auskommentiert.
+
+- **`--`**: Kommentiert den Rest der Zeile einfach aus.
+
 ---
 
+### Datenbank löschen
+Es kann auch vorkommen, dass unsere Datenbank gelöscht werden kann.
+
+```ts
+{
+  "email": "admin@test.de'; DROP TABLE users; --",
+  "password": "123"
+}
+```
 ## 3. Wie kann ich SQL-Injection-Angriffe verhindern?
 
 ### 3.1 Unsicherer Code (Beispiel Node.js/Sequelize)
-
-Hier nutzen wir Template Literals, was extrem gefährlich ist:
-
-```ts
-app.post("/login", async (req, res) => {
-  const { username, password } = req.body;
-
-  // GEFÄHRLICH: String-Konkatenation
-  const query = `SELECT * FROM users WHERE username = '${username}' AND password = '${password}'`;
-
-  const [user] = await sequelize.query(query);
-  res.json(user);
-});
-```
-
-### 3.2 Die Lösung: Prepared Statements
 
 Die Datenbank erhält erst das "Skelett" des Befehls und dann die Daten separat. Die Daten werden niemals als Code ausgeführt.
 
 **Variante A: Mit dem Sequelize ORM (Empfohlen)**
 
 ```ts
+//...
 const user = await User.findOne({
-  where: { username, password }, // Sequelize nutzt intern automatisch Prepared Statements
+  where: { email: email }, // Sequelize nutzt intern automatisch Prepared Statements
 });
-```
-
-**Variante B: Parameter Binding (Raw Query)**
-
-```ts
-await sequelize.query(
-  "SELECT * FROM users WHERE username = ? AND password = ?",
-  { replacements: [username, password] },
-);
+const isMachPassword = await bcrypt.compare(user, user.password);
+//...
 ```
 
 ---
@@ -205,11 +206,12 @@ Denke immer daran: **Anwendungssicherheit ist ein fortlaufender Prozess.** Es is
 
 ## Weitere Links zum Lesen
 
+- [Preventing SQL Injection with Sequelize](https://medium.com/@DanielAlvesOmnes/preventing-sql-injection-with-sequelize-6318c32eb3de)
 - [OWASP Top 10](https://owasp.org/Top10/)
 
 - [SQL Injection Erklärung](https://owasp.org/www-community/attacks/SQL_Injection)
 - [XSS Erklärung](https://owasp.org/www-community/attacks/xss/)
-- [SQL-Injection: Der HACK, der Ihre Datenbank in Sekunden ruinieren kann!](https://www.youtube.com/watch?v=cG4FPks53AU)
+- [SQL-Injection: Der HACK, der Ihre Datenbank in Sekunden ruinieren kann! - Video](https://www.youtube.com/watch?v=cG4FPks53AU)
 - [Was ist SQL-Injection und wie läuft sie ab?](https://www.avast.com/de-de/c-sql-injection#:~:text=Eingabebereinigung%20zu%20umgehen.-,Folgen%20von%20SQL%2DInjection%2DAngriffen,Person%20oder%20ganze%20Unternehmen%20haben.)
 
 - [Die Anatomie einer SQL-Injection-Attacke ...](https://www.kiteworks.com/de/risiko-compliance-glossar/sql-injection-attack/#:~:text=Erstellen%20b%C3%B6sartiger%20SQL%2DAnweisungen,Datenbank%20der%20Anwendung%20gesendet%20werden.)
