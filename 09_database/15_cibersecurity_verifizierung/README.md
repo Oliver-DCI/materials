@@ -18,7 +18,7 @@ In der Security gilt das eiserne Gesetz: **Traue niemals dem User-Input.** Egal 
 
 ---
 
-## 2. Der MFA-Workflow (Unser Projekt heute)
+## 2. Der MFA-Workflow
 
 Wir simulieren heute einen klassischen **Besitz-Faktor**. Der User beweist durch den Zugriff auf sein E-Mail-Postfach, dass er der rechtmäßige Besitzer des Accounts ist.
 
