@@ -1,10 +1,33 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import { api } from "../services/api";
 
 export default function Login() {
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+
+  // ######
+  const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+
+    const formData = new FormData(e.currentTarget);
+    const data = Object.fromEntries(formData);
+
+    try {
+      // ## localhost/3500/api/auth/
+      // ## login
+      await api.post("/login", data);
+      navigate("/profile"); // Zum Test
+    } catch (err: any) {
+      console.error(err);
+      setError(err.response.data?.message || "Fehler beim Logging");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[80vh]">
@@ -18,7 +41,7 @@ export default function Login() {
           </div>
         )}
 
-        <form className="flex flex-col gap-3">
+        <form onSubmit={handleLogin} className="flex flex-col gap-3">
           <input
             name="email"
             type="email"
@@ -38,7 +61,7 @@ export default function Login() {
             disabled={loading}
             className="mt-2 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-2xl transition-all active:scale-95 disabled:opacity-50"
           >
-            {loading ? "Wird geprüft..." : "Anmelden"}
+            {loading ? "Warte...." : "Anmelden"}
           </button>
         </form>
 

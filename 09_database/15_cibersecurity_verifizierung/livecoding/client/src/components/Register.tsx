@@ -1,10 +1,37 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
+import { api } from "../services/api";
 
 export default function Register() {
   const [message, setMessage] = useState("");
   const navigate = useNavigate();
+
+  // localhost:3500/api/auth/register
+  // "/register"
+  // const handleRegister = async (e: React.FormEvent<HTMLFormElement>) => {
+  //
+  const handleRegister = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault(); // ! Wichtig beim Formular
+
+    const formData = new FormData(e.currentTarget);
+    const data = Object.fromEntries(formData);
+
+    const userEmail = data.email as string;
+
+    try {
+      await api.post("/register", data);
+      setMessage("Bitte verifiziere deine Email");
+
+      //navigate("/verify")
+      setTimeout(() => {
+        navigate("/verify", { state: { email: userEmail } });
+      }, 1500);
+    } catch (error) {
+      console.error(error);
+      setMessage("Fehler beim Registrieren");
+    }
+  };
 
   return (
     <div className="min-h-[calc(100vh-64px)] flex flex-col items-center justify-center ">
@@ -12,7 +39,7 @@ export default function Register() {
         <h2 className="text-xl font-bold mb-4">Registrieren</h2>
         {message && <p className="mb-4 text-blue-600 text-sm">{message}</p>}
 
-        <form className="flex flex-col gap-2">
+        <form onSubmit={handleRegister} className="flex flex-col gap-2">
           <input
             name="username"
             type="text"

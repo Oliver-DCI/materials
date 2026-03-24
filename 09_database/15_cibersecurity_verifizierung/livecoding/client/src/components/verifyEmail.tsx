@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
+import { api } from "../services/api";
 
 function VerifyEmail() {
   const [code, setCode] = useState("");
@@ -10,6 +11,39 @@ function VerifyEmail() {
 
   // Email aus dem State holen
   const email = location.state?.email || "";
+
+  useEffect(() => {
+    if (!email) {
+      console.log("Es wurde keine Email gefunden");
+      navigate("/register");
+    }
+  }, [email, navigate]);
+
+  // localhost:3500/api/auth/verify
+  const handleVerify = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!email) {
+      setError("Es wurde keine Email gefunden");
+      return;
+    }
+    setError("");
+    setLoading(true);
+
+    try {
+      // ### Fetchen
+      const response = await api.post("/verify", {
+        code: code,
+        email: email,
+      });
+
+      alert(response?.data?.message || "Die Email wurde verifiziert, Cool!");
+      navigate("/login");
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="max-w-md mx-auto mt-20 p-6 bg-white rounded-xl shadow-md border border-slate-200">
@@ -24,7 +58,7 @@ function VerifyEmail() {
         gesendet haben.
       </p>
 
-      <form>
+      <form onSubmit={handleVerify}>
         <input
           type="text"
           inputMode="numeric"
