@@ -31,7 +31,9 @@ async function start() {
 
     try {
       if (!email || !password || !username) {
-        return res.status(400).json({ msg: "Trage alle Felder ein !" });
+        return res
+          .status(400)
+          .json({ msg: "Füge alle Felder Inputfelder ein !" });
       }
       // ## 1. Prüfen, ob User schon existiert
       const existUser = await User.findOne({ where: { email } });
@@ -50,99 +52,109 @@ async function start() {
 
       // ### code:
       const code = Math.floor(100000 + Math.random() * 900000).toString();
+      const  expiresAt = new Date(Date.now() + 10 * 60000)
       //### Model
-      //console.log(code);
 
       await VerificationCode.create({
         code,
         userId: user.id,
+        expiresAt: expiresAt
       });
       // ### Funktion
       // await sendVerificatonCode(email: string, code: string)
       await sendVerificationCode(email, code);
 
-      console.log("Das ist der Code");
-
-      res.json({ msg: "Prüfe die Link für die Verifizierung", user: user });
+      res.status(201).json({ msg: "Prüfe die Link für die Verifizierung", user: user });
     } catch (error) {
-      console.log("fehler beiem Registrieren", error);
+      console.log("fehler beim Registrieren", error);
+      res.status(500).json({ error: " Fehler dbei der Regstrierung" });
     }
   });
 
   //#### VERYFY : POST
   app.post("/api/auth/verify", async (req: Request, res: Response) => {
     const { email, code } = req.body;
-    if (!email || !code) {
-      return res
-        .status(400)
-        .json({ msg: "Email oder Code ist nicht angekommen" });
-    }
-    // ## finden eines Users mittels einer Email
-    const user = await User.findOne({
-      where: { email },
-      include: [VerificationCode],
-    });
+    try {
+      if (!email || !code) {
+        return res
+          .status(400)
+          .json({ msg: "Email oder Code ist nicht angekommen" });
+      }
+      // ## finden eines Users mittels einer Email
+      const user = await User.findOne({
+        where: { email },
+        include: [VerificationCode],
+      });
 
-    // ## Ist  der User in de DB
-    if (!user) {
-      return res.status(401).json({ msg: "Der User ist nicht gefunden " });
-    }
+      // ## Ist  der User in de DB
+      if (!user) {
+        return res.status(401).json({ msg: "Der User ist nicht gefunden " });
+      }
 
-    // ## check Code
-    const savedCode = user.VerificationCode;
-    console.log("savedCode", savedCode);
-    console.log("savedCode-Code", savedCode?.code);
+      // ## check Code
+      const savedCode = user.VerificationCode;
+      //console.log("savedCode", savedCode);
+      //console.log("savedCode-Code", savedCode?.code);
 
-    if (!savedCode || savedCode.code !== code) {
-      return res
-        .status(400)
-        .json({ msg: "Der Code wurde nicht gefunden  oder ist ungültig" });
-    }
+      if (!savedCode || savedCode.code !== code) {
+        return res
+          .status(400)
+          .json({ msg: "Der Code wurde nicht gefunden  oder ist ungültig" });
+      }
 
-    //### Prüfen, ob der Code noch gültig ist
-    // 10?: OK: false
-    if (new Date() > savedCode.expiresAt) {
+      //### Prüfen, ob der Code noch gültig ist
+      // 10?: OK: false
+      if (new Date() > savedCode.expiresAt) {
+        await savedCode.destroy();
+        return res.status(400).json({ msg: "Der Code ist abgelaufen" });
+      }
+
+      user.isVerified = true;
+      await user.save();
       await savedCode.destroy();
-      return res.status(400).json({ msg: "Der Code ist abgelaufen" });
+
+      res.json({ msg: "Deine Email wurde verifiziert!, danke" });
+    } catch (error) {
+      console.error("Fehler bei der Sendung der Verifierung");
+      res.status(500).json({ error: "Fehler bei der Verifizierung" });
     }
-
-    user.isVerified = true;
-    await user.save();
-    await savedCode.destroy();
-
-    res.json({ msg: "Deine Email wurde verifiziert!, danke" });
   });
 
   // ######### LOGIN: POST
   app.post("/api/auth/login", async (req: Request, res: Response) => {
     const { email, password } = req.body;
 
-    // ## 1- User suchen in der DB
-    const user = await User.findOne({ where: { email } });
+    try {
+      // ## 1- User suchen in der DB
+      const user = await User.findOne({ where: { email } });
 
-    if (!user) {
-      return res.status(401).json({ error: "Zugangsdaten falsch" });
-    }
+      if (!user) {
+        return res.status(401).json({ error: "Zugangsdaten falsch" });
+      }
 
-    // ## 2. Prüfen, ob der Account verifiziert ist
-    // isVerified = true,
-    if (!user.isVerified) {
-      return res.status(403).json({
-        error: "Email wurde  nicht verifiziert",
-        msg: "Bitte verifiziere erst deine Email, um dich einloggen",
+      // ## 2. Prüfen, ob der Account verifiziert ist
+      // isVerified = true,
+      if (!user.isVerified) {
+        return res.status(403).json({
+          error: "Email wurde  nicht verifiziert",
+          msg: "Bitte verifiziere erst deine Email, um dich einloggen",
+        });
+      }
+
+      // ## 3. Check Passwort
+      const isMatch = await bcrypt.compare(password, user.password);
+      if (!isMatch) {
+        return res.status(401).json({ msg: "Zugangsdaten falsch" });
+      }
+
+      // ## 4. response
+      res.json({
+        message: "Login erfolgreich!",
       });
+    } catch (error) {
+      console.error("Fehler beim Einloggen ", error);
+      res.status(500).json({ error: "Fehler bei Einloggen" });
     }
-
-    // ## 3. Check Passwort
-    const isMatch = await bcrypt.compare(password, user.password);
-    if (!isMatch) {
-      return res.status(401).json({ msg: "Zugangsdaten falsch" });
-    }
-
-    // ## 4. response
-    res.json({
-      message: "Login erfolgreich!",
-    });
   });
 
   app.listen(port, () => {

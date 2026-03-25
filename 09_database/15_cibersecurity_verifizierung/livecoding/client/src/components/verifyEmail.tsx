@@ -38,8 +38,8 @@ function VerifyEmail() {
 
       alert(response?.data?.message || "Die Email wurde verifiziert, Cool!");
       navigate("/login");
-    } catch (error) {
-      console.error(error);
+    } catch (err: any) {
+      setError(err.response?.data?.message);
     } finally {
       setLoading(false);
     }
