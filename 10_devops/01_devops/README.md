@@ -150,7 +150,7 @@ Nach dem Release ist vor dem Release.
 
 **_Clone die Aufgabe Bitte:_**
 
-- [Aufgabe](git@github.com:dci-fw-tz-025-d01/modul_devops_basic.git)
+- git@github.com:dci-fw-tz-025-d01/modul_devops_basic.git
 
 **_Ertelle deine Aufgabe im classroom:_**
 
