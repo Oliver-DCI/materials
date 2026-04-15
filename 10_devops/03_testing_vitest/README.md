@@ -1,4 +1,6 @@
-# Qualität sichern mit Vitest & TypeScript
+# Qualität sichern mit Supertest, Vitest & TypeScript
+
+![alt text](./assesst/intro_image.png)
 
 ## Lernziel
 
@@ -32,9 +34,11 @@ Erinnert euch an das Quiz von gestern: Shift Left bedeutet, Fehler so früh wie 
 
 1. **TypeScript** findet Syntaxfehler beim Tippen.
 
-2. **Vitest** findet Logikfehler beim Speichern.
+2. **Supertest** findet Logikfehler beim REST-API.
 
-3. **GitHub Actions (Tag 5)** lässt diese Tests später automatisch bei jedem Pull Request laufen.
+3. **Vitest** findet Logikfehler beim Speichern.
+
+4. **GitHub Actions (Tag 5)** lässt diese Tests später automatisch bei jedem Pull Request laufen.
 
 ## 2. Testing in der DevOps-Kette
 
@@ -122,6 +126,15 @@ Passe deine Scripte an:
 | **Logik**      | Vitest       | Node.js  | Korrekte Berechnung / Daten  |
 | **Komponente** | Vitest + RTL | JSDOM    | Korrektes HTML / Interaktion |
 
+#### Testing in DevOps: Workflow
+
+1. Entwickler schreibt Code ✍️
+2. Tests werden geschrieben (Vitest / Supertest) 🧪
+3. Code wird gepusht (Git)
+4. CI/CD Pipeline startet automatisch
+5. Tests laufen automatisch
+6. Nur fehlerfreier Code wird deployed 🚀
+
 ## 3. 📝 Interaktive Übungen
 
 ### Aufgabe 1: Unit Test & Floating-Point (Math)
@@ -151,6 +164,10 @@ Passe deine Scripte an:
     const badge = screen.getByText(/active/i);
     expect(badge).toHaveClass("bg-green-500");
     ```
+
+## Aufgabe
+
+- [260415-devops-testing-vitest](https://classroom.github.com/a/d6ut3cqs)
 
 ### Referenz Nodejs
 
