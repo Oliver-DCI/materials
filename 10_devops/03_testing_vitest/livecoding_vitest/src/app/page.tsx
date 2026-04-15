@@ -6,6 +6,7 @@ export default function Home() {
       <main className="flex  w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-amber-300/10 ">
         <Greet name="" />
         <Greet name="Max" />
+        <Greet name="David" />
       </main>
     </div>
   );
