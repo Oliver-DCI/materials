@@ -19,6 +19,11 @@ Im ganzen Haus (auf anderen Servern) wissen jetzt alle Bescheid: _"Hey, der Code
 
 ## 2. Das Herzstück: Event-Driven Architektur
 
+![alt text](./assest/example_webhooks_ecommerce.png)
+_E-Commerce Website_
+
+---
+
 "Webhooks dienen dazu, Daten in Echtzeit zu empfangen, anstatt eine API regelmäßig abzufragen (in regelmäßigen Abrufen), um zu prüfen, ob Daten verfügbar sind. Bei Webhooks müssen Sie Ihr Interesse an einem Ereignis nur einmalig, beim Erstellen des Webhooks, bekunden."
 
 In DevOps arbeiten wir Ereignis-gesteuert (Event-Driven). Das bedeutet: Nichts passiert durch Zufall, sondern alles hat einen klaren Auslöser.
@@ -93,3 +98,5 @@ Wenn du Webhooks verstehst, verstehst du die **"Nervenbahnen"** des Internets.
 - [Webhook-Ereignisse und Nutzdaten](https://docs.github.com/en/webhooks/webhook-events-and-payloads)
 - [GitHub: Creating Repository Webhooks](https://www.youtube.com/watch?v=ej7RC1tgepQ)
 - [Webhook.site](Webhook.site)
+
+- [n8n Webhooks: Vollständiges Tutorial (Deutsch)](https://www.youtube.com/watch?v=tbb9G8SpheM)
