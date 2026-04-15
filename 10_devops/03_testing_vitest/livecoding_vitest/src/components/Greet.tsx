@@ -13,6 +13,7 @@ const Greet = ({ name }: GreetProsp) => {
 
   return (
     <div>
+      <h1>Home</h1>
       <button
         className="bg-yellow-700/50 px-3 py-2 rounded-xl "
         onClick={() => setIsLoggedIn(true)}
