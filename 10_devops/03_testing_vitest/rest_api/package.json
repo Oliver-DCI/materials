@@ -4,7 +4,11 @@
   "type": "module",
   "private": true,
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "supertest": "^7.2.2"
+  },
+  "scripts": {
+    "test": "bun test"
   },
   "peerDependencies": {
     "typescript": "^5"

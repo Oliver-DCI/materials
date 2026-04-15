@@ -1,6 +1,6 @@
 import express from "express";
 
-export const app = express();
+const app = express();
 
 const users = [
   { id: 1, name: "Jana" },
@@ -43,4 +43,5 @@ app.post("/", (req, res) => {
   res.status(201).json(newUser);
 });
 
-app.listen(3000, () => console.log("server is running at port 3000"));
+//app.listen(3000, () => console.log("server is running at port 3000"));
+export default app;
