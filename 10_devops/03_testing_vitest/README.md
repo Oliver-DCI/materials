@@ -2,7 +2,7 @@
 
 ![alt text](./assesst/intro_image.png)
 
-## Lernziel
+## Lernziele
 
 Am Ende dieses Tages werdet ihr in der Lage sein, automatisierte Unit-Tests für eure Geschäftslogik zu schreiben und zu verstehen, wie diese Tests als „Gatekeeper“ in einer CI/CD-Pipeline fungieren, um fehlerhafte Deployments zu verhindern.
 
