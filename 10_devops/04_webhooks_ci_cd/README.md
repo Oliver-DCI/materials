@@ -1,7 +1,7 @@
 # 🤖 Webhooks – Der "Digitale Klatsch-Detektor"
 
 ![...](./assest/bsp_webhoks_ecommerce.png)
-_Beispiel_
+_Beispiel Polling Event_
 
 ## 1. 🍼 Die Einfache Erklärung. Zauberklingel
 
@@ -15,11 +15,25 @@ Im ganzen Haus (auf anderen Servern) wissen jetzt alle Bescheid: _"Hey, der Code
 - Ohne Webhooks müsste der Test-Roboter jede Sekunde fragen: _"Bist du fertig? ... Bist du jetzt fertig? ... Und jetzt?"_. Das wäre super anstrengend.
 - **Mit Webhooks** schläft der Roboter einfach, bis GitHub ihn "wachklingelt"|[...](https://docs.github.com/en/webhooks/about-webhooks).
 
+### 1.1 **Bekannte Plattformen mit Webhook-Integration**
+
+| Kategorie                | Beispiele                            | Typische Webhook-Events                        |
+| :----------------------- | :----------------------------------- | :--------------------------------------------- |
+| **E-Commerce & Payment** | **Stripe**, PayPal, Shopify          | "Zahlung erfolgreich", "Bestellung aufgegeben" |
+| **Entwicklung (Git)**    | **GitHub**, GitLab, Bitbucket        | "Code wurde gepusht", "Pull Request erstellt"  |
+| **Kommunikation**        | **Slack**, Discord, Microsoft Teams  | "Neue Nachricht", "Benutzer tritt Channel bei" |
+| **Automatisierung**      | **Zapier**, Make (Integromat), IFTTT | "Trigger für Workflow-Start"                   |
+| **CRM & Marketing**      | Salesforce, Hubspot, Mailchimp       | "Neuer Lead angelegt", "Newsletter abgemeldet" |
+
 ---
+
+### 1.2 **Warum sind sie so verbreitet?**
+
+Ohne Webhooks müssten Automatisierungs-Tools wie **Zapier** jede Minute bei tausenden Diensten nachfragen, ob es etwas Neues gibt. Das würde das Internet buchstäblich verlangsamen. Durch Webhooks "schläft" die Verbindung, bis tatsächlich etwas passiert.
 
 ## 2. Das Herzstück: Event-Driven Architektur
 
-![alt text](./assest/example_webhooks_ecommerce.png)
+![alt text](./assest/example_webhook_ecommerce.png)
 _E-Commerce Website_
 
 ---
@@ -28,7 +42,9 @@ _E-Commerce Website_
 
 In DevOps arbeiten wir Ereignis-gesteuert (Event-Driven). Das bedeutet: Nichts passiert durch Zufall, sondern alles hat einen klaren Auslöser.
 
-**Die Kette der Automatisierung**
+### 2.1 **Die Kette der Automatisierung**
+
+![alt text](./assest/webhook_components.png)
 
 1. **Das Ereignis (Event)** Du tippst auf deinem Rechner: `git push`. Dein Code landet bei GitHub.
 
@@ -49,7 +65,7 @@ Um das Prinzip zu verstehen, haben wir im Unterricht folgende Rollen verteilt:
 
 ---
 
-## 3. Was haben wir gelernt? (Key Learnings)
+## 3. Was haben wir gelernt?
 
 ### 3.1 Webhook.site – Unser Fenster zur Cloud
 
@@ -63,11 +79,25 @@ Normalerweise müsste man ständig nachfragen (Polling). Webhooks kehren das Pri
 
 Wir haben das Feld **"Secret"** gesehen. In der Profi-Welt stellen wir damit sicher, dass nur GitHub uns "anklingeln" darf und keine fremden Hacker.
 
+### **Webhook vs. Polling im Überblick**
+
+| Merkmal             | Polling (Klassisch)                     | Webhook (Modern)                      |
+| :------------------ | :-------------------------------------- | :------------------------------------ |
+| **Prinzip**         | **Pull:** Empfänger fragt ständig nach. | **Push:** Sender liefert Daten aktiv. |
+| **Effizienz**       | Hoch (viele unnötige Abfragen).         | Extrem hoch (nur bei Ereignis).       |
+| **Geschwindigkeit** | Zeitverzögerung (Intervall-abhängig).   | **Echtzeit** (sofortiger Datenfluss). |
+| **Ressourcen**      | Belastet Server und Bandbreite.         | Schont Ressourcen & ist skalierbar.   |
+| **Aussage**         | „Gibt es schon was Neues?“              | **„Hier ist das Ergebnis!“**          |
+
+---
+
+> **Fazit:** Während Polling mühsames "Nachhaken" ist, sind Webhooks die effiziente Direktverbindung für moderne, ereignisgesteuerte Systeme.
+
 ---
 
 ## 4. Ausblick auf Tag 5: GitHub Actions
 
-Morgen ersetzen wir unseren passiven Briefkasten (Webhook.site) durch eine **echte Fabrik**: **GitHub Actions**.
+Am Montag ersetzen wir unseren passiven Briefkasten (Webhook.site) durch eine **echte Fabrik**: **GitHub Actions**.
 
 GitHub Actions ist wie ein Ohr, das direkt in GitHub eingebaut ist. Sobald der Webhook intern "klingelt", passiert folgendes:
 
@@ -99,4 +129,7 @@ Wenn du Webhooks verstehst, verstehst du die **"Nervenbahnen"** des Internets.
 - [GitHub: Creating Repository Webhooks](https://www.youtube.com/watch?v=ej7RC1tgepQ)
 - [Webhook.site](Webhook.site)
 
+**Videos**
+
 - [n8n Webhooks: Vollständiges Tutorial (Deutsch)](https://www.youtube.com/watch?v=tbb9G8SpheM)
+- [Webhooks for Beginners – From Polling to Real‑Time Events](https://www.youtube.com/watch?v=bXY7899m6M8)
