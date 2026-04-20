@@ -40,8 +40,11 @@ Code push → Tests laufen → Build → Deployment
 
 **Beschreibung**
 → **Name**, Wie heißt die Action?
+
 → **On**, der Auslöser(Trigger)
+
 → **Runs-on**, der gemietete Computer bei GitHub.
+
 → **Steps**, was der Computer nacheinander tun soll.
 
 _Erst verstehen, dann erweiteren_
