@@ -4,8 +4,9 @@
 
 - den Unterschied zwischen **Image** und **Container** verstehen
 - grundlegende Docker-Befehle sicher anwenden
-- einen Container **erstellen, starten, stoppen und löschen**
+- Container verwalten (**anzeigen**, **erstellen, starten, stoppen und löschen**)
 - verstehen, warum Docker reale Probleme in der Entwicklung löst
+- Ports nutzen
 - den Zusammenhang zwischen `create + start` und `run` erkennen
 
 ---
@@ -113,7 +114,7 @@ Ein Image ist **unveränderlich**, ein Container ist **lebendig**.
 docker pull mongo
 ```
 
----
+## → Lädt das MongoDB-Image von Docker Hub
 
 ### 4.2 Image anzeigen
 
@@ -121,7 +122,7 @@ docker pull mongo
 docker images
 ```
 
----
+## → Zeigt alle heruntergeladenen Images
 
 ### 4.3 Container erstellen (WICHTIG!)
 
@@ -131,62 +132,73 @@ docker create --name my-mongo mongo
 
 ```
 
-➡️ Container existiert, läuft aber noch nicht!
+→ Container existiert, läuft aber noch nicht!
 
 ---
 
 ### 4.4 Container starten
 
 ```bash
-docker start mongo
+docker start conatiner_id
+## Oder
 docker start my-mongo
 ```
 
----
-
-### 4.5 Status prüfen
+### 4.5 Laufende Container anzeigen
 
 ```bash
 docker ps
 ```
 
+### 4.6 Alle Container anzeigen
+
 ```bash
 docker ps -a
 ```
-
----
 
 ### 4.6 Container stoppen
 
 ```bash
 docker stop my-mongo
+## oder
+docker stop container_id
 ```
 
----
-
-### 4.7 Container erneut starten
-
-```bash
-docker start my-mongo
-```
-
----
-
-### 4.8 Container löschen
+### 4.7 Container löschen
 
 ```bash
 docker rm my-mongo
+## Oder
+docker rm conatiner_id
 ```
 
-⚠️ Nur möglich, wenn gestoppt!
+→ ⚠️ Nur möglich, wenn gestoppt!
 
 ---
 
-### 4.9 Image löschen
+### 4.8 Image löschen
 
 ```bash
 docker image rm mongo
 ```
+
+## 5. Port einrichten und `docker run`
+
+**`docker run = docker create + docker start`**
+
+```bash
+docker run  --name my-mongo -d -p 27017:27017 mongo
+docker run --name my-server -d -p 8080:80 nginx
+```
+
+**Zugriff** Browser öffnen → Erfolgserlebnis(`http://localhost:8080/`)
+**Zugriff** `localhost:8080``
+
+#### 🔍 Erklärung
+
+- `-d` → Hintergrund
+- `--name` → Name
+- `-p` → Port(Publish)
 
 ---
 
@@ -210,11 +222,11 @@ Docker verbessert die Portabilität, Skalierbarkeit und Ressourceneffizienz von 
 
 ---
 
-## 5. Vereinfachung: `docker run`
+## 6. Alles in einem:: `docker run`
 
 ```bash
-docker run  --name my-mongo -d -p27017:27017 mongo
-docker run --name my-server -d -p8080:80 nginx
+docker run  --name my-mongo -d -p 27017:27017 mongo
+docker run --name my-server -d -p 8080:80 nginx
 ```
 
 ## Browser öffnen → Erfolgserlebnis(`http://localhost:8080/`)
@@ -229,11 +241,9 @@ docker run --name my-server -d -p8080:80 nginx
 
 ### Zusammenfassend
 
-**`docker run = docker create + docker start`**
-
 ---
 
-## 6. Zusammenfassung
+## 7. Zusammenfassung
 
 ### Docker Workflow – Übersicht
 
