@@ -6,7 +6,7 @@
 
 A) Ein Betriebssystem
 
-B) Eine Software zum Verpacken und Ausführen von Anwendungen
+B) Eine Software zum Verpacken und Ausführen von Anwendungen ✅
 
 C) Eine Programmiersprache
 
@@ -16,7 +16,7 @@ D) Eine Datenbank
 
 A) Langsame Internetverbindung
 
-B) Unterschiedliche Versionen und Umgebungen
+B) Unterschiedliche Versionen und Umgebungen ✅
 
 C) Zu wenig Speicherplatz
 
@@ -28,7 +28,7 @@ A) Nur der Code
 
 B) Nur das Betriebssystem
 
-C) Anwendung, Abhängigkeiten und Konfiguration
+C) Anwendung, Abhängigkeiten und Konfiguration ✅
 
 D) E-Mails, Dokumente
 
@@ -38,7 +38,7 @@ A) Ein physischer Server
 
 B) Eine virtuelle Maschine mit eigenem OS(Betriebssystem)
 
-C) Eine isolierte Umgebung für Anwendungen
+C) Eine isolierte Umgebung für Anwendungen ✅
 
 D) Ein Netzwerkprotokoll
 
@@ -48,7 +48,7 @@ A) Sie sind langsamer als Vitual Maschinen.
 
 B) Sie benötigen ein eigenes Betriebssystem
 
-C) Sie starten schnell und sind leichtgewichtig
+C) Sie starten schnell und sind leichtgewichtig ✅
 
 D) Sie funktionieren nur auf Linux
 
@@ -56,7 +56,7 @@ D) Sie funktionieren nur auf Linux
 
 A) Weil er nur auf mobilen Geräten läuft.
 
-B) Weil er sich den Kernel mit dem Host-System teilt.
+B) Weil er sich den Kernel mit dem Host-System teilt. ✅
 
 C) Weil er aus weniger Code-Zeilen besteht.
 
@@ -64,13 +64,13 @@ D) Weil er keine Daten speichern kann.
 
 ## 6.Wie lange dauert der Start eines Docker-Containers im Vergleich zu einer VM typischerweise?
 
-A) Stunden.
+A) Stunden
 
-B) Mehrere Minuten.
+B) Mehrere Minuten
 
-C) Wenige Sekunden.
+C) Wenige Sekunden ✅
 
-D) Es gibt keinen Zeitunterschied.
+D) Es gibt keinen Zeitunterschied
 
 ## 7. Was beschreibt die Eigenschaft 'isoliert' bei einem Container?
 
@@ -80,17 +80,17 @@ B) Der Container kann nur von einer Person gleichzeitig genutzt werden.
 
 C) Der Container hat keinen Zugang zum Internet.
 
-D) Die Anwendung läuft unabhängig vom restlichen System und beeinflusst andere Container nicht.
+D) Die Anwendung läuft unabhängig vom restlichen System und beeinflusst andere Container nicht. ✅
 
 ## 7. Welchen Ressourcenverbrauch hat ein Docker-Container im Vergleich zu einer VM typischerweise?
 
-A) MB-Bereich (Megabyte).
+A) MB-Bereich (Megabyte)  ✅
 
-B) GB-Bereich (Gigabyte).
+B) GB-Bereich (Gigabyte)
 
-C) Keinen Speicherverbrauch.
+C) Keinen Speicherverbrauch
 
-D) Genau denselben wie eine VM.
+D) Genau denselben wie eine VM
 
 ## 8. Was beschreibt ein Docker-'Image' am besten?
 
@@ -100,4 +100,4 @@ B) Ein laufender Prozess auf dem Host-System.
 
 C) Ein Tool zum Überwachen der CPU-Auslastung.
 
-D) Eine schreibgeschützte Vorlage (Blueprint), die alle Anweisungen zum Erstellen eines Containers enthält.
+D) Eine schreibgeschützte Vorlage (Blueprint), die alle Anweisungen zum Erstellen eines Containers enthält. ✅
