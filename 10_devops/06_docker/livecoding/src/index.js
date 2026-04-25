@@ -17,7 +17,7 @@ const connectDB = async () => {
     await mongoose.connect(url);
     console.log("Meine Db läuft");
   } catch (err) {
-    console.log("Datenbank konnte nicht starten", err);
+    console.log("Datenbank köonnte nicht starten", err);
   }
 };
 
