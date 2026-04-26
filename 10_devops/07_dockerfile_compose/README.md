@@ -110,7 +110,7 @@ docker run -d \
 
 ## 2. Docker Compose: Der Dirigent des Orchesters 🎼
 
-Ein modernes Projekt braucht Harmonie zwischen Backend und Datenbank. **Docker Compose** ist der Dirigent, der alle Services gleichzeitig startet und miteinander verbindet.
+Ein modernes Projekt braucht Harmonie zwischen Backend und Datenbank. **Docker Compose** fungiert als Dirigent: Es orchestriert alle Services, startet sie in der richtigen Reihenfolge und vernetzt sie automatisch.
 
 ---
 
@@ -118,124 +118,108 @@ Ein modernes Projekt braucht Harmonie zwischen Backend und Datenbank. **Docker C
 
 ---
 
-### Warum `docker-compose.yml`?
+### Warum nutzne wir `docker-compose.yml`?
 
-Statt drei Terminals mit langen Befehlen offen zu haben, nutzen wir eine einzige Konfigurationsdatei.
-
+Anstatt mehrere Terminals zu öffnen und komplexe `docker run`-Befehle manuell einzutippen, bündeln wir die gesamte Infrastruktur in einer einzigen Konfigurationsdatei.
 Mit nur einem Befehl:
+
+**Der "Magic Command":**
+
+Ein einziger Befehl startet dein komplettes System (Datenbank + Backend):
 
 ```bash
 docker compose up --build
 ```
 
+(Das Flag --build stellt sicher, dass Code-Änderungen sofort in das Image übernommen werden.)
+
 ### 2.1 Die wichtigsten Bausteine
 
-- **Services**: Definiert deine Apps (z.B. `backend`, `db`).
-- **Networks**: Docker erstellt ein unsichtbares Netz. Das Backend erreicht die DB einfach über den Namen `db`. Keine komplizierten IP-Adressen!
+- **Services**: Hier definiert due deine Anwendungen. IN unserem Fall `app` (das Backend) und `db`(Die PostgrestSQL-Datenbank).
 
-Docker erstellt automatisch ein internes Netzwerk zwischen den Containern.
+- **Volumes (Das "Langzeitgedächtnis"):** Standardmäßig sind Container "vergesslich". Wird ein Datenbank-Container gelöscht, sind die Daten weg. Volumes speichern deine Daten (z. B. deine Todos) sicher auf deiner echten Festplatte.
 
-Das bedeutet:
+- **Ohne Volumes:** Datenverlust bei Container-Stopp.
+- **Mit Volumes:** Deine Daten überleben Updates und Neustarts.
 
-Das Backend kann die Datenbank direkt über ihren Service-Namen erreichen — ganz ohne IP-Adressen.
+**Netzwerk-Power: Kommunikation der Container**
 
-```bash
-192.168.1.77
-```
+Docker Compose erstellt automatisch ein **internes, isoliertes Netzwerk**. Das ist der größte Vorteil für dich als Entwickler:
 
-Sondern einfach:
+**So sieht der Vergleich aus:**
 
-```bash
-db
-```
+- ❌ Falsch (Lokal): `localhost:5432` (funktioniert im Container nicht, da localhost dort der Container selbst ist).
 
-- **Volumes**: Das "Langzeitgedächtnis". Wenn ein Container gelöscht wird, bleiben deine Daten (z.B. deine Todos in der DB) auf deiner Festplatte sicher.
+- ✅ Richtig (Docker): `db:5432`
 
-- Ohne Volumes wäre beim Löschen des Containers alles weg.
-- Mit Volumes bleiben die Daten sicher gespeichert.
-
-**Netzwerk-Tipp: Kommunikation der Container**
-Innerhalb von Docker Compose nutzt ihr niemals localhost für die Verbindung zwischen Containern.
-
-- **Verbindungs-String im Code:** `const url = "mongodb://db:27017"`;
-- (Wobei db der Name ist, den ihr in der `docker-compose.yml` vergeben habt)
+**Praxis-Beispiel (Connection String):**
+In deiner App nutzt du den Namen, den du in der `docker-compose.yml` vergeben hast:
+`DATABASE_URL=postgresql://myuser:mypassword@db:5432/mytododb`
 
 ---
 
-### 2.2 Die "Magischen Befehle"
+### 2.2 Die "Magischen Befehle" (Cheatsheet)
 
-| Befehl                       | Was passiert?                                                 |
-| :--------------------------- | :------------------------------------------------------------ |
-| **`docker-compose up -d`**   | "Alle Musiker auf die Bühne!" (Startet alles im Hintergrund). |
-| **`docker-compose logs -f`** | Live-Ticker: Was sagen meine Apps gerade?                     |
-| **`docker-compose down`**    | "Vorhang zu!" (Stoppt und räumt alles sauber auf).            |
+| Befehl                                 | Was passiert?                                                                                     |
+| :------------------------------------- | :------------------------------------------------------------------------------------------------ |
+| **`docker compose up -d`**             | **"Alle Musiker auf die Bühne!"** Startet alle Services im Hintergrund (Detached Mode).           |
+| **`docker compose up --build`**        | **"Kostümprobe & Start!"** Baut dein Image neu (bei Code-Änderungen) und startet dann alles.      |
+| **`docker compose logs -f`**           | **Live-Ticker:** Zeigt dir in Echtzeit, was in deinen Apps passiert (Fehlersuche!).               |
+| **`docker compose ps`**                | **Anwesenheitsliste:** Zeigt an, welche Container gerade laufen und ob sie gesund (healthy) sind. |
+| **`docker compose exec app <befehl>`** | **Direkt-Ansage:** Führt einen Befehl _im_ laufenden Container aus (z.B. für Prisma-Befehle).     |
+| **`docker compose down`**              | **"Vorhang zu!"** Stoppt alle Container und löscht das interne Netzwerk sauber auf.               |
 
----
-
-### 2.3 Docker Compose (App + DB)
-
----
+### 2.3 Docker Compose (App + DB(Postgres) )
 
 ```yml
-version: "3.8"
-
 services:
-  # API Service (Bun + Express + TypeScript)
-  api:
-    # Baut das Image aus dem Dockerfile im aktuellen Ordner
+  # --- DEIN EXPRESS SERVER (Node.js/Bun) ---
+  app:
+    # Sucht das Dockerfile im aktuellen Verzeichnis (.) und baut daraus das Image
     build: .
 
-    # Fester Container-Name
-    container_name: bun-api
+    # Der Name, unter dem der Container in 'docker ps' erscheint
+    container_name: todo-app-container
 
-    # Port-Mapping:
-    # localhost:3000 → Container Port 3000
+    # Port-Weiterleitung: <Host-PC Port>:<Container Port>
     ports:
       - "3000:3000"
 
-    # Startet mongo zuerst
-    # Wichtig: garantiert nicht, dass Mongo schon vollständig bereit ist
-    depends_on:
-      - mongo
-
-    # Environment Variable für MongoDB Verbindung
-    # WICHTIG:
-    # nicht localhost verwenden,
-    # sondern den Service-Namen "mongo"
+    # Variablen, die deine App im Code via process.env auslesen kann
     environment:
-      MONGO_URL: mongodb://mongo:27017/todos
+      # Wichtig: 'db' im Hostnamen bezieht sich auf den Namen des DB-Services unten
+      - DATABASE_URL=postgresql://myuser:mypassword@db:5432/mytododb
 
-    # Volumes für Development
+    # Wartet mit dem Start der App, bis der Datenbank-Container bereit ist
+    depends_on:
+      - db
+
+  # --- DIE POSTGRESQL DATENBANK ---
+  db:
+    # Nutzt ein fertiges Image von Docker Hub (alpine ist besonders klein)
+    image: postgres:15-alpine
+
+    # Fester Name für den Datenbank-Container
+    container_name: postgres-db-container
+
+    # Sorgt dafür, dass die DB bei einem Absturz oder PC-Neustart automatisch neu startet
+    restart: always
+
+    # Diese Variablen konfigurieren den Erststart der Postgres-Datenbank
+    environment:
+      - POSTGRES_USER=myuser # Der Administrator-Nutzer
+      - POSTGRES_PASSWORD=mypassword # Das Passwort dazu
+      - POSTGRES_DB=mytododb # Name der Datenbank, die automatisch erstellt wird
+
+    # Persistenz: Speichert die Daten auf deiner echten Festplatte
+    # Ohne dies wären alle Todos nach einem Container-Stopp gelöscht!
     volumes:
-      # Lokaler Projektordner → Container /app
-      # Änderungen werden sofort synchronisiert
-      - .:/app
+      - postgres_data:/var/lib/postgresql/data
 
-      # Verhindert Probleme mit lokalen node_modules
-      # Container nutzt seine eigenen Dependencies
-      - /app/node_modules
-
-  # MongoDB Service
-  mongo:
-    # Offizielles MongoDB Image von Docker Hub
-    image: mongo
-
-    # Fester Container-Name
-    container_name: mongo-db
-
-    # Port-Mapping:
-    # localhost:27017 → MongoDB Container
-    ports:
-      - "27017:27017"
-
-    # Persistente Daten speichern
-    # Daten bleiben auch nach Container-Neustart erhalten
-    volumes:
-      - mongo_data:/data/db
-
-# Named Volume für MongoDB Daten
+# Definition der Speicherplätze (Volumes)
+# Docker verwaltet den Ordner 'postgres_data' im Hintergrund
 volumes:
-  mongo_data:
+  postgres_data:
 ```
 
 > **Wichtige Empfehlung: `.dockerignore` niemals vergessen**
