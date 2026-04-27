@@ -259,5 +259,5 @@ Denn ohne `dockerignore` kopiert Docker beim Build aoft viel zu viele Dateien.
 
 ### Repository für Übung (`docker-compose` erstellen)
 
-- [Docker Compose mit Bun]()
-- [Docker Compose mit NPM]()
+- [Docker Compose mit Bun](https://github.com/dci-fw-tz-025-d01/docker_docker_compose_bun)
+- [Docker Compose mit NPM](https://github.com/dci-fw-tz-025-d01/docker_compose_npm)
