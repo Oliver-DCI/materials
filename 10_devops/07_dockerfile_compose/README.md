@@ -167,7 +167,7 @@ In deiner App nutzt du den Namen, den du in der `docker-compose.yml` vergeben ha
 | **`docker compose logs -f`**           | **Live-Ticker:** Zeigt dir in Echtzeit, was in deinen Apps passiert (Fehlersuche!).               |
 | **`docker compose ps`**                | **Anwesenheitsliste:** Zeigt an, welche Container gerade laufen und ob sie gesund (healthy) sind. |
 | **`docker compose exec app <befehl>`** | **Direkt-Ansage:** Führt einen Befehl _im_ laufenden Container aus (z.B. für Prisma-Befehle).     |
-| **`docker compose down`**              | **"Vorhang zu!"** Stoppt alle Container und löscht das interne Netzwerk sauber auf.               |
+| **`docker compose down -v`**           | **"Vorhang zu!"** Stoppt alle Container und löscht das interne Netzwerk sauber auf.               |
 
 ### 2.3 Docker Compose (App + DB(Postgres) )
 
@@ -175,11 +175,10 @@ In deiner App nutzt du den Namen, den du in der `docker-compose.yml` vergeben ha
 services:
   # --- DEIN EXPRESS SERVER (Node.js/Bun) ---
   app:
+    # Der Name, unter dem der Container in 'docker ps' erscheint
+    container_name: todo-app
     # Sucht das Dockerfile im aktuellen Verzeichnis (.) und baut daraus das Image
     build: .
-
-    # Der Name, unter dem der Container in 'docker ps' erscheint
-    container_name: todo-app-container
 
     # Port-Weiterleitung: <Host-PC Port>:<Container Port>
     ports:
@@ -193,16 +192,14 @@ services:
     # Wartet mit dem Start der App, bis der Datenbank-Container bereit ist
     depends_on:
       - db
+    # Automatisch DB + Server starten
+    command: sh -c "bunx prisma db push && bun run src/index.ts"
 
   # --- DIE POSTGRESQL DATENBANK ---
   db:
     # Nutzt ein fertiges Image von Docker Hub (alpine ist besonders klein)
+    container_name: todo-db
     image: postgres:15-alpine
-
-    # Fester Name für den Datenbank-Container
-    container_name: postgres-db-container
-
-    # Sorgt dafür, dass die DB bei einem Absturz oder PC-Neustart automatisch neu startet
     restart: always
 
     # Diese Variablen konfigurieren den Erststart der Postgres-Datenbank
@@ -247,10 +244,20 @@ Denn ohne `dockerignore` kopiert Docker beim Build aoft viel zu viele Dateien.
 
 ✅ Beides ist Pflicht.
 
+### Referenz
+
+- [Dockerfile](https://docker-curriculum.com/#dockerfile)
+- [Docker Compose](https://docker-curriculum.com/#docker-compose)
+- [Writing a Dockerfile](https://docs.docker.com/get-started/docker-concepts/building-images/writing-a-dockerfile/)
+- [What is a container?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/)
+
 ### Repository für die Übung (`docker build -t` Images erstellen)
 
-- [docker_my_images-bun](https://github.com/dci-fw-tz-025-d01/docker_my_images)
+- [Docker Images mit Bun](https://github.com/dci-fw-tz-025-d01/docker_my_images)
 
-- [docker_my_images-npm](https://github.com/dci-fw-tz-025-d01/docker_my_images_npm)
+- [Docker Images mit NPM](https://github.com/dci-fw-tz-025-d01/docker_my_images_npm)
 
 ### Repository für Übung (`docker-compose` erstellen)
+
+- [Docker Compose mit Bun]()
+- [Docker Compose mit NPM]()
