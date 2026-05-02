@@ -341,11 +341,11 @@ document.body.innerHTML = "<h1>Hallo Max</h1>";
 Sobald Projekte komplexer werden (z. B. Login-Systeme, Warenkörbe, API-Schnittstellen), schreibt man den Code nicht mehr "Raw" (Plain PHP), sondern nutzt Frameworks. Sie bieten fertige Bausteine für Sicherheit und Struktur.
 
 | Framework          | Fokus / Einsatzgebiet            | Besonderheit                                                                             |
-| :----------------- | :------------------------------- | :--------------------------------------------------------------------------------------- | --- |
+| ------------------ | -------------------------------- | ---------------------------------------------------------------------------------------- |
 | **Laravel**        | Moderne Web-Apps, SaaS, Backends | Sehr beliebt, elegante Syntax, riesiges Ökosystem (Eloquent ORM).                        |
 | **Symfony**        | Große Unternehmens-Anwendungen   | Extrem stabil, modular aufgebaut; wird oft für sehr skalierbare Projekte genutzt.        |
 | **Laminas (Zend)** | Enterprise-Lösungen              | Fokus auf Sicherheit und Standards im Firmenumfeld.                                      |
-| **Slim / Lumen**   | Microservices & REST-APIs        | Sehr leichtgewichtig; ideal, wenn man nur eine reine Daten-Schnittstelle (JSON) braucht. | --- |
+| **Slim / Lumen**   | Microservices & REST-APIs        | Sehr leichtgewichtig; ideal, wenn man nur eine reine Daten-Schnittstelle (JSON) braucht. |
 
 ## 7. 🚀 Ausblick auf morgen
 
