@@ -14,9 +14,9 @@ Alle arbeiten in einer konsistenten, reproduzierbaren Umgebung ohne Installation
 
 ---
 
-![text](https://www.hostpress.de/wp-content/uploads/hp_blog-schaubild-php.png.webp)
+![alt text](./assesst/php.png)
 
-_Schaubild über die Funktionsweise von PHP_
+_Schaubild über die Funktionsweise von PHP im Browser_
 
 ## 2. Was ist PHP?
 
@@ -375,6 +375,8 @@ Heute haben wir gelernt:
 ### Referenz
 
 - [PHP-Handbuch ](https://www.php.net/manual/de/)
+- [PHP lernen: Tutorial für Ein­stei­ge­rin­nen und Ein­stei­ger](https://www.ionos.de/digitalguide/websites/webseiten-erstellen/php-lernen-leicht-gemacht-das-grosse-einsteiger-tutorial/)
+- [Ich habe 24 Websites in 24 Stunden erstellt.](https://www.youtube.com/watch?v=2VvWM6gdDlk)
 - [Lerne PHP in 10 Stunden // PHP Tutorial Deutsch // Kompletter Kurs](https://www.youtube.com/watch?v=NH8Nx-ZWWAA)
 
 ### Aufgabe
