@@ -380,3 +380,6 @@ Heute haben wir gelernt:
 - [Lerne PHP in 10 Stunden // PHP Tutorial Deutsch // Kompletter Kurs](https://www.youtube.com/watch?v=NH8Nx-ZWWAA)
 
 ### Aufgabe
+
+- [260504- PHP-Table](https://github.com/dci-fw-tz-025-d01/webtech_php_table)
+- [260504-PHP-if/else](https://github.com/dci-fw-tz-025-d01/webtech_php_if_else)
