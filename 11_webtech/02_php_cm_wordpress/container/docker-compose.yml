@@ -32,3 +32,5 @@ services:
     volumes:
       # Dies spiegelt die komplette WordPress-Installation in deinen lokalen Ordner
       - ./wordpress_files:/var/www/html
+#MQnwoxG1234qwer! configs:
+# antonio@test.de
