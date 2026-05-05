@@ -95,7 +95,7 @@ In diesem Abschnitt untersuchen wir, wie ein modernes CMS (WordPress) PHP nutzt,
 
 ---
 
-### Den Code untersuchen: Drei Wege zum Verständnis
+#### Den Code untersuchen: Drei Wege zum Verständnis
 
 #### 1. Der Blick "unter die Haube" (Dateisystem)
 
