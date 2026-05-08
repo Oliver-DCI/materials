@@ -1,7 +1,5 @@
-import { StyleSheet, Text, View, ScrollView } from "react-native";
-import React from "react";
-import CoffeeCart from "@/components/CoffeeCard";
-//import { ScrollView } from "react-native-reanimated/lib/typescript/Animated";
+import { View, Text, ScrollView, StyleSheet } from "react-native";
+import CoffeeCard from "../../components/CoffeeCard";
 
 const DATA = [
   { id: "1", name: "Cappuccino", price: 3.5, icon: "☕" },
@@ -15,16 +13,23 @@ const DATA = [
   { id: "9", name: "Chai Latte", price: 4.3, icon: "🍵" },
   { id: "10", name: "Hot Chocolate", price: 3.9, icon: "🍫" },
 ];
-
-export default function Index() {
+export default function MenuScreen() {
   return (
-    <ScrollView>
-      <Text> Coffee-Shop Menü</Text>
+    <ScrollView contentContainerStyle={styles.container}>
+      <Text style={styles.header}>Coffeeshop Menü ☕</Text>
+      {/* <CoffeeCard id="4" name="Latte Macchiato" price={4.5} /> */}
       {DATA.map((item) => (
-        <CoffeeCart key={item.id} {...item} />
+        <CoffeeCard key={item.id} {...item} />
       ))}
     </ScrollView>
   );
 }
 
-const styles = StyleSheet.create({});
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 20,
+    backgroundColor: "linear-gradient(180deg, #0F172A, #0A0F1C)",
+  },
+  header: { fontSize: 24, fontWeight: "bold", marginBottom: 20 },
+});
