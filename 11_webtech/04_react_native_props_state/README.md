@@ -74,6 +74,16 @@ Statt jede Karte einzeln zu schreiben, nutzen wir ein Array von Objekten.
 3.  **Zentrale:** Der `OrderProvider` nimmt das neue Item, kopiert das Array und speichert es global.
 4.  **Reaktion:** Alle Screens, die `useCoffeeOrder` nutzen, werden von React informiert und zeichnen sich mit den neuen Daten blitzschnell neu.
 
+### Keine HTML-Tags mehr
+
+| Web (Next.js)    | React Native  | Beschreibung                                                |
+| ---------------- | ------------- | ----------------------------------------------------------- |
+| `<div>`          | `<View>`      | Das Basis-Containerelement (Flexbox standardmäßig).         |
+| `<span>` / `<p>` | `<Text>`      | Jeglicher Text **muss** in einem Text-Tag stehen.           |
+| `<img>`          | `<Image>`     | Für Bilder (Lokal oder via URL).                            |
+| `<ul>`/`<li>`    | `<FlatList>`  | Optimiert für mobile Performance (Lazy Loading von Listen). |
+| `<a>`            | `<Pressable>` | Für Klicks/Touches.                                         |
+
 ---
 
 ## Links und Referenzen
