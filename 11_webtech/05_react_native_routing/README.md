@@ -1,0 +1,121 @@
+# ☕ Coffee Shop App
+
+![alt text](./assesst/design_coffeeshop.png)
+
+_My Modernes Coffee-Laden_
+
+Ein modernes Coffee-Shop-Erlebnis, gebaut mit **React Native** und **Expo Router**. Dieses Projekt nutzt dateibasiertes Routing, globale State-Verwaltung und ein responsives Grid-Design, inspiriert von professionellen Coffee-Shop-Interfaces.
+
+---
+
+## Projektziel
+
+- **Dynamic Routing:** Implementierung von dateibasierten Detailseiten (`[id].tsx`) analog zu Next.js-Standards.
+- **State-Driven UI:** Tab-Navigation mit dynamischen Badges (Warenkorb-Zähler), gesteuert über den globalen `OrderContext`.
+- **Advanced Layouts:** Performance-optimiertes Grid-Design mit zwei Spalten und horizontaler Filter-Bar für Produktkategorien.
+
+---
+
+## 1. Tech Stack
+
+- **Framework:** React Native / Expo
+- **Navigation:** Expo Router (v3)
+- **Icons:** Expo Vector Icons (`Ionicons`)
+- **State:** React Context API
+
+### 1.1 Ordnerstruktur (Updated)
+
+Die Struktur wurde erweitert, um lokale Assets und Styling-Konstanten sauber zu trennen:
+
+```bash
+/app
+  ├── (tabs)               # Haupt-Navigation (Tabs)
+  │    ├── _layout.tsx     # Tab-Konfiguration & Badge-Logik
+  │    ├── index.tsx       # Menü: Grid-View mit Suche
+  │    ├── cart.tsx        # Warenkorb
+  │    └── favorites.tsx   # Favoriten
+  ├── details              # Dynamisches Routing
+  │    └── [id].tsx        # Detailansicht pro Produkt
+  └── _layout.tsx          # Root-Wrapper (Context & Themes)
+/assets
+  ├── images               # Lokale Grafiken & App-Icons
+/components
+  ├── CoffeeGridItem.tsx   # Produktkachel mit Bild & Add-Button
+  ├── CategoryBar.tsx      # Horizontale Filter-Leiste
+  └── SearchHeader.tsx     # Header mit Logo, Suche & Profilbild
+/constants
+  └── Colors.ts            # Zentrales Farbschema (Kaffee-Braun/Beige)
+/context
+  └── OrderContext.tsx     # Globaler State (Warenkorb & Suche)
+/data
+  └── menuData.ts          # Zentraler Datenspeicher (Fake-DB)
+
+```
+
+---
+
+## 2 Key Features & Implementierung
+
+### 2.1 Dynamisches Routing (Next.js Style)
+
+Jede Kachel im Menü verlinkt auf die Detailansicht:
+
+- **Link:** `href={{ pathname: "/details/[id]", params: { id: item.id } }}`
+- **Hook:** `useLocalSearchParams()` extrahiert die ID für den Daten-Lookup.
+
+### 2.2 Tab-Navigation & Badges
+
+- **Badge:** In der `(tabs)/_layout.tsx` wird `tabBarBadge: cart.length` genutzt, um die rote Anzahl der Artikel anzuzeigen.
+- **Styling:** Das aktive Tab-Icon wird im spezifischen "BrewTime"-Braun (`#6F4E37`) hervorgehoben.
+
+### 2.3 UI-Komponenten (Grid & Design)
+
+- **FlatList Grid:** Realisierung des 2-Spalten-Layouts via `numColumns={2}`.
+- **Visuals:** Abgerundete Ecken (`borderRadius: 25`) und weiche Schatten für die Produktkarten sorgen für den modernen Look.
+
+---
+
+## 3. Bilder in deine Komponente einbauen
+
+Damit die Bilder so abgerundet und professionell aussehen, nutze diesen Style für deine Image-Komponente:
+
+```ts
+// In deiner CoffeeGridItem.tsx
+import { Image, StyleSheet } from 'react-native';
+
+<Image
+  source={{ uri: item.imageUrl }}
+  style={styles.coffeeImage}
+  resizeMode="cover"
+/>
+
+const styles = StyleSheet.create({
+  coffeeImage: {
+    width: '100%',        // Füllt die Breite der Kachel aus
+    height: 150,          // Feste Höhe für das Grid
+    borderRadius: 20,     // Schön abgerundete Ecken wie im Bild
+    marginBottom: 10,
+  },
+});
+```
+
+### Tipp für den Header:
+
+Für das **Logo** und das **Profilbild** oben rechts kannst du diese URLs nehmen:
+
+- **Profilbild:** `[https://randomuser.me/api/portraits/women/44.jpg](https://randomuser.me/api/portraits/women/44.jpg)`
+- **Logo-Icon:** Nutze ein `Ionicons` mit dem Namen `"cafe-outline"` oder ein kleines transparentes Kaffee-PNG.
+
+## 4. Zugriff auf Mobil-Sensoren
+
+[Wie man de Setup installieren kann](./docs/management_permission.md)
+
+## ✅ Heute zu erledigen (Checkliste)
+
+1. [ ] **Datenstruktur:** `menuData.ts` mit den oben genannten Bild-URLs füllen.
+2. [ ] **Dynamic Pages:** `app/details/[id].tsx` erstellen und Styling der Detailseite finalisieren.
+3. [ ] **Badge-Logik:** `tabBarBadge` im Tab-Layout mit dem Context-State verknüpfen.
+4. [ ] **Grid-UI:** `CoffeeGridItem.tsx` so stylen, dass es exakt dem Screenshot entspricht (Card-Design).
+5. [ ] **Search-Logic:** Filter-Funktion implementieren, die das `menuData`-Array basierend auf der Suche reduziert.
+
+---
