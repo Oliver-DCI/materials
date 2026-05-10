@@ -174,3 +174,13 @@ Für das **Logo** und das **Profilbild** oben rechts kannst du diese URLs nehmen
 5. [ ] **Search-Logic:** Filter-Funktion implementieren, die das `menuData`-Array basierend auf der Suche reduziert.
 
 ---
+
+## Links
+
+- [React Navigation](https://reactnavigation.org/)
+- [React Native Tutorial - 10 - Bild](https://www.youtube.com/watch?v=HmNfChkhPEg&list=PLC3y8-rFHvwhiQJD1di4eRVN30WWCXkg1&index=10)
+- [React Native Tutorial - 13 - Pressable](https://www.youtube.com/watch?v=a-O0mtim9LY&list=PLC3y8-rFHvwhiQJD1di4eRVN30WWCXkg1&index=13)
+- [Expo Router Tutorial – 4 – Dynamische Routen](https://www.youtube.com/watch?v=fOWjYOCopbc&list=PLC3y8-rFHvwhiQJD1di4eRVN30WWCXkg1&index=86)
+- [Expo Router Tutorial - 11 - Tab-Navigation](https://www.youtube.com/watch?v=DBfwBUKBnIc&list=PLC3y8-rFHvwhiQJD1di4eRVN30WWCXkg1&index=93)
+- [React Native Tutorial Nr. 1 – Einführung](https://www.youtube.com/watch?v=ur6I5m2nTvk&list=PL4cUxeGkcC9ixPU-QkScoRBVxtPPzVjrQ&index=1)
+- [React Native for Dummies 2026 – Full Beginner Crash Course](https://www.youtube.com/watch?v=BUXnASp_WyQ)
