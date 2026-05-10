@@ -99,6 +99,61 @@ const styles = StyleSheet.create({
 });
 ```
 
+## 4. Navigation mit Expo Router
+
+In diesem Projekt nutz den **Expo Router**, um zwischen den Kaffeesorten und dem Warenkorb zu navigieren. Es gibt zwei Wege, um Navigationsaktionen auszulösen:
+
+### 4.1 Der `router` (Direkter Import)
+
+Ideal für die Verwendung in kleineren Komponenten oder Hilfsfunktionen, ohne einen Hook initialisieren zu müssen. Dies verhindert oft Type-Konflikte in TypeScript.
+
+**Beispiel: Navigation von der Kaffeekarte zur Detailseite**
+
+```tsx
+import { router } from "expo-router";
+import { TouchableOpacity, Text } from "react-native";
+
+const CoffeeItem = ({ id, name }) => (
+  <TouchableOpacity onPress={() => router.push(`/details/${id}`)}>
+    <Text>{name} ansehen</Text>
+  </TouchableOpacity>
+);
+```
+
+### 4.2 Der `useRouter` Hook
+
+Dieser Hook wird innerhalb von funktionalen Komponenten verwendet. Er bietet die gleiche Funktionalität wie der direkte Import, ist aber der klassische "React-Weg".
+
+**Beispiel: Button auf der Detailseite**
+
+```tsx
+import { useRouter } from "expo-router";
+import { Pressable, Text } from "react-native";
+
+export default function DetailScreen() {
+  const router = useRouter();
+
+  return (
+    <Pressable onPress={() => router.back()}>
+      <Text>Zurück zur Übersicht</Text>
+    </Pressable>
+  );
+}
+```
+
+### 4.3 Key-Methoden im Überblick:
+
+- `router.push('/path')`: Navigiert zu einer neuen Route (fügt sie dem Stack hinzu).
+- `router.replace('/path')`: Ersetzt die aktuelle Route (kein Zurück-Button möglich).
+- `router.back()`: Geht einen Schritt im Navigationsverlauf zurück.
+- `router.setParams({ ... })`: Aktualisiert die Query-Parameter der aktuellen Seite.
+
+---
+
+### 4.4 Warum wir beides nutzen:
+
+Während `useRouter` der Standard für komplexe Logik innerhalb von Screens ist, nutzen wir den direkten `router` Import in Listenelementen wie `CoffeeGridItem`, um den Code schlank zu halten und Performance-Probleme durch unnötige Hook-Initialisierungen zu vermeiden..
+
 ### Tipp für den Header:
 
 Für das **Logo** und das **Profilbild** oben rechts kannst du diese URLs nehmen:
