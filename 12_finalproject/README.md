@@ -77,3 +77,8 @@ eine klaree Arbeitsteilung festlegen. Diese Tools können euch dabei unterstütz
 ---
 
 **Ich wünsche euch viel für diese intensive Phase Erfolg, Ausdauer und vor allem die Freude daran, eure Visionen Wirklicht werden zu lassen!**
+
+## Projekten
+
+1. [project 1]()
+2. [project 2]()
